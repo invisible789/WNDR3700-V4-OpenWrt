@@ -1,0 +1,62 @@
+# WNDR3700-V4-OpenWrt
+
+Experimental OpenWrt image for the **Netgear WNDR3700 v4** (ath79/nand: AR9344 SoC with 2.4 GHz ath9k, AR9580 5 GHz on PCIe,
+AR8327 switch, 128 MiB NAND) on **Linux 7.3.8**, built the same way as `Z240_Kernel7`, `Mt6000_Kernel7` and `E8450_Kernel7`:
+a pinned OpenWrt commit, vendored patches, `CONFIG_TESTING_KERNEL=y`, GitHub Actions.
+
+It is a **dumb access point** image: wired to the Z240, which does routing, DHCP, DNS and the firewall. Meant for a dedicated
+2.4 GHz, low-txpower SSID for the Solis S3-WIFI-ST logger.
+
+| File | Purpose |
+|---|---|
+| `pins.env` | OpenWrt `899e928` and the packages/luci feed commits (the same base as the other 7.3 builds) |
+| `patches/01-*` | Linux 7.3.8 testing kernel for OpenWrt (generic; identical to E8450_Kernel7 `01`). The tarball sha256 is a placeholder the workflow fills from kernel.org's signed `sha256sums.asc` |
+| `patches/02-*` | **ath79 7.3 port**: `KERNEL_TESTING_PATCHVER:=7.3`, `patches-7.3` (all 36 ath79 patches refreshed against 7.3.8), `config-7.3` (config-6.18 minus `GENERIC_TIME_VSYSCALL`, `MIPS_CLOCK_VSYSCALL`, `MDIO_BUS`, which no longer exist in 7.3), and the two generic 7.3 build fixes from the MediaTek port: `kernel-build.mk` (new 7.3 symbols take their Kconfig default) and mac80211 `subsys/514` (wireless_nlevent_flush) |
+| `patches/03-*` | mac80211 `subsys/515` (accept a repeated ADDBA request) and `subsys/520-525` (key-not-in-hardware drops, upload flag cleared on restart, queues woken on start, AP_VLAN tailroom), from the MT6000/E8450 builds |
+| `patches/04-*` | busybox security backports and netifd 2026-11-23 (same as E8450_Kernel7 `06`) |
+| `wndr3700v4.diffconfig` | Packages: `luci-layer2` (LuCI's own collection for layer-2 devices: no firewall app), full `wpad-mbedtls`; **no** dnsmasq, firewall4/nftables, odhcpd, ppp |
+| `check.sh` | pre / src / cfg / post checks; `post` fails if the kernel does not fit the fixed **4 MiB kernel partition** |
+| `.github/workflows/build-wndr3700v4-kernel7.yml` | `dry_run=true`: patches, feeds, defconfig, all downloads, kernel prepare, config reports, a real kernel compile with a MIPS cross compiler, the device tree, mac80211 prepare. `false`: full build, uploads `sysupgrade.bin` + `factory.img` |
+
+## Porting notes (7.3.8 vs the ath79 6.18 patches)
+
+- `020-pci.patch`: Makefile context only (7.3 added `pcie-aspeed.o` where the ath79 PCI objects are appended).
+- `101-reset-ath79-reset-ETH-switch-for-AR9344.patch` (AR9344 rare reboot hang): 7.3 moved `reset-ath79` from a restart
+  notifier to `devm_register_restart_handler()` with a `struct sys_off_data` callback. The ETH switch / switch-analog reset
+  before the full chip reset is kept, inside the new handler.
+- The other 34 patches applied unchanged (offsets/fuzz only) and are refreshed.
+
+## Flashing
+
+- From OpenWrt: `sysupgrade -n <...>-sysupgrade.bin` (`-n`: start clean; the package set differs from a stock router image).
+- From Netgear stock firmware: upload `<...>-factory.img` in the Netgear web UI.
+- Recovery: TFTP the factory image while holding reset (see the OpenWrt wiki page for the WNDR3700 v4).
+
+First boot is stock OpenWrt networking (LAN 192.168.1.1/24): set it up **before** plugging it into the Z240's LAN, since that
+address may collide.
+
+## Dumb-AP setup after first boot (example)
+
+```sh
+# LAN gets its address from the Z240; WAN port joins the bridge as a 5th LAN port
+uci set network.lan.proto='dhcp'
+uci -q delete network.lan.ipaddr; uci -q delete network.lan.netmask
+uci -q delete network.wan; uci -q delete network.wan6
+uci add_list network.@device[0].ports='wan'      # check: uci show network.@device[0]
+uci commit network
+
+# 2.4 GHz SSID for the inverter logger: HT20, low power, WPA2-PSK (the S3-WIFI-ST is 2.4 GHz, 802.11b/g/n only)
+R=$(uci show wireless | sed -n "s/^wireless\.\([^.]*\)\.band='2g'$/\1/p" | head -1)
+uci set wireless.$R.disabled='0'
+uci set wireless.$R.htmode='HT20'
+uci set wireless.$R.channel='1'
+uci set wireless.$R.txpower='10'
+uci set wireless.$R.country='PK'
+uci set wireless.default_$R.ssid='Solar-IoT'
+uci set wireless.default_$R.encryption='psk2+ccmp'
+uci set wireless.default_$R.key='CHANGE-ME'
+uci commit wireless
+reboot
+```
+
+Logs of each run are pushed to the branches `ci-logs-dry` / `ci-logs-build`.

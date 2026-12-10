@@ -1,0 +1,393 @@
+name: Build Netgear WNDR3700 v4 (OpenWrt + Linux 7.3, dumb AP)
+
+# EXPERIMENTAL Netgear WNDR3700 v4 (ath79/nand, AR9344 + AR9580) image on Linux 7.3.8, built like the Z240/MT6000/E8450 7.3 images:
+# a pinned OpenWrt commit plus vendored patches, 7.3 as the testing kernel (CONFIG_TESTING_KERNEL=y). OpenWrt has no ath79 7.3 support;
+# it comes from patches/ (see README.md):
+#   01  Linux 7.3.8 testing kernel for OpenWrt (generic; same file as E8450_Kernel7)
+#   02  ath79 7.3 port: patches-7.3 (all 36 ath79 patches refreshed for 7.3.8), config-7.3, plus the kernel-build.mk and mac80211
+#       subsys/514 7.3 build fixes
+#   03  mac80211 subsys/515 (repeated ADDBA) and subsys/520-525 (key/restart fixes)
+#   04  busybox security backports, netifd 2026-11-23
+# Run from the Actions tab. No secrets are used.
+#
+# dry_run = true : patches, feeds, defconfig, pre-checks, host tools, download ALL sources (hash-checked), kernel prepare (every patch
+#                  really applied), kernel source checks, kernel configure with new/dropped symbol reports, kernel config checks, a REAL
+#                  kernel compile (Debian mips cross compiler: vmlinux + modules), the WNDR3700 v4 device tree, mac80211 patch prepare.
+# dry_run = false: full build, post-build checks (incl. the 4 MiB kernel partition limit), uploads sysupgrade.bin and factory.img.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Stop after config, pre-checks, source download, patch validation and the kernel compile smoke test"
+        default: true
+        type: boolean
+
+env:
+  DEVICE: netgear_wndr3700-v4
+  KDIRGLOB: linux-ath79_nand
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write   # only used to publish run logs to the ci-logs-dry / ci-logs-build branch
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Checkout this repo (pins, diffconfig, patches, scripts)
+        uses: actions/checkout@v4
+        with:
+          path: bundle
+
+      - name: Load pins
+        run: |
+          cat bundle/pins.env
+          grep -E '^[A-Z_]+=([0-9a-f]{40})$' bundle/pins.env >> "$GITHUB_ENV"
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          sudo apt-get clean
+          df -h /
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib \
+            g++-multilib gettext git libncurses-dev libssl-dev python3-setuptools rsync \
+            swig unzip zlib1g-dev file wget
+          # big-endian MIPS cross compiler: only the dry run's kernel compile smoke test uses it (the full build has its own toolchain)
+          if [ "${DRY_RUN}" = "true" ]; then
+            sudo apt-get install -y gcc-mips-linux-gnu
+            mips-linux-gnu-gcc --version | head -n 1
+          fi
+
+      - name: Fetch OpenWrt at the pinned commit and apply patches/
+        run: |
+          set -e
+          git config --global user.email ci@example.com
+          git config --global user.name ci
+          git clone -q https://github.com/openwrt/openwrt openwrt
+          cd openwrt
+          git checkout -q "$OPENWRT_SHA"
+          {
+            echo "run ${{ github.run_id }} device=${DEVICE} dry_run=${DRY_RUN}"
+            git log -1 --format='openwrt: %H %ad %s' --date=short
+          } | tee -a ../sources.txt
+          for p in ../bundle/patches/*.patch; do
+            echo "patch: $(basename "$p") sha256 $(sha256sum "$p" | cut -d' ' -f1)" | tee -a ../sources.txt
+            git apply --index --whitespace=nowarn "$p"
+            git commit -q -m "$(basename "$p") (vendored patch)"
+          done
+          # Linux 7.3.8 hash: patch 01 carries a placeholder; take the value from kernel.org's signed sha256sums.asc
+          KV=$(sed -n 's/^LINUX_VERSION-7.3 = \.//p' target/linux/generic/kernel-7.3)
+          curl -fsSL --retry 5 -o ../sha256sums.asc https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
+          if gpg --batch --auto-key-locate clear,wkd --locate-keys autosigner@kernel.org >/dev/null 2>&1; then
+            gpg --batch --verify ../sha256sums.asc > ../gpg-verify.txt 2>&1 || true
+            cat ../gpg-verify.txt | tee -a ../sources.txt
+            if grep -q 'BAD signature' ../gpg-verify.txt; then echo "BAD signature on sha256sums.asc"; exit 1; fi
+            grep -q 'Good signature' ../gpg-verify.txt || echo "note: signature could not be confirmed; using the TLS-fetched sha256sums.asc" | tee -a ../sources.txt
+          else
+            echo "note: kernel.org signing keys not reachable via WKD; using the TLS-fetched sha256sums.asc unverified" | tee -a ../sources.txt
+          fi
+          H=$(awk -v f="linux-7.3.$KV.tar.xz" '$2==f{print $1}' ../sha256sums.asc)
+          [ ${#H} -eq 64 ] || { echo "no sha256 for linux-7.3.$KV.tar.xz"; exit 1; }
+          sed -i "s/@LINUX_7_3_${KV}_SHA256@/$H/" target/linux/generic/kernel-7.3
+          ! grep -q '@LINUX_' target/linux/generic/kernel-7.3
+          git commit -qam "kernel-7.3: linux-7.3.$KV.tar.xz sha256 from kernel.org sha256sums.asc"
+          git log -1 --format='source commit: %H %s' | tee -a ../sources.txt
+          cat target/linux/generic/kernel-7.3 | tee -a ../sources.txt
+
+      - name: Feeds (packages + luci, pinned)
+        working-directory: openwrt
+        run: |
+          {
+            echo "src-git packages https://github.com/openwrt/packages.git^${PACKAGES_SHA}"
+            echo "src-git luci https://github.com/openwrt/luci.git^${LUCI_SHA}"
+          } > feeds.conf
+          cat feeds.conf
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+          for d in feeds/*/; do
+            n=$(basename "$d")
+            if [ -d "$d/.git" ]; then echo "feed $n: $(git -C "$d" log -1 --format='%H %ad' --date=short)" | tee -a ../sources.txt; fi
+          done
+
+      - name: Config
+        working-directory: openwrt
+        run: |
+          {
+            echo "CONFIG_TARGET_ath79=y"
+            echo "CONFIG_TARGET_ath79_nand=y"
+            echo "CONFIG_TARGET_ath79_nand_DEVICE_${DEVICE}=y"
+            cat ../bundle/wndr3700v4.diffconfig
+          } > .config
+          make defconfig
+          ./scripts/diffconfig.sh > ../resolved.diffconfig
+          grep '^CONFIG_PACKAGE_.*=y' .config | sort > ../selected-packages.txt
+          echo "selected packages: $(wc -l < ../selected-packages.txt)"
+          grep -E 'CONFIG_TESTING_KERNEL|CONFIG_LINUX_7_3|CONFIG_LINUX_6_18' .config | tee -a ../sources.txt
+
+      - name: Pre-build checks
+        working-directory: openwrt
+        shell: bash
+        run: bash ../bundle/check.sh pre "$PWD" | tee ../pre-check.log
+
+      # ---------------------------------------------------------------- dry run
+      - name: Host tools (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make tools/install -j"$(nproc)" 2>&1 | tee ../tools-install.log | tail -n 5
+
+      - name: Download all sources and verify hashes (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make download -j8 2>&1 | tee ../download.log | tail -n 15
+          if grep -E 'No more mirrors to try|Cannot download|Failed to download' ../download.log; then
+            echo "SOURCE DOWNLOAD FAILURES - do not build"; exit 1
+          fi
+          find dl -type f -size -1k -print | tee ../dl-tiny.log
+          if [ -s ../dl-tiny.log ]; then echo "EMPTY/TINY DOWNLOADS"; exit 1; fi
+          echo "All sources downloaded and verified."
+
+      - name: Validate kernel patches apply (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make target/linux/download target/linux/prepare V=s 2>&1 | tee ../kernel-prepare.log | tail -n 30
+          if grep -E 'Hunk #[0-9]+ FAILED|Reversed \(or previously applied\)|can.t find file to patch|Patch failed|saving rejects' ../kernel-prepare.log; then
+            echo "KERNEL PATCH FAILURES - do not build"; exit 1
+          fi
+          echo "--- patches applied with fuzz/offset (informational):"
+          grep -hE 'with fuzz|FUZZ' ../kernel-prepare.log | sort | uniq -c | sort -rn | head -n 40 || true
+          echo "Patch validation passed."
+
+      - name: Kernel source checks (prepared tree, dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        shell: bash
+        run: bash ../bundle/check.sh src "$PWD" | tee ../src-check.log
+
+      - name: Kernel configure and symbol reports (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        shell: bash
+        run: |
+          set -o pipefail
+          # OpenWrt kernel configure with the Debian cross compiler (the real toolchain is not built in a dry run).
+          # stdin is fed with empty lines: a symbol that is new in 7.3 and not in OpenWrt's config takes its Kconfig default.
+          (yes '' || true) | make target/linux/dtb TARGET_CROSS=mips-linux-gnu- V=s 2>&1 | tee ../kernel-configure.log | tail -n 20 || true
+          KD=$(ls -d build_dir/target-*/${KDIRGLOB}/linux-7.3.* | head -1)
+          echo "KD=$KD" | tee -a ../sources.txt
+          if [ ! -f "$KD/.config" ]; then
+            # fallback: configure the kernel tree directly from OpenWrt's merged config
+            ./scripts/kconfig.pl + target/linux/generic/config-7.3 target/linux/ath79/config-7.3 target/linux/ath79/nand/config-default > "$KD/.config.set"
+            cp "$KD/.config.set" "$KD/.config"
+            echo "note: kernel .config written from the merged OpenWrt configs (configure target did not leave one)" | tee -a ../sources.txt
+          fi
+          test -f "$KD/.config.set" || cp "$KD/.config" "$KD/.config.set"
+          cp "$KD/.config.set" "$KD/.config.newcheck"
+          make -C "$KD" ARCH=mips CROSS_COMPILE=mips-linux-gnu- KCONFIG_CONFIG=.config.newcheck listnewconfig 2>&1 | grep -E '^CONFIG_' | sort > ../new-kernel-symbols.txt || true
+          echo "kernel symbols new in 7.3 that OpenWrt's config does not set: $(wc -l < ../new-kernel-symbols.txt)"
+          head -n 60 ../new-kernel-symbols.txt || true
+          (yes '' || true) | make -C "$KD" ARCH=mips CROSS_COMPILE=mips-linux-gnu- oldconfig > ../kernel-oldconfig.log 2>&1 || { tail -n 30 ../kernel-oldconfig.log; exit 1; }
+          grep -E '^CONFIG_[A-Za-z0-9_]+=[ym]$' "$KD/.config.set" | sort -u > ../kernel-wanted.txt
+          grep -E '^CONFIG_[A-Za-z0-9_]+=[ym]$' "$KD/.config" | sort -u > ../kernel-final.txt
+          comm -23 ../kernel-wanted.txt ../kernel-final.txt > ../dropped-kernel-symbols.txt || true
+          echo "symbols OpenWrt enables that the final 7.3 .config does not have: $(wc -l < ../dropped-kernel-symbols.txt)"
+          head -n 60 ../dropped-kernel-symbols.txt || true
+
+      - name: Kernel config checks - WNDR3700 v4 hardware options (dry run)
+        if: ${{ inputs.dry_run }}
+        continue-on-error: true
+        working-directory: openwrt
+        shell: bash
+        run: bash ../bundle/check.sh cfg "$PWD" | tee ../cfg-check.log
+
+      - name: Kernel compile smoke test - vmlinux, modules (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        shell: bash
+        run: |
+          set -o pipefail
+          KD=$(ls -d build_dir/target-*/${KDIRGLOB}/linux-7.3.* | head -1)
+          make -k -C "$KD" ARCH=mips CROSS_COMPILE=mips-linux-gnu- -j"$(nproc)" vmlinux modules 2>&1 | tee ../kernel-smoke.log | tail -n 25
+          if grep -E 'error:|Error [0-9]+|\*\*\*' ../kernel-smoke.log | grep -v 'Error 0' | head -n 40 | grep -q .; then
+            echo "KERNEL COMPILE ERRORS"; grep -nE 'error:|Error [0-9]+' ../kernel-smoke.log | head -n 40; exit 1
+          fi
+          ls -l "$KD/vmlinux"
+          echo "--- warnings from ath79-specific code (informational):"
+          grep -E 'warning:' ../kernel-smoke.log | grep -E 'ath79|ag71xx|ar8216|ar8327|swconfig|ar934x|pcie-ath79|mtdsplit' | sort | uniq -c | head -n 30 || true
+
+      - name: Compile the WNDR3700 v4 device tree (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        shell: bash
+        run: |
+          set -o pipefail
+          KD=$(ls -d build_dir/target-*/${KDIRGLOB}/linux-7.3.* | head -1)
+          D=target/linux/ath79/dts
+          cpp -nostdinc -I "$D" -I "$KD/include" -I "$KD/arch/mips/boot/dts" -I "$KD/arch/mips/boot/dts/include" -undef -D__DTS__ \
+            -x assembler-with-cpp "$D/ar9344_netgear_wndr3700-v4.dts" \
+            | "$KD/scripts/dtc/dtc" -I dts -O dtb -b 0 -i "$D" -o ../wndr3700-v4.dtb - 2>&1 | tee ../dts-check.log
+          ls -l ../wndr3700-v4.dtb
+
+      - name: Wi-Fi stack (mac80211 backports) patch prepare (dry run)
+        if: ${{ inputs.dry_run }}
+        working-directory: openwrt
+        shell: bash
+        run: |
+          set -o pipefail
+          make package/kernel/mac80211/download package/kernel/mac80211/prepare V=s 2>&1 | tee ../wifi-prepare.log | tail -n 15
+          if grep -E 'Hunk #[0-9]+ FAILED|Patch failed|can.t find file to patch|saving rejects' ../wifi-prepare.log; then
+            echo "WI-FI PATCH FAILURES - do not build"; exit 1
+          fi
+          echo "Wi-Fi patch validation passed."
+
+      # ---------------------------------------------------------------- full build
+      - name: Download sources
+        if: ${{ !inputs.dry_run }}
+        working-directory: openwrt
+        run: make download -j8
+
+      - name: Host tools and toolchain
+        if: ${{ !inputs.dry_run }}
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make tools/install toolchain/install -j"$(nproc)" 2>&1 | tee ../toolchain-install.log | tail -n 5
+
+      - name: Kernel configure and symbol reports
+        if: ${{ !inputs.dry_run }}
+        working-directory: openwrt
+        shell: bash
+        run: |
+          set -o pipefail
+          (yes '' || true) | make target/linux/dtb V=s 2>&1 | tee ../kernel-configure.log | tail -n 20 || true
+          KD=$(ls -d build_dir/target-*/${KDIRGLOB}/linux-7.3.* | head -1)
+          test -f "$KD/.config" || { echo "kernel .config was not generated"; exit 1; }
+          GCC=$(ls "$PWD"/staging_dir/toolchain-*/bin/mips-openwrt-linux-musl-gcc | head -n 1)
+          CROSS=${GCC%gcc}
+          echo "cross prefix: $CROSS"
+          cp "$KD/.config.set" "$KD/.config.newcheck"
+          make -C "$KD" ARCH=mips CROSS_COMPILE="$CROSS" KCONFIG_CONFIG=.config.newcheck listnewconfig 2>&1 | grep -E '^CONFIG_' | sort > ../new-kernel-symbols.txt || true
+          echo "kernel symbols new in 7.3 that OpenWrt's config does not set: $(wc -l < ../new-kernel-symbols.txt)"
+          (yes '' || true) | make -C "$KD" ARCH=mips CROSS_COMPILE="$CROSS" oldconfig > ../kernel-oldconfig.log 2>&1 || { tail -n 30 ../kernel-oldconfig.log; exit 1; }
+          grep -E '^CONFIG_[A-Za-z0-9_]+=[ym]$' "$KD/.config.set" | sort -u > ../kernel-wanted.txt
+          grep -E '^CONFIG_[A-Za-z0-9_]+=[ym]$' "$KD/.config" | sort -u > ../kernel-final.txt
+          comm -23 ../kernel-wanted.txt ../kernel-final.txt > ../dropped-kernel-symbols.txt || true
+          echo "symbols OpenWrt enables that the final 7.3 .config does not have: $(wc -l < ../dropped-kernel-symbols.txt)"
+          head -n 60 ../dropped-kernel-symbols.txt || true
+
+      - name: Kernel config checks - WNDR3700 v4 hardware options
+        if: ${{ !inputs.dry_run }}
+        continue-on-error: true
+        working-directory: openwrt
+        shell: bash
+        run: bash ../bundle/check.sh cfg "$PWD" | tee ../cfg-check.log
+
+      - name: Kernel compile first (fail fast)
+        if: ${{ !inputs.dry_run }}
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make target/linux/compile -j"$(nproc)" V=s 2>&1 | tee ../kernel-compile.log | tail -n 15
+
+      - name: Build
+        if: ${{ !inputs.dry_run }}
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make -j"$(($(nproc) + 1))" 2>&1 | tee ../build.log || make -j1 V=s 2>&1 | tee -a ../build.log
+
+      - name: Post-build checks
+        if: ${{ !inputs.dry_run }}
+        continue-on-error: true
+        working-directory: openwrt
+        shell: bash
+        run: bash ../bundle/check.sh post "$PWD" | tee ../post-check.log
+
+      - name: Collect output
+        if: ${{ !inputs.dry_run && !cancelled() }}
+        working-directory: openwrt
+        run: |
+          mkdir -p ../out
+          t=bin/targets/ath79/nand
+          find "$t" -maxdepth 1 -type f \( -name "*${DEVICE}*sysupgrade.bin" -o -name "*${DEVICE}*factory.img" -o -name "*${DEVICE}*.manifest" \) -exec cp -v {} ../out/ \;
+          cp -v "$t"/SHA256SUMS.wndr3700v4 ../out/ 2>/dev/null || true
+          cp .config ../out/build.config
+          kcfg=$(ls build_dir/target-*/${KDIRGLOB}/linux-7.3.*/.config 2>/dev/null | head -1)
+          if [ -n "$kcfg" ]; then cp "$kcfg" ../out/kernel.config; fi
+          for f in pre-check.log cfg-check.log post-check.log sources.txt selected-packages.txt resolved.diffconfig new-kernel-symbols.txt dropped-kernel-symbols.txt; do
+            cp "../$f" ../out/ 2>/dev/null || true
+          done
+          cp ../bundle/pins.env ../out/
+          ls -l ../out
+
+      - name: Upload image
+        if: ${{ !inputs.dry_run && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wndr3700v4-openwrt-linux73-dumbap
+          path: out/
+          if-no-files-found: error
+
+      - name: Upload dry-run report
+        if: ${{ always() && inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-report
+          path: |
+            sources.txt
+            *.log
+            *.txt
+            resolved.diffconfig
+            wndr3700-v4.dtb
+            openwrt/.config
+          if-no-files-found: ignore
+
+      - name: Publish logs to branch ci-logs-dry / ci-logs-build
+        if: ${{ always() }}
+        run: |
+          rm -rf /tmp/ci-logs && mkdir -p /tmp/ci-logs
+          for f in sources.txt selected-packages.txt resolved.diffconfig new-kernel-symbols.txt dropped-kernel-symbols.txt; do
+            if [ -f "$f" ]; then cp "$f" "/tmp/ci-logs/$f"; fi
+          done
+          for f in pre-check.log tools-install.log toolchain-install.log download.log dl-tiny.log kernel-prepare.log src-check.log wifi-prepare.log \
+                   kernel-configure.log kernel-oldconfig.log cfg-check.log dts-check.log post-check.log; do
+            if [ -f "$f" ]; then tail -n 2000 "$f" > "/tmp/ci-logs/$f"; fi
+          done
+          for f in kernel-smoke.log kernel-compile.log build.log; do
+            if [ -f "$f" ]; then
+              tail -n 1500 "$f" > "/tmp/ci-logs/${f%.log}-tail.log"
+              grep -nE 'error:|Error [0-9]+|\*\*\*|undefined reference|No rule to make target|implicit declaration|incompatible pointer' "$f" | tail -n 150 > "/tmp/ci-logs/${f%.log}-errors.log" || true
+              echo "$f lines: $(wc -l < "$f")" >> /tmp/ci-logs/RUN.txt
+            fi
+          done
+          if [ -f openwrt/.config ]; then cp openwrt/.config /tmp/ci-logs/resolved.config; fi
+          kcfg=$(ls openwrt/build_dir/target-*/${KDIRGLOB}/linux-7.3.*/.config 2>/dev/null | head -1)
+          if [ -n "$kcfg" ]; then cp "$kcfg" /tmp/ci-logs/kernel.config; fi
+          if [ -d openwrt/logs ]; then
+            (cd openwrt && find logs -type f -name '*.txt' | head -n 60 | while read -r f; do
+              mkdir -p "/tmp/ci-logs/$(dirname "$f")"; tail -n 300 "$f" > "/tmp/ci-logs/$f"; done)
+          fi
+          for f in pre-check.log src-check.log cfg-check.log post-check.log; do
+            if [ -f "$f" ]; then echo "$f: $(grep -E '^(ALL CHECKS PASSED|CHECKS FAILED)' "$f" | tail -n 1)" >> /tmp/ci-logs/RUN.txt; fi
+          done
+          echo "run ${{ github.run_id }} device=${DEVICE} openwrt_sha=${OPENWRT_SHA} dry_run=${DRY_RUN} job_status=${{ job.status }}" >> /tmp/ci-logs/RUN.txt
+          cp bundle/pins.env /tmp/ci-logs/pins.env
+          cd /tmp/ci-logs
+          BR=ci-logs-$([ "${DRY_RUN}" = "true" ] && echo dry || echo build)
+          git init -q -b "$BR"
+          git config user.email ci@example.com
+          git config user.name ci
+          git add -A
+          git commit -q -m "logs for run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$BR:$BR"
