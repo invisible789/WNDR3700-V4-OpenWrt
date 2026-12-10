@@ -74,6 +74,7 @@ pre)
   chk "ath79 config-7.3 selects PREEMPT_VOLUNTARY" bash -c 'grep -q "^CONFIG_PREEMPT_VOLUNTARY=y" target/linux/ath79/config-7.3 && grep -q "^# CONFIG_PREEMPT is not set" target/linux/ath79/config-7.3'
   chk "ath79 patches-7.3 has all 40 patches" bash -c '[ "$(ls target/linux/ath79/patches-7.3/*.patch | wc -l)" = 40 ]'
   chk "build 4: upstream ath79_wdt watchdog-core conversion (357) and clk v7 (366) in patches-7.3" bash -c 'test -f target/linux/ath79/patches-7.3/357-watchdog-ath79_wdt-convert-to-the-watchdog-core.patch && test -f target/linux/ath79/patches-7.3/366-clk-add-a-driver-for-the-Atheros-Qualcomm-ath79-PLL-controller.patch'
+  chk "build 5: WNDR3700 v4 kernel boots through the lzma-loader (uImage none, loader at 0x82800000)" bash -c 'sed -n "/define Device\/netgear_wndr3700-v4/,/endef/p" target/linux/ath79/image/nand.mk | grep -q "loader-kernel" && sed -n "/define Device\/netgear_wndr3700-v4/,/endef/p" target/linux/ath79/image/nand.mk | grep -q "LZMA_TEXT_START := 0x82800000"'
   chk "build 4 debug: netconsole on the WNDR kernel command line" grep -q "netconsole=@192.168.1.1/eth0,6666@192.168.1.2/" target/linux/ath79/dts/ar9344_netgear_wndr.dtsi
   chk "generic has backport/pending/hack for 7.3" bash -c 'test -d target/linux/generic/backport-7.3 && test -d target/linux/generic/pending-7.3 && test -d target/linux/generic/hack-7.3'
   chk "kernel-build.mk: new 7.3 symbols take their Kconfig default (FAIL_ON_UNCONFIGURED not exported)" bash -c '! grep -q "export FAIL_ON_UNCONFIGURED" include/kernel-build.mk'
@@ -110,6 +111,8 @@ post)
     ks=$(stat -c %s "$kimg")
     echo "  info  kernel image $(basename "$kimg"): $ks bytes ($((ks * 100 / KERNEL_MAX))% of the 4 MiB kernel partition)"
     chk "kernel image fits the 4 MiB kernel partition ($ks <= $KERNEL_MAX)" test "$ks" -le "$KERNEL_MAX"
+    chk "kernel uImage is uncompressed (comp none: U-Boot only copies the lzma-loader)" bash -c '[ "$(od -An -tu1 -j31 -N1 "$1" | tr -d " ")" = 0 ] && [ "$(od -An -tx1 -N4 "$1" | tr -d " ")" = 27051956 ]' _ "$kimg"
+    echo "  info  uImage load/entry: $(od -An -tx1 -j16 -N8 "$kimg" | tr -d ' ')"
   else
     bad "kernel image *${DEVICE}*-kernel.bin not found"
   fi

@@ -40,6 +40,21 @@ Build 2's `PREEMPT_VOLUNTARY=y` in ath79 `config-7.3` had no effect: OpenWrt's t
 and fell back to full `PREEMPT` again. Build 3 sets `CONFIG_KERNEL_PREEMPT_VOLUNTARY=y` in the diffconfig; `check.sh` verifies it
 in `.config` (pre) and in the final kernel config (cfg). Build 3 also restores the default router packages and full LuCI.
 
+## Build 5: boot through the lzma-loader
+
+Build 4 bootlooped like build 3, and netconsole sent nothing at all. So the
+kernel most likely never starts, and the TTL-64 replies with the stale 40-byte
+payload come from the Netgear U-Boot 1.1.4, not from Linux. That U-Boot
+unpacks the "uImage lzma" kernel itself, and old U-Boot decompressors fail on
+large kernels ("LZMA ERROR 1 - must RESET board"); the 7.3 kernel is about
+3.3 MB compressed.
+
+Patch 07 makes the WNDR3700 v4 kernel an uncompressed uImage ("uImage none")
+holding OpenWrt's lzma-loader, as the NEC Aterm devices in this target do. U-Boot only
+copies it to 0x80060000. The loader moves itself to 0x82800000 and unpacks the
+kernel to 0x80060000 with no size limit.
+Patches 05/06 (upstream wdt/clk, netconsole debug) stay in.
+
 ## Build 4: bootloop fix candidates + boot log over Ethernet
 
 Build 3 bootlooped on hardware: one cycle about every 22 s. Each cycle answered
