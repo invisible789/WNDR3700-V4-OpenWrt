@@ -1,13 +1,13 @@
-From f211ea5a83932a16bce4884e183416a88239fe68 Mon Sep 17 00:00:00 2001
+From f2b341fb53528810748254d0bc9f11b91301d8e9 Mon Sep 17 00:00:00 2001
 From: a <a@b>
-Date: Thu, 10 Dec 2026 17:42:47 +0500
-Subject: [PATCH] ath79: Linux 7.3 port
+Date: Thu, 10 Dec 2026 17:46:20 +0500
+Subject: [PATCH] 02-ath79-linux-7.3-port.patch
 
 ---
  include/kernel-build.mk                       |   1 -
  ...-namespace-to-wireless_nlevent_flush.patch |  36 +
  target/linux/ath79/Makefile                   |   1 +
- target/linux/ath79/config-7.3                 | 219 +++++
+ target/linux/ath79/config-7.3                 | 222 +++++
  .../010-MIPS-ath79-remove-dead-symbols.patch  |  43 +
  target/linux/ath79/patches-7.3/020-pci.patch  |  56 ++
  ...reset-ath79-read-back-reset-register.patch |  33 +
@@ -44,7 +44,7 @@ Subject: [PATCH] ath79: Linux 7.3 port
  .../900-unaligned_access_hacks.patch          | 907 +++++++++++++++++
  .../patches-7.3/910-mikrotik-rb4xx.patch      | 121 +++
  .../patches-7.3/911-mikrotik-rb91x.patch      |  96 ++
- 40 files changed, 4950 insertions(+), 1 deletion(-)
+ 40 files changed, 4953 insertions(+), 1 deletion(-)
  create mode 100644 package/kernel/mac80211/patches/subsys/514-wifi-cfg80211-pass-the-net-namespace-to-wireless_nlevent_flush.patch
  create mode 100644 target/linux/ath79/config-7.3
  create mode 100644 target/linux/ath79/patches-7.3/010-MIPS-ath79-remove-dead-symbols.patch
@@ -152,10 +152,10 @@ index c94484529a..7de3d9e6c2 100644
  
 diff --git a/target/linux/ath79/config-7.3 b/target/linux/ath79/config-7.3
 new file mode 100644
-index 0000000000..bef061945c
+index 0000000000..6f13aa6c46
 --- /dev/null
 +++ b/target/linux/ath79/config-7.3
-@@ -0,0 +1,219 @@
+@@ -0,0 +1,222 @@
 +# CONFIG_AG71XX is not set
 +CONFIG_AG71XX_LEGACY=y
 +# CONFIG_AG71XX_LEGACY_DEBUG is not set
@@ -330,6 +330,9 @@ index 0000000000..bef061945c
 +# CONFIG_PHY_AR7200_USB is not set
 +# CONFIG_PHY_ATH79_USB is not set
 +CONFIG_PINCTRL=y
++# CONFIG_PREEMPT is not set
++# CONFIG_PREEMPT_LAZY is not set
++CONFIG_PREEMPT_VOLUNTARY=y
 +CONFIG_PTP_1588_CLOCK_OPTIONAL=y
 +CONFIG_QCOM_NET_PHYLIB=y
 +CONFIG_RANDSTRUCT_NONE=y

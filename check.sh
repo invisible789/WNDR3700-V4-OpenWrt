@@ -57,6 +57,8 @@ kernel_cfg_checks() {
   echo "[cfg] final kernel .config ($cfg)"
   chk "kernel .config is for $KVER" grep -q "^# Linux/mips $KVER Kernel Configuration" "$cfg"
   for s in $KCRIT; do chk "CONFIG_$s=y" grep -q "^CONFIG_$s=y" "$cfg"; done
+  chk "voluntary preemption (PREEMPT_VOLUNTARY=y; not PREEMPT / PREEMPT_LAZY), closest to 6.18's PREEMPT_NONE" bash -c 'grep -q "^CONFIG_PREEMPT_VOLUNTARY=y" "$1" && ! grep -qE "^CONFIG_PREEMPT(_LAZY)?=y" "$1"' _ "$cfg"
+  chk "classic RCU (no PREEMPT_RCU)" bash -c '! grep -q "^CONFIG_PREEMPT_RCU=y" "$1"' _ "$cfg"
   chk "ar71xx legacy PCI host off on the nand subtarget (CONFIG_PCI_ATH79 unset)" bash -c '! grep -q "^CONFIG_PCI_ATH79=y" "$1"' _ "$cfg"
 }
 
@@ -67,6 +69,7 @@ pre)
   chk "kernel-7.3 is $KVER" grep -q "LINUX_VERSION-7.3 = .8" target/linux/generic/kernel-7.3
   chk "linux-$KVER hash resolved (no placeholder left)" bash -c 'grep -qE "^LINUX_KERNEL_HASH-7.3.8 = [0-9a-f]{64}$" target/linux/generic/kernel-7.3'
   chk "ath79 has config-7.3" test -f target/linux/ath79/config-7.3
+  chk "ath79 config-7.3 selects PREEMPT_VOLUNTARY" bash -c 'grep -q "^CONFIG_PREEMPT_VOLUNTARY=y" target/linux/ath79/config-7.3 && grep -q "^# CONFIG_PREEMPT is not set" target/linux/ath79/config-7.3'
   chk "ath79 patches-7.3 has all 36 patches" bash -c '[ "$(ls target/linux/ath79/patches-7.3/*.patch | wc -l)" = 36 ]'
   chk "generic has backport/pending/hack for 7.3" bash -c 'test -d target/linux/generic/backport-7.3 && test -d target/linux/generic/pending-7.3 && test -d target/linux/generic/hack-7.3'
   chk "kernel-build.mk: new 7.3 symbols take their Kconfig default (FAIL_ON_UNCONFIGURED not exported)" bash -c '! grep -q "export FAIL_ON_UNCONFIGURED" include/kernel-build.mk'

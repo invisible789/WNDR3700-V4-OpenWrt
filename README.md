@@ -11,7 +11,7 @@ It is a **dumb access point** image: wired to the Z240, which does routing, DHCP
 |---|---|
 | `pins.env` | OpenWrt `899e928` and the packages/luci feed commits (the same base as the other 7.3 builds) |
 | `patches/01-*` | Linux 7.3.8 testing kernel for OpenWrt (generic; identical to E8450_Kernel7 `01`). The tarball sha256 is a placeholder the workflow fills from kernel.org's signed `sha256sums.asc` |
-| `patches/02-*` | **ath79 7.3 port**: `KERNEL_TESTING_PATCHVER:=7.3`, `patches-7.3` (all 36 ath79 patches refreshed against 7.3.8), `config-7.3` (config-6.18 minus `GENERIC_TIME_VSYSCALL`, `MIPS_CLOCK_VSYSCALL`, `MDIO_BUS`, which no longer exist in 7.3), and the two generic 7.3 build fixes from the MediaTek port: `kernel-build.mk` (new 7.3 symbols take their Kconfig default) and mac80211 `subsys/514` (wireless_nlevent_flush) |
+| `patches/02-*` | **ath79 7.3 port**: `KERNEL_TESTING_PATCHVER:=7.3`, `patches-7.3` (all 36 ath79 patches refreshed against 7.3.8), `config-7.3` (config-6.18 minus `GENERIC_TIME_VSYSCALL`, `MIPS_CLOCK_VSYSCALL`, `MDIO_BUS`, which no longer exist in 7.3; **build 2**: `PREEMPT_VOLUNTARY=y`, see below), and the two generic 7.3 build fixes from the MediaTek port: `kernel-build.mk` (new 7.3 symbols take their Kconfig default) and mac80211 `subsys/514` (wireless_nlevent_flush) |
 | `patches/03-*` | mac80211 `subsys/515` (accept a repeated ADDBA request) and `subsys/520-525` (key-not-in-hardware drops, upload flag cleared on restart, queues woken on start, AP_VLAN tailroom), from the MT6000/E8450 builds |
 | `patches/04-*` | busybox security backports and netifd 2026-11-23 (same as E8450_Kernel7 `06`) |
 | `wndr3700v4.diffconfig` | Packages: `luci-layer2` (LuCI's own collection for layer-2 devices: no firewall app), full `wpad-mbedtls`; **no** dnsmasq, firewall4/nftables, odhcpd, ppp |
@@ -25,6 +25,13 @@ It is a **dumb access point** image: wired to the Z240, which does routing, DHCP
   notifier to `devm_register_restart_handler()` with a `struct sys_off_data` callback. The ETH switch / switch-analog reset
   before the full chip reset is kept, inside the new handler.
 - The other 34 patches applied unchanged (offsets/fuzz only) and are refreshed.
+
+## Build 2: preemption model
+
+On 6.18 ath79 runs `PREEMPT_NONE`. Linux 7.3 offers `PREEMPT_NONE` only on `ARCH_NO_PREEMPT` architectures, and OpenWrt's
+generic 7.3 config asks for `PREEMPT_LAZY`, which MIPS lacks (no `ARCH_HAS_PREEMPT_LAZY`), so build 1 fell to full `PREEMPT`
+(with `PREEMPT_RCU`). Build 2 sets `PREEMPT_VOLUNTARY=y` in ath79 `config-7.3`, the closest 7.3 model to the 6.18 behaviour on
+the single-core 24Kc (classic RCU, no forced preemption bookkeeping).
 
 ## Flashing
 
