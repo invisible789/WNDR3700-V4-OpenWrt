@@ -40,6 +40,35 @@ Build 2's `PREEMPT_VOLUNTARY=y` in ath79 `config-7.3` had no effect: OpenWrt's t
 and fell back to full `PREEMPT` again. Build 3 sets `CONFIG_KERNEL_PREEMPT_VOLUNTARY=y` in the diffconfig; `check.sh` verifies it
 in `.config` (pre) and in the final kernel config (cfg). Build 3 also restores the default router packages and full LuCI.
 
+## Build 4: bootloop fix candidates + boot log over Ethernet
+
+Build 3 bootlooped on hardware: one cycle about every 22 s. Each cycle answered
+ping at 192.168.1.1 with TTL 64 (Linux, not the bootloader) for 3-6 s, so the
+kernel reached preinit before the board reset. The ICMP replies carried a stale
+payload: 32 bytes of `abcdefghijklmnop...` instead of the echoed request.
+
+Fix candidates (patch 05 plus the regenerated patches-7.3 in patch 02):
+upstream OpenWrt main commits from 2026-12-10, after the 899e928 pin, ported to 7.3.8:
+- 1e91e27387 "ath79: convert ath79_wdt to the watchdog core" (patches 356, 357);
+- 645a53a879 "ath79: update the clk patches to v7 of the upstream series"
+  (patches 362-367: clock rates read from the PLL registers, platform
+  driver at arch_initcall with no half-filled clock array, reference
+  clock registered only for a fixed-clock without a rate);
+- 00d7024a54 (qca953x PLL range, DTS only; not used by the AR9344).
+All 40 patches-7.3 apply to 7.3.8 with no fuzz.
+
+Patch 06 is for debugging only, to be dropped once the board boots:
+- netconsole is built in, and the WNDR kernel command line sends every kernel
+  message, from the first line to any oops, as UDP from 192.168.1.1:6665
+  on eth0 to 192.168.1.2:6666 (broadcast MAC);
+- PANIC_ON_OOPS is off, so an oops in a driver or in module loading kills only
+  the affected task and does not reboot the board. If it boots, `dmesg` has the trace.
+
+To capture the log on the PC (cable to a LAN port, static 192.168.1.2/24):
+
+    sudo ip addr add 192.168.1.2/24 dev enp1s0
+    nc -lu 6666 | tee wndr-boot.log
+
 ## Flashing
 
 - From OpenWrt: `sysupgrade -n <...>-sysupgrade.bin` (`-n`: start clean; the package set differs from a stock router image).

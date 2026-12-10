@@ -22,7 +22,7 @@ ABSENT="wpad-basic-mbedtls"
 # Hardware/boot kernel options the WNDR3700 v4 (AR9344 + AR8327 switch + AR9580 on PCIe + NAND) needs; all must be =y in the final 7.3 .config.
 KCRIT="ATH79 CPU_BIG_ENDIAN CPU_MIPS32_R2 COMMON_CLK_ATH79 RESET_ATH79 GPIO_ATH79 ATH79_WDT PINCTRL AG71XX_LEGACY AR8216_PHY SWCONFIG
  PCIE_ATH79 MTD_NAND_AR934X MTD_RAW_NAND MTD_NAND_ECC_SW_BCH MTD_UBI MTD_UBI_BLOCK MTD_SPLIT_UIMAGE_FW MIPS_RAW_APPENDED_DTB MIPS_CMDLINE_FROM_DTB
- SERIAL_8250 POWER_RESET_GPIO_RESTART SQUASHFS"
+ SERIAL_8250 POWER_RESET_GPIO_RESTART SQUASHFS WATCHDOG_CORE NETCONSOLE NETPOLL"
 
 fail=0
 ok()   { echo "  ok    $*"; }
@@ -45,7 +45,8 @@ kernel_src_checks() {
   chk "swconfig core" test -f "$k/drivers/net/phy/swconfig.c"
   chk "ar934x NAND driver (patch 430)" test -f "$k/drivers/mtd/nand/raw/ar934x_nand.c"
   chk "ath79 PCIe controller driver (patch 020)" bash -c 'grep -q "pcie-ath79.o" "$1/drivers/pci/controller/Makefile" && test -f "$1/drivers/pci/controller/pcie-ath79.c"' _ "$k"
-  chk "ath79 PLL clock driver (patch 364)" test -f "$k/drivers/clk/clk-ath79.c"
+  chk "ath79 PLL clock driver (patch 366, upstream v7)" bash -c 'test -f "$1/drivers/clk/clk-ath79.c" && grep -q "QCA953X_PLL_CPU_DIT_FRAC_REG" "$1/drivers/clk/clk-ath79.c"' _ "$k"
+  chk "ath79_wdt on the watchdog core (patch 357)" grep -q "watchdog_register_device\|devm_watchdog_register_device" "$k/drivers/watchdog/ath79_wdt.c"
   chk "AR9344 reboot-hang fix on the 7.3 sys-off restart handler (patch 101)" bash -c 'grep -q "ETH_SWITCH_ARESET" "$1/drivers/reset/reset-ath79.c" && grep -q "struct sys_off_data" "$1/drivers/reset/reset-ath79.c"' _ "$k"
   chk "uImage firmware splitter (mtdsplit)" test -f "$k/drivers/mtd/mtdsplit/mtdsplit_uimage.c"
 }
@@ -59,6 +60,7 @@ kernel_cfg_checks() {
   for s in $KCRIT; do chk "CONFIG_$s=y" grep -q "^CONFIG_$s=y" "$cfg"; done
   chk "voluntary preemption (PREEMPT_VOLUNTARY=y; not PREEMPT / PREEMPT_LAZY), closest to 6.18's PREEMPT_NONE" bash -c 'grep -q "^CONFIG_PREEMPT_VOLUNTARY=y" "$1" && ! grep -qE "^CONFIG_PREEMPT(_LAZY)?=y" "$1"' _ "$cfg"
   chk "classic RCU (no PREEMPT_RCU)" bash -c '! grep -q "^CONFIG_PREEMPT_RCU=y" "$1"' _ "$cfg"
+  chk "build 4 debug: an oops does not panic/reboot (PANIC_ON_OOPS unset)" bash -c '! grep -q "^CONFIG_PANIC_ON_OOPS=y" "$1"' _ "$cfg"
   chk "ar71xx legacy PCI host off on the nand subtarget (CONFIG_PCI_ATH79 unset)" bash -c '! grep -q "^CONFIG_PCI_ATH79=y" "$1"' _ "$cfg"
 }
 
@@ -70,7 +72,9 @@ pre)
   chk "linux-$KVER hash resolved (no placeholder left)" bash -c 'grep -qE "^LINUX_KERNEL_HASH-7.3.8 = [0-9a-f]{64}$" target/linux/generic/kernel-7.3'
   chk "ath79 has config-7.3" test -f target/linux/ath79/config-7.3
   chk "ath79 config-7.3 selects PREEMPT_VOLUNTARY" bash -c 'grep -q "^CONFIG_PREEMPT_VOLUNTARY=y" target/linux/ath79/config-7.3 && grep -q "^# CONFIG_PREEMPT is not set" target/linux/ath79/config-7.3'
-  chk "ath79 patches-7.3 has all 36 patches" bash -c '[ "$(ls target/linux/ath79/patches-7.3/*.patch | wc -l)" = 36 ]'
+  chk "ath79 patches-7.3 has all 40 patches" bash -c '[ "$(ls target/linux/ath79/patches-7.3/*.patch | wc -l)" = 40 ]'
+  chk "build 4: upstream ath79_wdt watchdog-core conversion (357) and clk v7 (366) in patches-7.3" bash -c 'test -f target/linux/ath79/patches-7.3/357-watchdog-ath79_wdt-convert-to-the-watchdog-core.patch && test -f target/linux/ath79/patches-7.3/366-clk-add-a-driver-for-the-Atheros-Qualcomm-ath79-PLL-controller.patch'
+  chk "build 4 debug: netconsole on the WNDR kernel command line" grep -q "netconsole=@192.168.1.1/eth0,6666@192.168.1.2/" target/linux/ath79/dts/ar9344_netgear_wndr.dtsi
   chk "generic has backport/pending/hack for 7.3" bash -c 'test -d target/linux/generic/backport-7.3 && test -d target/linux/generic/pending-7.3 && test -d target/linux/generic/hack-7.3'
   chk "kernel-build.mk: new 7.3 symbols take their Kconfig default (FAIL_ON_UNCONFIGURED not exported)" bash -c '! grep -q "export FAIL_ON_UNCONFIGURED" include/kernel-build.mk'
   chk "mac80211 7.3 build fix (subsys/514 wireless_nlevent_flush)" has_glob 'package/kernel/mac80211/patches/subsys/514-wifi-cfg80211-*'

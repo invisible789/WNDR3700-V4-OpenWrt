@@ -1,89 +1,3 @@
-From f2b341fb53528810748254d0bc9f11b91301d8e9 Mon Sep 17 00:00:00 2001
-From: a <a@b>
-Date: Thu, 10 Dec 2026 17:46:20 +0500
-Subject: [PATCH] 02-ath79-linux-7.3-port.patch
-
----
- include/kernel-build.mk                       |   1 -
- ...-namespace-to-wireless_nlevent_flush.patch |  36 +
- target/linux/ath79/Makefile                   |   1 +
- target/linux/ath79/config-7.3                 | 222 +++++
- .../010-MIPS-ath79-remove-dead-symbols.patch  |  43 +
- target/linux/ath79/patches-7.3/020-pci.patch  |  56 ++
- ...reset-ath79-read-back-reset-register.patch |  33 +
- ...et-ath79-reset-ETH-switch-for-AR9344.patch | 104 ++
- ...y-write-buffer-of-a-shared-interrupt.patch | 101 ++
- ...ngs-PCI-qcom-ar7100-adds-binding-doc.patch |  57 ++
- ...ngs-PCI-qcom-ar7240-adds-binding-doc.patch |  61 ++
- ...ath79-swizzle-pci-address-for-ar71xx.patch |  53 +
- .../patches-7.3/330-missing-registers.patch   |  20 +
- ...9-add-missing-QCA955x-GMAC-registers.patch |  90 ++
- .../patches-7.3/332-ath79-sgmii-config.patch  |  30 +
- .../340-register_gpio_driver_earlier.patch    |  26 +
- ...i-ath9k-always-register-system-gpios.patch |  43 +
- .../350-MIPS-ath79-ath9k-exports.patch        |  36 +
- .../351-MIPS-ath79-common-exports.patch       |  26 +
- ...he-QCA956x-timer-workaround-in-setup.patch |  59 ++
- ...e-bootstrap-reference-clock-to-setup.patch | 288 ++++++
- ...79-add-the-UART1-and-PCIe-PLL-clocks.patch |  54 ++
- ...-driver-for-the-ath79-PLL-controller.patch | 913 ++++++++++++++++++
- ...MIPS-ath79-remove-the-old-clock-code.patch | 648 +++++++++++++
- .../370-MIPS-ath79-sanitize-symbols.patch     |  36 +
- ...or-support-mtd-name-from-device-tree.patch |  53 +
- .../410-mtd-cybertan-trx-parser.patch         |  45 +
- .../430-mtd-ar934x-nand-driver.patch          |  34 +
- ...onix-locking-support-for-mx25l64-ser.patch |  49 +
- .../700-phy-add-ath79-usb-phys.patch          | 281 ++++++
- ...701-usb-add-more-OF-quirk-properties.patch |  24 +
- .../710-net-use-downstream-ag71xx.patch       |  34 +
- .../720-mdio_bitbang_ignore_ta_value.patch    |  40 +
- ...-prevent-rescheduling-during-command.patch |  94 ++
- .../730-ar8216-make-reg-access-atomic.patch   |  59 ++
- ...ds-add-reset-controller-based-driver.patch |  43 +
- ...kip-reset-control-for-syscon-devices.patch |  37 +
- .../900-unaligned_access_hacks.patch          | 907 +++++++++++++++++
- .../patches-7.3/910-mikrotik-rb4xx.patch      | 121 +++
- .../patches-7.3/911-mikrotik-rb91x.patch      |  96 ++
- 40 files changed, 4953 insertions(+), 1 deletion(-)
- create mode 100644 package/kernel/mac80211/patches/subsys/514-wifi-cfg80211-pass-the-net-namespace-to-wireless_nlevent_flush.patch
- create mode 100644 target/linux/ath79/config-7.3
- create mode 100644 target/linux/ath79/patches-7.3/010-MIPS-ath79-remove-dead-symbols.patch
- create mode 100644 target/linux/ath79/patches-7.3/020-pci.patch
- create mode 100644 target/linux/ath79/patches-7.3/100-reset-ath79-read-back-reset-register.patch
- create mode 100644 target/linux/ath79/patches-7.3/101-reset-ath79-reset-ETH-switch-for-AR9344.patch
- create mode 100644 target/linux/ath79/patches-7.3/301-irqchip-ath79-cpu-flush-every-write-buffer-of-a-shared-interrupt.patch
- create mode 100644 target/linux/ath79/patches-7.3/310-dt-bindings-PCI-qcom-ar7100-adds-binding-doc.patch
- create mode 100644 target/linux/ath79/patches-7.3/312-dt-bindings-PCI-qcom-ar7240-adds-binding-doc.patch
- create mode 100644 target/linux/ath79/patches-7.3/316-MIPS-ath79-swizzle-pci-address-for-ar71xx.patch
- create mode 100644 target/linux/ath79/patches-7.3/330-missing-registers.patch
- create mode 100644 target/linux/ath79/patches-7.3/331-MIPS-ath79-add-missing-QCA955x-GMAC-registers.patch
- create mode 100644 target/linux/ath79/patches-7.3/332-ath79-sgmii-config.patch
- create mode 100644 target/linux/ath79/patches-7.3/340-register_gpio_driver_earlier.patch
- create mode 100644 target/linux/ath79/patches-7.3/341-wifi-ath9k-always-register-system-gpios.patch
- create mode 100644 target/linux/ath79/patches-7.3/350-MIPS-ath79-ath9k-exports.patch
- create mode 100644 target/linux/ath79/patches-7.3/351-MIPS-ath79-common-exports.patch
- create mode 100644 target/linux/ath79/patches-7.3/361-MIPS-ath79-apply-the-QCA956x-timer-workaround-in-setup.patch
- create mode 100644 target/linux/ath79/patches-7.3/362-MIPS-ath79-move-the-bootstrap-reference-clock-to-setup.patch
- create mode 100644 target/linux/ath79/patches-7.3/363-dt-bindings-clock-ath79-add-the-UART1-and-PCIe-PLL-clocks.patch
- create mode 100644 target/linux/ath79/patches-7.3/364-clk-add-a-driver-for-the-ath79-PLL-controller.patch
- create mode 100644 target/linux/ath79/patches-7.3/365-MIPS-ath79-remove-the-old-clock-code.patch
- create mode 100644 target/linux/ath79/patches-7.3/370-MIPS-ath79-sanitize-symbols.patch
- create mode 100644 target/linux/ath79/patches-7.3/400-mtd-nor-support-mtd-name-from-device-tree.patch
- create mode 100644 target/linux/ath79/patches-7.3/410-mtd-cybertan-trx-parser.patch
- create mode 100644 target/linux/ath79/patches-7.3/430-mtd-ar934x-nand-driver.patch
- create mode 100644 target/linux/ath79/patches-7.3/450-mtd-spi-nor-macronix-locking-support-for-mx25l64-ser.patch
- create mode 100644 target/linux/ath79/patches-7.3/700-phy-add-ath79-usb-phys.patch
- create mode 100644 target/linux/ath79/patches-7.3/701-usb-add-more-OF-quirk-properties.patch
- create mode 100644 target/linux/ath79/patches-7.3/710-net-use-downstream-ag71xx.patch
- create mode 100644 target/linux/ath79/patches-7.3/720-mdio_bitbang_ignore_ta_value.patch
- create mode 100644 target/linux/ath79/patches-7.3/721-phy-mdio-bitbang-prevent-rescheduling-during-command.patch
- create mode 100644 target/linux/ath79/patches-7.3/730-ar8216-make-reg-access-atomic.patch
- create mode 100644 target/linux/ath79/patches-7.3/800-leds-add-reset-controller-based-driver.patch
- create mode 100644 target/linux/ath79/patches-7.3/820-mfd-syscon-support-skip-reset-control-for-syscon-devices.patch
- create mode 100644 target/linux/ath79/patches-7.3/900-unaligned_access_hacks.patch
- create mode 100644 target/linux/ath79/patches-7.3/910-mikrotik-rb4xx.patch
- create mode 100644 target/linux/ath79/patches-7.3/911-mikrotik-rb91x.patch
-
 diff --git a/include/kernel-build.mk b/include/kernel-build.mk
 index a7d83c8a0d..a39e1f2e11 100644
 --- a/include/kernel-build.mk
@@ -152,10 +66,10 @@ index c94484529a..7de3d9e6c2 100644
  
 diff --git a/target/linux/ath79/config-7.3 b/target/linux/ath79/config-7.3
 new file mode 100644
-index 0000000000..6f13aa6c46
+index 0000000000..4448319d3a
 --- /dev/null
 +++ b/target/linux/ath79/config-7.3
-@@ -0,0 +1,222 @@
+@@ -0,0 +1,223 @@
 +# CONFIG_AG71XX is not set
 +CONFIG_AG71XX_LEGACY=y
 +# CONFIG_AG71XX_LEGACY_DEBUG is not set
@@ -377,13 +291,14 @@ index 0000000000..6f13aa6c46
 +CONFIG_TINY_SRCU=y
 +CONFIG_USB_SUPPORT=y
 +CONFIG_USE_OF=y
++CONFIG_WATCHDOG_CORE=y
 +CONFIG_ZBOOT_LOAD_ADDRESS=0x0
 diff --git a/target/linux/ath79/patches-7.3/010-MIPS-ath79-remove-dead-symbols.patch b/target/linux/ath79/patches-7.3/010-MIPS-ath79-remove-dead-symbols.patch
 new file mode 100644
-index 0000000000..6e11f5ae32
+index 0000000000..c5564945eb
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/010-MIPS-ath79-remove-dead-symbols.patch
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,45 @@
 +From 6494fb3525408824cdf2355794f37afe35f8c0f6 Mon Sep 17 00:00:00 2001
 +From: Rosen Penev <rosenp@gmail.com>
 +Date: Sun, 14 Jun 2026 15:19:35 -0700
@@ -397,6 +312,8 @@ index 0000000000..6e11f5ae32
 + arch/mips/ath79/Kconfig | 21 ---------------------
 + 1 file changed, 21 deletions(-)
 +
++diff --git a/arch/mips/ath79/Kconfig b/arch/mips/ath79/Kconfig
++index 04154128c..2ef370206 100644
 +--- a/arch/mips/ath79/Kconfig
 ++++ b/arch/mips/ath79/Kconfig
 +@@ -5,27 +5,6 @@ config SOC_AR71XX
@@ -429,10 +346,12 @@ index 0000000000..6e11f5ae32
 + 
 diff --git a/target/linux/ath79/patches-7.3/020-pci.patch b/target/linux/ath79/patches-7.3/020-pci.patch
 new file mode 100644
-index 0000000000..a2d50a0d6e
+index 0000000000..73d3d75bd5
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/020-pci.patch
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,64 @@
++diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
++index e3be29495..9c466d88f 100644
 +--- a/arch/mips/Kconfig
 ++++ b/arch/mips/Kconfig
 +@@ -238,6 +238,7 @@ config ATH79
@@ -443,6 +362,8 @@ index 0000000000..a2d50a0d6e
 + 	select SYS_HAS_CPU_MIPS32_R2
 + 	select SYS_HAS_EARLY_PRINTK
 + 	select SYS_SUPPORTS_32BIT_KERNEL
++diff --git a/arch/mips/pci/Makefile b/arch/mips/pci/Makefile
++index a6e9785b5..6dbf5205e 100644
 +--- a/arch/mips/pci/Makefile
 ++++ b/arch/mips/pci/Makefile
 +@@ -25,7 +25,6 @@ obj-$(CONFIG_PCI_XTALK_BRIDGE)	+= pci-xtalk-bridge.o
@@ -453,6 +374,8 @@ index 0000000000..a2d50a0d6e
 + obj-$(CONFIG_MIPS_COBALT)	+= fixup-cobalt.o
 + obj-$(CONFIG_LEMOTE_FULOONG2E)	+= fixup-fuloong2e.o ops-loongson2.o
 + obj-$(CONFIG_LEMOTE_MACH2F)	+= fixup-lemote2f.o ops-loongson2.o
++diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
++index d246bbe37..c3f9cf66b 100644
 +--- a/drivers/pci/controller/Kconfig
 ++++ b/drivers/pci/controller/Kconfig
 +@@ -54,6 +54,22 @@ config PCIE_APPLE
@@ -478,6 +401,8 @@ index 0000000000..a2d50a0d6e
 + config PCI_VERSATILE
 + 	bool "ARM Versatile PB PCI controller"
 + 	depends on ARCH_VERSATILE || COMPILE_TEST
++diff --git a/drivers/pci/controller/Makefile b/drivers/pci/controller/Makefile
++index d478743b5..65f60545a 100644
 +--- a/drivers/pci/controller/Makefile
 ++++ b/drivers/pci/controller/Makefile
 +@@ -42,6 +42,8 @@ obj-$(CONFIG_PCIE_HISI_ERR) += pcie-hisi-error.o
@@ -491,10 +416,10 @@ index 0000000000..a2d50a0d6e
 + obj-y				+= dwc/
 diff --git a/target/linux/ath79/patches-7.3/100-reset-ath79-read-back-reset-register.patch b/target/linux/ath79/patches-7.3/100-reset-ath79-read-back-reset-register.patch
 new file mode 100644
-index 0000000000..ff4d0450b8
+index 0000000000..152fd1f146
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/100-reset-ath79-read-back-reset-register.patch
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,35 @@
 +From 661edfc3dab943a67c8821353b63cc23057f7ce9 Mon Sep 17 00:00:00 2001
 +From: David Bauer <mail@david-bauer.net>
 +Date: Tue, 9 Jan 2024 20:48:46 +0100
@@ -517,6 +442,8 @@ index 0000000000..ff4d0450b8
 + drivers/reset/reset-ath79.c | 2 ++
 + 1 file changed, 2 insertions(+)
 +
++diff --git a/drivers/reset/reset-ath79.c b/drivers/reset/reset-ath79.c
++index 1a2c0f8a5..82d13a6fb 100644
 +--- a/drivers/reset/reset-ath79.c
 ++++ b/drivers/reset/reset-ath79.c
 +@@ -35,6 +35,8 @@ static int ath79_reset_update(struct reset_controller_dev *rcdev,
@@ -530,10 +457,10 @@ index 0000000000..ff4d0450b8
 + 	return 0;
 diff --git a/target/linux/ath79/patches-7.3/101-reset-ath79-reset-ETH-switch-for-AR9344.patch b/target/linux/ath79/patches-7.3/101-reset-ath79-reset-ETH-switch-for-AR9344.patch
 new file mode 100644
-index 0000000000..4488d3a1eb
+index 0000000000..6d4dec82da
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/101-reset-ath79-reset-ETH-switch-for-AR9344.patch
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,106 @@
 +From: David Bauer <mail@david-bauer.net>
 +Date: Tue, 2 Jan 2025 19:22:40 +0100
 +Subject: [PATCH] reset: ath79: reset ETH switch for AR9344
@@ -548,6 +475,8 @@ index 0000000000..4488d3a1eb
 +
 +Signed-off-by: David Bauer <mail@david-bauer.net>
 +
++diff --git a/drivers/reset/reset-ath79.c b/drivers/reset/reset-ath79.c
++index 82d13a6fb..5ad5ef45b 100644
 +--- a/drivers/reset/reset-ath79.c
 ++++ b/drivers/reset/reset-ath79.c
 +@@ -11,24 +11,24 @@
@@ -640,10 +569,10 @@ index 0000000000..4488d3a1eb
 + 		return PTR_ERR(ath79_reset->base);
 diff --git a/target/linux/ath79/patches-7.3/301-irqchip-ath79-cpu-flush-every-write-buffer-of-a-shared-interrupt.patch b/target/linux/ath79/patches-7.3/301-irqchip-ath79-cpu-flush-every-write-buffer-of-a-shared-interrupt.patch
 new file mode 100644
-index 0000000000..782164915e
+index 0000000000..8b42c1e139
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/301-irqchip-ath79-cpu-flush-every-write-buffer-of-a-shared-interrupt.patch
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,103 @@
 +From e14609ac343ae6b659759d3e2c469a657d6b3048 Mon Sep 17 00:00:00 2001
 +From: Rosen Penev <rosenp@gmail.com>
 +Date: Thu, 5 Nov 2026 18:00:52 -0800
@@ -667,6 +596,8 @@ index 0000000000..782164915e
 + drivers/irqchip/irq-ath79-cpu.c | 29 ++++++++++++++++++-----------
 + 1 file changed, 18 insertions(+), 11 deletions(-)
 +
++diff --git a/drivers/irqchip/irq-ath79-cpu.c b/drivers/irqchip/irq-ath79-cpu.c
++index 9b7273a7f..6bbbdf7ff 100644
 +--- a/drivers/irqchip/irq-ath79-cpu.c
 ++++ b/drivers/irqchip/irq-ath79-cpu.c
 +@@ -10,6 +10,7 @@
@@ -747,10 +678,10 @@ index 0000000000..782164915e
 + 	return mips_cpu_irq_of_init(node, parent);
 diff --git a/target/linux/ath79/patches-7.3/310-dt-bindings-PCI-qcom-ar7100-adds-binding-doc.patch b/target/linux/ath79/patches-7.3/310-dt-bindings-PCI-qcom-ar7100-adds-binding-doc.patch
 new file mode 100644
-index 0000000000..cf0a75c791
+index 0000000000..3df098c639
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/310-dt-bindings-PCI-qcom-ar7100-adds-binding-doc.patch
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,101 @@
 +From 4a4f869ec58ed8910b9b2e68d0eee50957e9bb20 Mon Sep 17 00:00:00 2001
 +From: John Crispin <john@phrozen.org>
 +Date: Mon, 25 Jun 2018 15:52:10 +0200
@@ -808,12 +739,56 @@ index 0000000000..cf0a75c791
 ++		interrupt-map-mask = <0 0 0 1>;
 ++		interrupt-map = <0 0 0 0 &pcie0 0>;
 ++	};
++diff --git a/Documentation/devicetree/bindings/pci/qcom,ar7100-pci.txt b/Documentation/devicetree/bindings/pci/qcom,ar7100-pci.txt
++new file mode 100644
++index 000000000..74edc999d
++--- /dev/null
+++++ b/Documentation/devicetree/bindings/pci/qcom,ar7100-pci.txt
++@@ -0,0 +1,38 @@
+++* Qualcomm Atheros AR7100 PCI express root complex
+++
+++Required properties:
+++- compatible: should contain "qcom,ar7100-pci" to identify the core.
+++- reg: Should contain the register ranges as listed in the reg-names property.
+++- reg-names: Definition: Must include the following entries
+++	- "cfg_base"	IO Memory
+++- #address-cells: set to <3>
+++- #size-cells: set to <2>
+++- ranges: ranges for the PCI memory and I/O regions
+++- interrupt-map-mask and interrupt-map: standard PCI
+++	properties to define the mapping of the PCIe interface to interrupt
+++	numbers.
+++- #interrupt-cells: set to <1>
+++- interrupt-controller: define to enable the builtin IRQ cascade.
+++
+++Optional properties:
+++- interrupt-parent: phandle to the MIPS IRQ controller
+++
+++* Example for ar7100
+++	pcie@180c0000 {
+++		compatible = "qca,ar7100-pci";
+++		#address-cells = <3>;
+++		#size-cells = <2>;
+++		bus-range = <0x0 0x0>;
+++		reg = <0x17010000 0x100>;
+++		reg-names = "cfg_base";
+++		ranges = <0x2000000 0 0x10000000 0x10000000 0 0x07000000
+++			  0x1000000 0 0x00000000 0x00000000 0 0x00000001>;
+++		interrupt-parent = <&cpuintc>;
+++		interrupts = <2>;
+++
+++		interrupt-controller;
+++		#interrupt-cells = <1>;
+++
+++		interrupt-map-mask = <0 0 0 1>;
+++		interrupt-map = <0 0 0 0 &pcie0 0>;
+++	};
 diff --git a/target/linux/ath79/patches-7.3/312-dt-bindings-PCI-qcom-ar7240-adds-binding-doc.patch b/target/linux/ath79/patches-7.3/312-dt-bindings-PCI-qcom-ar7240-adds-binding-doc.patch
 new file mode 100644
-index 0000000000..a32c9bdcde
+index 0000000000..181bbd3170
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/312-dt-bindings-PCI-qcom-ar7240-adds-binding-doc.patch
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,109 @@
 +From ea27764bc3ef2a05decf3ae05edffc289cd0d93c Mon Sep 17 00:00:00 2001
 +From: John Crispin <john@phrozen.org>
 +Date: Mon, 25 Jun 2018 15:52:02 +0200
@@ -875,12 +850,60 @@ index 0000000000..a32c9bdcde
 ++		interrupt-map-mask = <0 0 0 1>;
 ++		interrupt-map = <0 0 0 0 &pcie0 0>;
 ++	};
++diff --git a/Documentation/devicetree/bindings/pci/qcom,ar7240-pci.txt b/Documentation/devicetree/bindings/pci/qcom,ar7240-pci.txt
++new file mode 100644
++index 000000000..8737c5d0d
++--- /dev/null
+++++ b/Documentation/devicetree/bindings/pci/qcom,ar7240-pci.txt
++@@ -0,0 +1,42 @@
+++* Qualcomm Atheros AR724X PCI express root complex
+++
+++Required properties:
+++- compatible: should contain "qcom,ar7240-pci" to identify the core.
+++- reg: Should contain the register ranges as listed in the reg-names property.
+++- reg-names: Definition: Must include the following entries
+++	- "crp_base"	Configuration registers
+++	- "ctrl_base"	Control registers
+++	- "cfg_base"	IO Memory
+++- #address-cells: set to <3>
+++- #size-cells: set to <2>
+++- ranges: ranges for the PCI memory and I/O regions
+++- interrupt-map-mask and interrupt-map: standard PCI
+++	properties to define the mapping of the PCIe interface to interrupt
+++	numbers.
+++- #interrupt-cells: set to <1>
+++- interrupt-parent: phandle to the MIPS IRQ controller
+++
+++Optional properties:
+++- interrupt-controller: define to enable the builtin IRQ cascade.
+++
+++* Example for qca9557
+++	pcie@180c0000 {
+++		compatible = "qcom,ar7240-pci";
+++		#address-cells = <3>;
+++		#size-cells = <2>;
+++		bus-range = <0x0 0x0>;
+++		reg = <0x180c0000 0x1000>,
+++		      <0x180f0000 0x100>,
+++		      <0x14000000 0x1000>;
+++		reg-names = "crp_base", "ctrl_base", "cfg_base";
+++		ranges = <0x2000000 0 0x10000000 0x10000000 0 0x04000000
+++			  0x1000000 0 0x00000000 0x00000000 0 0x00000001>;
+++		interrupt-parent = <&intc2>;
+++		interrupts = <1>;
+++
+++		interrupt-controller;
+++		#interrupt-cells = <1>;
+++
+++		interrupt-map-mask = <0 0 0 1>;
+++		interrupt-map = <0 0 0 0 &pcie0 0>;
+++	};
 diff --git a/target/linux/ath79/patches-7.3/316-MIPS-ath79-swizzle-pci-address-for-ar71xx.patch b/target/linux/ath79/patches-7.3/316-MIPS-ath79-swizzle-pci-address-for-ar71xx.patch
 new file mode 100644
-index 0000000000..208be65678
+index 0000000000..3dc26cc463
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/316-MIPS-ath79-swizzle-pci-address-for-ar71xx.patch
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,96 @@
 +From: Gabor Juhos <juhosg@openwrt.org>
 +Subject: [PATCH] ar71xx: swizzle address for PCI byte/word access on AR71xx
 +
@@ -934,12 +957,55 @@ index 0000000000..208be65678
 ++# define __mem_ioswabq(a, x)     cpu_to_le64(x)
 ++
 ++#endif /* __ASM_MACH_ATH79_MANGLE_PORT_H */
++diff --git a/arch/mips/include/asm/mach-ath79/mangle-port.h b/arch/mips/include/asm/mach-ath79/mangle-port.h
++new file mode 100644
++index 000000000..83806694f
++--- /dev/null
+++++ b/arch/mips/include/asm/mach-ath79/mangle-port.h
++@@ -0,0 +1,37 @@
+++/*
+++ *  Copyright (C) 2012 Gabor Juhos <juhosg@openwrt.org>
+++ *
+++ *  This file was derived from: inlude/asm-mips/mach-generic/mangle-port.h
+++ *      Copyright (C) 2003, 2004 Ralf Baechle
+++ *
+++ *  This program is free software; you can redistribute it and/or modify it
+++ *  under the terms of the GNU General Public License version 2 as published
+++ *  by the Free Software Foundation.
+++ */
+++
+++#ifndef __ASM_MACH_ATH79_MANGLE_PORT_H
+++#define __ASM_MACH_ATH79_MANGLE_PORT_H
+++
+++#ifdef CONFIG_PCI_ATH79
+++extern unsigned long (ath79_pci_swizzle_b)(unsigned long port);
+++extern unsigned long (ath79_pci_swizzle_w)(unsigned long port);
+++#else
+++#define ath79_pci_swizzle_b(port) (port)
+++#define ath79_pci_swizzle_w(port) (port)
+++#endif
+++
+++#define __swizzle_addr_b(port)	ath79_pci_swizzle_b(port)
+++#define __swizzle_addr_w(port)	ath79_pci_swizzle_w(port)
+++#define __swizzle_addr_l(port)	(port)
+++#define __swizzle_addr_q(port)	(port)
+++
+++# define ioswabb(a, x)           (x)
+++# define __mem_ioswabb(a, x)     (x)
+++# define ioswabw(a, x)           (x)
+++# define __mem_ioswabw(a, x)     cpu_to_le16(x)
+++# define ioswabl(a, x)           (x)
+++# define __mem_ioswabl(a, x)     cpu_to_le32(x)
+++# define ioswabq(a, x)           (x)
+++# define __mem_ioswabq(a, x)     cpu_to_le64(x)
+++
+++#endif /* __ASM_MACH_ATH79_MANGLE_PORT_H */
 diff --git a/target/linux/ath79/patches-7.3/330-missing-registers.patch b/target/linux/ath79/patches-7.3/330-missing-registers.patch
 new file mode 100644
-index 0000000000..e8fc448552
+index 0000000000..0f9f30e6bb
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/330-missing-registers.patch
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,22 @@
 +From: Christian Lamparter <chunkeey@gmail.com>
 +Subject: [PATCH] ath79: gmac: add parsers for rxd(v)- and tx(d|en)-delay for
 +
@@ -947,6 +1013,8 @@ index 0000000000..e8fc448552
 +
 +    Signed-off-by: Christian Lamparter <chunkeey@gmail.com>
 +
++diff --git a/arch/mips/include/asm/mach-ath79/ar71xx_regs.h b/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
++index 5f8370607..f29f03b3f 100644
 +--- a/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
 ++++ b/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
 +@@ -1227,6 +1227,10 @@
@@ -962,10 +1030,10 @@ index 0000000000..e8fc448552
 +  * QCA953X GMAC Interface
 diff --git a/target/linux/ath79/patches-7.3/331-MIPS-ath79-add-missing-QCA955x-GMAC-registers.patch b/target/linux/ath79/patches-7.3/331-MIPS-ath79-add-missing-QCA955x-GMAC-registers.patch
 new file mode 100644
-index 0000000000..e0272ad367
+index 0000000000..d533eeb52a
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/331-MIPS-ath79-add-missing-QCA955x-GMAC-registers.patch
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,92 @@
 +From 60efe35257b063ce584968f9f80b437030ce6ba6 Mon Sep 17 00:00:00 2001
 +From: David Bauer <mail@david-bauer.net>
 +Date: Mon, 18 Mar 2019 00:54:06 +0100
@@ -982,6 +1050,8 @@ index 0000000000..e0272ad367
 + .../mips/include/asm/mach-ath79/ar71xx_regs.h | 54 +++++++++++++++++++
 + 1 file changed, 54 insertions(+)
 +
++diff --git a/arch/mips/include/asm/mach-ath79/ar71xx_regs.h b/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
++index f29f03b3f..7fc359e2f 100644
 +--- a/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
 ++++ b/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
 +@@ -1247,7 +1247,12 @@
@@ -1058,10 +1128,10 @@ index 0000000000..e0272ad367
 +  */
 diff --git a/target/linux/ath79/patches-7.3/332-ath79-sgmii-config.patch b/target/linux/ath79/patches-7.3/332-ath79-sgmii-config.patch
 new file mode 100644
-index 0000000000..4c2b94899a
+index 0000000000..4856ae2e8b
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/332-ath79-sgmii-config.patch
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,32 @@
 +From: David Bauer <mail@david-bauer.net>
 +Subject: [PATCH] ath79: force SGMII SerDes mode to MAC operation
 +
@@ -1083,6 +1153,8 @@ index 0000000000..4c2b94899a
 + arch/mips/include/asm/mach-ath79/ar71xx_regs.h           | 1 +
 + 1 files changed, 1 insertion(+)
 +
++diff --git a/arch/mips/include/asm/mach-ath79/ar71xx_regs.h b/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
++index 7fc359e2f..0d2886a0a 100644
 +--- a/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
 ++++ b/arch/mips/include/asm/mach-ath79/ar71xx_regs.h
 +@@ -1376,5 +1376,6 @@
@@ -1094,10 +1166,10 @@ index 0000000000..4c2b94899a
 + #endif /* __ASM_MACH_AR71XX_REGS_H */
 diff --git a/target/linux/ath79/patches-7.3/340-register_gpio_driver_earlier.patch b/target/linux/ath79/patches-7.3/340-register_gpio_driver_earlier.patch
 new file mode 100644
-index 0000000000..963466f577
+index 0000000000..48a953ca0e
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/340-register_gpio_driver_earlier.patch
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,28 @@
 +From: John Crispin <john@phrozen.org>
 +Subject: ath79: Register GPIO driver earlier
 +
@@ -1109,6 +1181,8 @@ index 0000000000..963466f577
 + drivers/gpio/gpio-ath79.c                     | 6 +++++-
 + 1 file changed, 5 insertions(+), 1 deletion(-)
 +
++diff --git a/drivers/gpio/gpio-ath79.c b/drivers/gpio/gpio-ath79.c
++index aa37579c9..43eda3df6 100644
 +--- a/drivers/gpio/gpio-ath79.c
 ++++ b/drivers/gpio/gpio-ath79.c
 +@@ -341,7 +341,11 @@ static struct platform_driver ath79_gpio_driver = {
@@ -1126,10 +1200,10 @@ index 0000000000..963466f577
 + MODULE_LICENSE("GPL v2");
 diff --git a/target/linux/ath79/patches-7.3/341-wifi-ath9k-always-register-system-gpios.patch b/target/linux/ath79/patches-7.3/341-wifi-ath9k-always-register-system-gpios.patch
 new file mode 100644
-index 0000000000..432ef0e2cf
+index 0000000000..6c093d1a78
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/341-wifi-ath9k-always-register-system-gpios.patch
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,45 @@
 +From af548d46835ca1303ddcd4fd0e9334e226a2f254 Mon Sep 17 00:00:00 2001
 +From: Edoardo Pinci <epinci@outlook.com>
 +Date: Sun, 27 Sep 2026 15:51:27 +0200
@@ -1149,6 +1223,8 @@ index 0000000000..432ef0e2cf
 + drivers/gpio/gpio-ath79.c | 8 --------
 + 1 file changed, 8 deletions(-)
 +
++diff --git a/drivers/gpio/gpio-ath79.c b/drivers/gpio/gpio-ath79.c
++index 43eda3df6..78b547dfa 100644
 +--- a/drivers/gpio/gpio-ath79.c
 ++++ b/drivers/gpio/gpio-ath79.c
 +@@ -214,7 +214,6 @@ static const struct of_device_id ath79_gpio_of_match[] = {
@@ -1175,10 +1251,10 @@ index 0000000000..432ef0e2cf
 + {
 diff --git a/target/linux/ath79/patches-7.3/350-MIPS-ath79-ath9k-exports.patch b/target/linux/ath79/patches-7.3/350-MIPS-ath79-ath9k-exports.patch
 new file mode 100644
-index 0000000000..6bb0a7ecb6
+index 0000000000..dda43fc229
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/350-MIPS-ath79-ath9k-exports.patch
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,40 @@
 +From: John Crispin <john@phrozen.org>
 +Subject: [PATCH] ath79: make ahb wifi work
 +
@@ -1188,6 +1264,8 @@ index 0000000000..6bb0a7ecb6
 + mips/include/asm/mach-ath79/ath79.h           | 1+
 + 1 file changed, 4 insertions(+)
 +
++diff --git a/arch/mips/ath79/common.c b/arch/mips/ath79/common.c
++index 137abbc65..81c292b7b 100644
 +--- a/arch/mips/ath79/common.c
 ++++ b/arch/mips/ath79/common.c
 +@@ -31,11 +31,13 @@ EXPORT_SYMBOL_GPL(ath79_ddr_freq);
@@ -1205,6 +1283,8 @@ index 0000000000..6bb0a7ecb6
 + static void __iomem *ath79_ddr_wb_flush_base;
 + static void __iomem *ath79_ddr_pci_win_base;
 + 
++diff --git a/arch/mips/include/asm/mach-ath79/ath79.h b/arch/mips/include/asm/mach-ath79/ath79.h
++index 70cda7449..0066522da 100644
 +--- a/arch/mips/include/asm/mach-ath79/ath79.h
 ++++ b/arch/mips/include/asm/mach-ath79/ath79.h
 +@@ -149,6 +149,7 @@ void ath79_ddr_wb_flush(unsigned int reg);
@@ -1217,10 +1297,10 @@ index 0000000000..6bb0a7ecb6
 + static inline void ath79_pll_wr(unsigned reg, u32 val)
 diff --git a/target/linux/ath79/patches-7.3/351-MIPS-ath79-common-exports.patch b/target/linux/ath79/patches-7.3/351-MIPS-ath79-common-exports.patch
 new file mode 100644
-index 0000000000..befcf2d50f
+index 0000000000..1febcdd02c
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/351-MIPS-ath79-common-exports.patch
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,28 @@
 +From: Luiz Angelo Daros de Luca <luizluca@gmail.com>
 +Subject: [PATCH] ath79: export ath79_pll_base
 +
@@ -1237,6 +1317,8 @@ index 0000000000..befcf2d50f
 + arch/mips/ath79/common.c                      | 1 +
 + 1 file changed, 1 insertions(+)
 +
++diff --git a/arch/mips/ath79/common.c b/arch/mips/ath79/common.c
++index 81c292b7b..81726e143 100644
 +--- a/arch/mips/ath79/common.c
 ++++ b/arch/mips/ath79/common.c
 +@@ -34,6 +34,7 @@ unsigned int ath79_soc_rev;
@@ -1247,12 +1329,487 @@ index 0000000000..befcf2d50f
 + void __iomem *ath79_reset_base;
 + EXPORT_SYMBOL_GPL(ath79_reset_base);
 + void __iomem *ath79_ddr_base;
+diff --git a/target/linux/ath79/patches-7.3/356-watchdog-ath79_wdt-depend-on-OF-and-allow-COMPILE_TEST.patch b/target/linux/ath79/patches-7.3/356-watchdog-ath79_wdt-depend-on-OF-and-allow-COMPILE_TEST.patch
+new file mode 100644
+index 0000000000..2e7b72a1a3
+--- /dev/null
++++ b/target/linux/ath79/patches-7.3/356-watchdog-ath79_wdt-depend-on-OF-and-allow-COMPILE_TEST.patch
+@@ -0,0 +1,50 @@
++From: Rosen Penev <rosenp@gmail.com>
++Subject: [PATCH] watchdog: ath79_wdt: depend on OF and allow COMPILE_TEST
++
++This has always been an OF driver. Depend on OF in Kconfig.
++
++Allow COMPILE_TEST on all architectures, not just ARM.
++
++Signed-off-by: Rosen Penev <rosenp@gmail.com>
++---
++diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
++index f7d0a0c2c..eaad127cd 100644
++--- a/drivers/watchdog/Kconfig
+++++ b/drivers/watchdog/Kconfig
++@@ -1825,7 +1825,8 @@ config M54xx_WATCHDOG
++ 
++ config ATH79_WDT
++ 	tristate "Atheros AR71XX/AR724X/AR913X hardware watchdog"
++-	depends on ATH79 || (ARM && COMPILE_TEST)
+++	depends on ATH79 || COMPILE_TEST
+++	depends on OF
++ 	help
++ 	  Hardware driver for the built-in watchdog timer on the Atheros
++ 	  AR71XX/AR724X/AR913X SoCs.
++diff --git a/drivers/watchdog/ath79_wdt.c b/drivers/watchdog/ath79_wdt.c
++index 7df703e98..409a40b14 100644
++--- a/drivers/watchdog/ath79_wdt.c
+++++ b/drivers/watchdog/ath79_wdt.c
++@@ -295,13 +295,11 @@ static void ath79_wdt_shutdown(struct platform_device *pdev)
++ 	ath79_wdt_disable();
++ }
++ 
++-#ifdef CONFIG_OF
++ static const struct of_device_id ath79_wdt_match[] = {
++ 	{ .compatible = "qca,ar7130-wdt" },
++ 	{},
++ };
++ MODULE_DEVICE_TABLE(of, ath79_wdt_match);
++-#endif
++ 
++ static struct platform_driver ath79_wdt_driver = {
++ 	.probe		= ath79_wdt_probe,
++@@ -309,7 +307,7 @@ static struct platform_driver ath79_wdt_driver = {
++ 	.shutdown	= ath79_wdt_shutdown,
++ 	.driver		= {
++ 		.name	= DRIVER_NAME,
++-		.of_match_table = of_match_ptr(ath79_wdt_match),
+++		.of_match_table = ath79_wdt_match,
++ 	},
++ };
++ 
+diff --git a/target/linux/ath79/patches-7.3/357-watchdog-ath79_wdt-convert-to-the-watchdog-core.patch b/target/linux/ath79/patches-7.3/357-watchdog-ath79_wdt-convert-to-the-watchdog-core.patch
+new file mode 100644
+index 0000000000..e0ca423189
+--- /dev/null
++++ b/target/linux/ath79/patches-7.3/357-watchdog-ath79_wdt-convert-to-the-watchdog-core.patch
+@@ -0,0 +1,413 @@
++From: Rosen Penev <rosenp@gmail.com>
++Subject: [PATCH] watchdog: ath79_wdt: convert to the watchdog core
++
++The driver open-codes the /dev/watchdog interface with a miscdevice and
++keeps its state in globals. Convert it to the watchdog core:
++
++- keep the registers, clock rate and watchdog_device in a per-device
++  struct instead of globals. This also fixes a bug: after a failed probe
++  or an unbind, the global register pointer was left set, so every later
++  probe, such as a retry after -EPROBE_DEFER from the clock, failed
++  with -EBUSY;
++- let the core handle open/release, magic close, nowayout and the
++  ioctls;
++- report the hardware limit as max_hw_heartbeat_ms rather than capping
++  the timeout to it, so that longer timeouts are handled by the core's
++  pinging. The TIMER register counts down at the watchdog clock rate,
++  so it covers only U32_MAX / rate seconds: about 107 s from the 40 MHz
++  reference clock on QCA955x, about 21 s from a 200 MHz AHB clock on
++  AR913x;
++- take the timeout from the "timeout-sec" DT property or the module
++  parameter through watchdog_init_timeout(), falling back to 15 s as
++  before;
++- replace the .shutdown hook with watchdog_stop_on_reboot();
++- if the bootloader left the watchdog running with the full chip reset
++  action, mark it WDOG_HW_RUNNING so that the core keeps it alive until
++  userspace takes over. The timer is not touched in probe: the core
++  pings it on registration when handle_boot_enabled is set and leaves
++  the bootloader's countdown alone otherwise.
++
++Tested on a TP-Link Archer C7 v2 (QCA9558) running linux-next with the
++driver as a module:
++- ping then magic close stops it; close without magic resets the board
++  after the 15 s timeout, and the next boot reports WDIOF_CARDRESET;
++- a 150 s timeout, beyond the 107 s hardware limit, resets the board
++  150 s after the last ping;
++- a watchdog started from the bootloader with a 107 s timer is kept
++  alive by the core past 107 s until userspace opens it; with
++  watchdog.handle_boot_enabled=0 the board resets when the bootloader's
++  107 s countdown expires, not 15 s after the driver loads;
++- WDIOC_SETTIMEOUT to 30 s and no more pings resets the board 30 s after
++  the last ping;
++- rmmod and insmod work, and with nowayout=1 timeout=20 a magic close
++  does not stop it and the board resets 20 s later.
++
++Signed-off-by: Rosen Penev <rosenp@gmail.com>
++---
++diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
++index eaad127cd..a0bb1d63a 100644
++--- a/drivers/watchdog/Kconfig
+++++ b/drivers/watchdog/Kconfig
++@@ -1827,6 +1827,7 @@ config ATH79_WDT
++ 	tristate "Atheros AR71XX/AR724X/AR913X hardware watchdog"
++ 	depends on ATH79 || COMPILE_TEST
++ 	depends on OF
+++	select WATCHDOG_CORE
++ 	help
++ 	  Hardware driver for the built-in watchdog timer on the Atheros
++ 	  AR71XX/AR724X/AR913X SoCs.
++diff --git a/drivers/watchdog/ath79_wdt.c b/drivers/watchdog/ath79_wdt.c
++index 409a40b14..48787a3d2 100644
++--- a/drivers/watchdog/ath79_wdt.c
+++++ b/drivers/watchdog/ath79_wdt.c
++@@ -13,25 +13,18 @@
++  *	Copyright (C) 2000 Oleg Drokin <green@crimea.edu>
++  */
++ 
++-#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++-
++ #include <linux/bitops.h>
+++#include <linux/clk.h>
++ #include <linux/delay.h>
++-#include <linux/errno.h>
++-#include <linux/fs.h>
+++#include <linux/err.h>
++ #include <linux/io.h>
++-#include <linux/kernel.h>
++-#include <linux/miscdevice.h>
+++#include <linux/math64.h>
+++#include <linux/minmax.h>
++ #include <linux/module.h>
++ #include <linux/moduleparam.h>
+++#include <linux/of.h>
++ #include <linux/platform_device.h>
++-#include <linux/types.h>
++ #include <linux/watchdog.h>
++-#include <linux/clk.h>
++-#include <linux/err.h>
++-#include <linux/of.h>
++-#include <linux/of_platform.h>
++-#include <linux/uaccess.h>
++ 
++ #define DRIVER_NAME	"ath79-wdt"
++ 
++@@ -52,42 +45,45 @@ module_param(nowayout, bool, 0);
++ MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started "
++ 			   "(default=" __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
++ 
++-static int timeout = WDT_TIMEOUT;
++-module_param(timeout, int, 0);
+++static unsigned int timeout;
+++module_param(timeout, uint, 0);
++ MODULE_PARM_DESC(timeout, "Watchdog timeout in seconds "
++ 			  "(default=" __MODULE_STRING(WDT_TIMEOUT) "s)");
++ 
++-static unsigned long wdt_flags;
++-
++-#define WDT_FLAGS_BUSY		0
++-#define WDT_FLAGS_EXPECT_CLOSE	1
++-
++-static struct clk *wdt_clk;
++-static unsigned long wdt_freq;
++-static int boot_status;
++-static int max_timeout;
++-static void __iomem *wdt_base;
+++struct ath79_wdt {
+++	struct watchdog_device wdd;
+++	void __iomem *base;
+++	unsigned long freq;
+++};
++ 
++-static inline void ath79_wdt_wr(unsigned reg, u32 val)
+++static inline void ath79_wdt_wr(struct ath79_wdt *wdt, unsigned int reg,
+++				u32 val)
++ {
++-	iowrite32(val, wdt_base + reg);
+++	iowrite32(val, wdt->base + reg);
++ }
++ 
++-static inline u32 ath79_wdt_rr(unsigned reg)
+++static inline u32 ath79_wdt_rr(struct ath79_wdt *wdt, unsigned int reg)
++ {
++-	return ioread32(wdt_base + reg);
+++	return ioread32(wdt->base + reg);
++ }
++ 
++-static inline void ath79_wdt_keepalive(void)
+++static int ath79_wdt_ping(struct watchdog_device *wdd)
++ {
++-	ath79_wdt_wr(WDOG_REG_TIMER, wdt_freq * timeout);
+++	struct ath79_wdt *wdt = watchdog_get_drvdata(wdd);
+++	unsigned int ms = min(wdd->timeout * 1000, wdd->max_hw_heartbeat_ms);
+++
+++	ath79_wdt_wr(wdt, WDOG_REG_TIMER, div_u64((u64)wdt->freq * ms, 1000));
++ 	/* flush write */
++-	ath79_wdt_rr(WDOG_REG_TIMER);
+++	ath79_wdt_rr(wdt, WDOG_REG_TIMER);
+++
+++	return 0;
++ }
++ 
++-static inline void ath79_wdt_enable(void)
+++static int ath79_wdt_start(struct watchdog_device *wdd)
++ {
++-	ath79_wdt_keepalive();
+++	struct ath79_wdt *wdt = watchdog_get_drvdata(wdd);
+++
+++	ath79_wdt_ping(wdd);
++ 
++ 	/*
++ 	 * Updating the TIMER register requires a few microseconds
++@@ -97,202 +93,80 @@ static inline void ath79_wdt_enable(void)
++ 	 */
++ 	udelay(2);
++ 
++-	ath79_wdt_wr(WDOG_REG_CTRL, WDOG_CTRL_ACTION_FCR);
++-	/* flush write */
++-	ath79_wdt_rr(WDOG_REG_CTRL);
++-}
++-
++-static inline void ath79_wdt_disable(void)
++-{
++-	ath79_wdt_wr(WDOG_REG_CTRL, WDOG_CTRL_ACTION_NONE);
+++	ath79_wdt_wr(wdt, WDOG_REG_CTRL, WDOG_CTRL_ACTION_FCR);
++ 	/* flush write */
++-	ath79_wdt_rr(WDOG_REG_CTRL);
++-}
++-
++-static int ath79_wdt_set_timeout(int val)
++-{
++-	if (val < 1 || val > max_timeout)
++-		return -EINVAL;
++-
++-	timeout = val;
++-	ath79_wdt_keepalive();
+++	ath79_wdt_rr(wdt, WDOG_REG_CTRL);
++ 
++ 	return 0;
++ }
++ 
++-static int ath79_wdt_open(struct inode *inode, struct file *file)
+++static int ath79_wdt_stop(struct watchdog_device *wdd)
++ {
++-	if (test_and_set_bit(WDT_FLAGS_BUSY, &wdt_flags))
++-		return -EBUSY;
++-
++-	clear_bit(WDT_FLAGS_EXPECT_CLOSE, &wdt_flags);
++-	ath79_wdt_enable();
+++	struct ath79_wdt *wdt = watchdog_get_drvdata(wdd);
++ 
++-	return stream_open(inode, file);
++-}
++-
++-static int ath79_wdt_release(struct inode *inode, struct file *file)
++-{
++-	if (test_bit(WDT_FLAGS_EXPECT_CLOSE, &wdt_flags))
++-		ath79_wdt_disable();
++-	else {
++-		pr_crit("device closed unexpectedly, watchdog timer will not stop!\n");
++-		ath79_wdt_keepalive();
++-	}
++-
++-	clear_bit(WDT_FLAGS_BUSY, &wdt_flags);
++-	clear_bit(WDT_FLAGS_EXPECT_CLOSE, &wdt_flags);
+++	ath79_wdt_wr(wdt, WDOG_REG_CTRL, WDOG_CTRL_ACTION_NONE);
+++	/* flush write */
+++	ath79_wdt_rr(wdt, WDOG_REG_CTRL);
++ 
++ 	return 0;
++ }
++ 
++-static ssize_t ath79_wdt_write(struct file *file, const char *data,
++-				size_t len, loff_t *ppos)
++-{
++-	if (len) {
++-		if (!nowayout) {
++-			size_t i;
++-
++-			clear_bit(WDT_FLAGS_EXPECT_CLOSE, &wdt_flags);
++-
++-			for (i = 0; i != len; i++) {
++-				char c;
++-
++-				if (get_user(c, data + i))
++-					return -EFAULT;
++-
++-				if (c == 'V')
++-					set_bit(WDT_FLAGS_EXPECT_CLOSE,
++-						&wdt_flags);
++-			}
++-		}
++-
++-		ath79_wdt_keepalive();
++-	}
++-
++-	return len;
++-}
++-
++ static const struct watchdog_info ath79_wdt_info = {
++ 	.options		= WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
++ 				  WDIOF_MAGICCLOSE | WDIOF_CARDRESET,
++-	.firmware_version	= 0,
++ 	.identity		= "ATH79 watchdog",
++ };
++ 
++-static long ath79_wdt_ioctl(struct file *file, unsigned int cmd,
++-			    unsigned long arg)
++-{
++-	void __user *argp = (void __user *)arg;
++-	int __user *p = argp;
++-	int err;
++-	int t;
++-
++-	switch (cmd) {
++-	case WDIOC_GETSUPPORT:
++-		err = copy_to_user(argp, &ath79_wdt_info,
++-				   sizeof(ath79_wdt_info)) ? -EFAULT : 0;
++-		break;
++-
++-	case WDIOC_GETSTATUS:
++-		err = put_user(0, p);
++-		break;
++-
++-	case WDIOC_GETBOOTSTATUS:
++-		err = put_user(boot_status, p);
++-		break;
++-
++-	case WDIOC_KEEPALIVE:
++-		ath79_wdt_keepalive();
++-		err = 0;
++-		break;
++-
++-	case WDIOC_SETTIMEOUT:
++-		err = get_user(t, p);
++-		if (err)
++-			break;
++-
++-		err = ath79_wdt_set_timeout(t);
++-		if (err)
++-			break;
++-		fallthrough;
++-
++-	case WDIOC_GETTIMEOUT:
++-		err = put_user(timeout, p);
++-		break;
++-
++-	default:
++-		err = -ENOTTY;
++-		break;
++-	}
++-
++-	return err;
++-}
++-
++-static const struct file_operations ath79_wdt_fops = {
+++static const struct watchdog_ops ath79_wdt_ops = {
++ 	.owner		= THIS_MODULE,
++-	.write		= ath79_wdt_write,
++-	.unlocked_ioctl	= ath79_wdt_ioctl,
++-	.compat_ioctl	= compat_ptr_ioctl,
++-	.open		= ath79_wdt_open,
++-	.release	= ath79_wdt_release,
++-};
++-
++-static struct miscdevice ath79_wdt_miscdev = {
++-	.minor = WATCHDOG_MINOR,
++-	.name = "watchdog",
++-	.fops = &ath79_wdt_fops,
+++	.start		= ath79_wdt_start,
+++	.stop		= ath79_wdt_stop,
+++	.ping		= ath79_wdt_ping,
++ };
++ 
++ static int ath79_wdt_probe(struct platform_device *pdev)
++ {
+++	struct device *dev = &pdev->dev;
+++	struct ath79_wdt *wdt;
+++	struct clk *clk;
++ 	u32 ctrl;
++-	int err;
++ 
++-	if (wdt_base)
++-		return -EBUSY;
+++	wdt = devm_kzalloc(dev, sizeof(*wdt), GFP_KERNEL);
+++	if (!wdt)
+++		return -ENOMEM;
++ 
++-	wdt_base = devm_platform_ioremap_resource(pdev, 0);
++-	if (IS_ERR(wdt_base))
++-		return PTR_ERR(wdt_base);
+++	wdt->base = devm_platform_ioremap_resource(pdev, 0);
+++	if (IS_ERR(wdt->base))
+++		return PTR_ERR(wdt->base);
++ 
++-	wdt_clk = devm_clk_get_enabled(&pdev->dev, "wdt");
++-	if (IS_ERR(wdt_clk))
++-		return PTR_ERR(wdt_clk);
+++	clk = devm_clk_get_enabled(dev, "wdt");
+++	if (IS_ERR(clk))
+++		return PTR_ERR(clk);
++ 
++-	wdt_freq = clk_get_rate(wdt_clk);
++-	if (!wdt_freq)
+++	wdt->freq = clk_get_rate(clk);
+++	if (!wdt->freq)
++ 		return -EINVAL;
++ 
++-	max_timeout = (0xfffffffful / wdt_freq);
++-	if (timeout < 1 || timeout > max_timeout) {
++-		timeout = max_timeout;
++-		dev_info(&pdev->dev,
++-			"timeout value must be 0 < timeout < %d, using %d\n",
++-			max_timeout, timeout);
++-	}
+++	wdt->wdd.info = &ath79_wdt_info;
+++	wdt->wdd.ops = &ath79_wdt_ops;
+++	wdt->wdd.parent = dev;
+++	wdt->wdd.min_timeout = 1;
+++	wdt->wdd.max_hw_heartbeat_ms = div_u64(U32_MAX * 1000ULL, wdt->freq);
+++	wdt->wdd.timeout = WDT_TIMEOUT;
++ 
++-	ctrl = ath79_wdt_rr(WDOG_REG_CTRL);
++-	boot_status = (ctrl & WDOG_CTRL_LAST_RESET) ? WDIOF_CARDRESET : 0;
+++	watchdog_set_drvdata(&wdt->wdd, wdt);
+++	watchdog_init_timeout(&wdt->wdd, timeout, dev);
+++	watchdog_set_nowayout(&wdt->wdd, nowayout);
+++	watchdog_stop_on_reboot(&wdt->wdd);
++ 
++-	err = misc_register(&ath79_wdt_miscdev);
++-	if (err) {
++-		dev_err(&pdev->dev,
++-			"unable to register misc device, err=%d\n", err);
++-		return err;
++-	}
+++	ctrl = ath79_wdt_rr(wdt, WDOG_REG_CTRL);
+++	if (ctrl & WDOG_CTRL_LAST_RESET)
+++		wdt->wdd.bootstatus = WDIOF_CARDRESET;
++ 
++-	return 0;
++-}
++-
++-static void ath79_wdt_remove(struct platform_device *pdev)
++-{
++-	misc_deregister(&ath79_wdt_miscdev);
++-}
+++	if ((ctrl & WDOG_CTRL_ACTION_MASK) == WDOG_CTRL_ACTION_FCR)
+++		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++ 
++-static void ath79_wdt_shutdown(struct platform_device *pdev)
++-{
++-	ath79_wdt_disable();
+++	return devm_watchdog_register_device(dev, &wdt->wdd);
++ }
++ 
++ static const struct of_device_id ath79_wdt_match[] = {
++@@ -303,8 +177,6 @@ MODULE_DEVICE_TABLE(of, ath79_wdt_match);
++ 
++ static struct platform_driver ath79_wdt_driver = {
++ 	.probe		= ath79_wdt_probe,
++-	.remove		= ath79_wdt_remove,
++-	.shutdown	= ath79_wdt_shutdown,
++ 	.driver		= {
++ 		.name	= DRIVER_NAME,
++ 		.of_match_table = ath79_wdt_match,
 diff --git a/target/linux/ath79/patches-7.3/361-MIPS-ath79-apply-the-QCA956x-timer-workaround-in-setup.patch b/target/linux/ath79/patches-7.3/361-MIPS-ath79-apply-the-QCA956x-timer-workaround-in-setup.patch
 new file mode 100644
-index 0000000000..61f90efed4
+index 0000000000..9ae721e54e
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/361-MIPS-ath79-apply-the-QCA956x-timer-workaround-in-setup.patch
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,63 @@
 +From: Rosen Penev <rosenp@gmail.com>
 +Subject: [PATCH] MIPS: ath79: apply the QCA956x timer workaround in setup
 +
@@ -1271,6 +1828,8 @@ index 0000000000..61f90efed4
 + arch/mips/ath79/setup.c | 13 +++++++++++++
 + 2 files changed, 13 insertions(+), 10 deletions(-)
 +
++diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
++index 050f6553f..8c5eaa4ab 100644
 +--- a/arch/mips/ath79/clock.c
 ++++ b/arch/mips/ath79/clock.c
 +@@ -523,16 +523,6 @@ static void __init qca956x_clocks_init(void __iomem *pll_base)
@@ -1290,6 +1849,8 @@ index 0000000000..61f90efed4
 + 	bootstrap = ath79_reset_rr(QCA956X_RESET_REG_BOOTSTRAP);
 + 	if (bootstrap &	QCA956X_BOOTSTRAP_REF_CLK_40)
 + 		ref_rate = 40 * 1000 * 1000;
++diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
++index 4e18cdcf6..d9e1cc77a 100644
 +--- a/arch/mips/ath79/setup.c
 ++++ b/arch/mips/ath79/setup.c
 +@@ -241,6 +241,19 @@ void __init plat_time_init(void)
@@ -1314,10 +1875,10 @@ index 0000000000..61f90efed4
 + 	np = of_get_cpu_node(0, NULL);
 diff --git a/target/linux/ath79/patches-7.3/362-MIPS-ath79-move-the-bootstrap-reference-clock-to-setup.patch b/target/linux/ath79/patches-7.3/362-MIPS-ath79-move-the-bootstrap-reference-clock-to-setup.patch
 new file mode 100644
-index 0000000000..59f15e931c
+index 0000000000..7ddd631443
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/362-MIPS-ath79-move-the-bootstrap-reference-clock-to-setup.patch
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,308 @@
 +From: Rosen Penev <rosenp@gmail.com>
 +Subject: [PATCH] MIPS: ath79: move the bootstrap reference clock to setup
 +
@@ -1336,12 +1897,18 @@ index 0000000000..59f15e931c
 +pins: a wrong rate leaves the CPU, DDR and AHB rates off, the UART baud
 +rate included.
 +
++A PLL node without a clocks property is no longer handled, and the
++error is reported. The binding has required the property since it was
++added in 2015, and every in-tree and OpenWrt device tree has it.
++
 +Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +---
-+ arch/mips/ath79/clock.c | 65 +++++-----------------------
-+ arch/mips/ath79/setup.c | 94 +++++++++++++++++++++++++++++++++++++++++
-+ 2 files changed, 105 insertions(+), 54 deletions(-)
++ arch/mips/ath79/clock.c |  65 +++++-------------------
++ arch/mips/ath79/setup.c | 106 ++++++++++++++++++++++++++++++++++++++++
++ 2 files changed, 117 insertions(+), 54 deletions(-)
 +
++diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
++index 8c5eaa4ab..6a8bef782 100644
 +--- a/arch/mips/ath79/clock.c
 ++++ b/arch/mips/ath79/clock.c
 +@@ -25,9 +25,6 @@
@@ -1489,6 +2056,8 @@ index 0000000000..59f15e931c
 + 
 + 	pll = __raw_readl(pll_base + QCA956X_PLL_CPU_CONFIG_REG);
 + 	out_div = (pll >> QCA956X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
++diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
++index d9e1cc77a..9db8e5e28 100644
 +--- a/arch/mips/ath79/setup.c
 ++++ b/arch/mips/ath79/setup.c
 +@@ -15,6 +15,8 @@
@@ -1500,7 +2069,7 @@ index 0000000000..59f15e931c
 + #include <linux/of_clk.h>
 + #include <linux/of_fdt.h>
 + #include <linux/irqchip.h>
-+@@ -235,6 +237,97 @@ void __init plat_mem_setup(void)
++@@ -235,6 +237,109 @@ void __init plat_mem_setup(void)
 + 	pm_power_off = ath79_halt;
 + }
 + 
@@ -1566,11 +2135,18 @@ index 0000000000..59f15e931c
 ++
 ++	strap_rate = ath79_bootstrap_ref_rate(&strapped);
 ++
-++	np = of_find_matching_node(NULL, ath79_pll_ids);
-++	ref_np = np ? of_parse_phandle(np, "clocks", 0) : NULL;
-++	of_node_put(np);
-++	if (!ref_np)
+++	for_each_matching_node(np, ath79_pll_ids)
+++		if (of_device_is_available(np))
+++			break;
+++	if (!np)
 ++		return;
+++
+++	ref_np = of_parse_phandle(np, "clocks", 0);
+++	of_node_put(np);
+++	if (!ref_np) {
+++		pr_err("ath79: the PLL node has no reference clock\n");
+++		return;
+++	}
 ++
 ++	if (!of_property_read_u32(ref_np, "clock-frequency", &dt_rate)) {
 ++		if (strapped && dt_rate != strap_rate)
@@ -1578,6 +2154,11 @@ index 0000000000..59f15e931c
 ++				dt_rate, strap_rate);
 ++		goto out_put;
 ++	}
+++
+++	/* stand in only for a fixed-clock that has no rate */
+++	if (!of_device_is_compatible(ref_np, "fixed-clock") ||
+++	    !of_device_is_available(ref_np))
+++		goto out_put;
 ++
 ++	hw = clk_hw_register_fixed_rate(NULL, "ref", NULL, 0, strap_rate);
 ++	if (IS_ERR(hw)) {
@@ -1598,7 +2179,7 @@ index 0000000000..59f15e931c
 + void __init plat_time_init(void)
 + {
 + 	struct device_node *np;
-+@@ -254,6 +347,7 @@ void __init plat_time_init(void)
++@@ -254,6 +359,7 @@ void __init plat_time_init(void)
 + 		ath79_reset_wr(AR71XX_RESET_REG_MISC_INT_ENABLE, misc);
 + 	}
 + 
@@ -1606,34 +2187,27 @@ index 0000000000..59f15e931c
 + 	of_clk_init(NULL);
 + 
 + 	np = of_get_cpu_node(0, NULL);
-diff --git a/target/linux/ath79/patches-7.3/363-dt-bindings-clock-ath79-add-the-UART1-and-PCIe-PLL-clocks.patch b/target/linux/ath79/patches-7.3/363-dt-bindings-clock-ath79-add-the-UART1-and-PCIe-PLL-clocks.patch
+diff --git a/target/linux/ath79/patches-7.3/363-MIPS-ath79-stop-using-ATH79_CLK_END.patch b/target/linux/ath79/patches-7.3/363-MIPS-ath79-stop-using-ATH79_CLK_END.patch
 new file mode 100644
-index 0000000000..cfa5dd094a
+index 0000000000..b681eb7fc4
 --- /dev/null
-+++ b/target/linux/ath79/patches-7.3/363-dt-bindings-clock-ath79-add-the-UART1-and-PCIe-PLL-clocks.patch
-@@ -0,0 +1,54 @@
++++ b/target/linux/ath79/patches-7.3/363-MIPS-ath79-stop-using-ATH79_CLK_END.patch
+@@ -0,0 +1,35 @@
 +From: Rosen Penev <rosenp@gmail.com>
-+Subject: [PATCH] dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
++Subject: [PATCH] MIPS: ath79: stop using ATH79_CLK_END
 +
-+Add IDs for two more clocks:
-+
-+The second, high speed UART of AR934x, which is compatible with the
-+qca,ar9330-uart one, can run from a 100 MHz clock instead of the
-+reference clock.
-+
-+AR724x, AR934x, QCA953x, QCA955x and QCA956x have a PCIe PLL, which the
-+PCIe host controller nodes need to reference.
-+
-+Drop ATH79_CLK_END instead of growing it. The number of clocks is not
-+part of the ABI, so it doesn't belong in the binding header, and the old
-+clock code now sizes its table from the IDs it uses.
++ATH79_CLK_END counts the clocks in the dt-bindings header, which means
++it has to change whenever a clock is added, but it is not part of the
++ABI. Size the clock table from the IDs that the clock code uses
++instead, so the define can be dropped from the header.
 +
 +Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +---
-+ arch/mips/ath79/clock.c               | 6 ++++--
-+ include/dt-bindings/clock/ath79-clk.h | 4 ++--
-+ 2 files changed, 6 insertions(+), 4 deletions(-)
++ arch/mips/ath79/clock.c | 6 ++++--
++ 1 file changed, 4 insertions(+), 2 deletions(-)
 +
++diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
++index 6a8bef782..55d8ef8c1 100644
 +--- a/arch/mips/ath79/clock.c
 ++++ b/arch/mips/ath79/clock.c
 +@@ -25,13 +25,15 @@
@@ -1654,24 +2228,78 @@ index 0000000000..cfa5dd094a
 + 	[ATH79_CLK_CPU] = "cpu",
 + 	[ATH79_CLK_DDR] = "ddr",
 + 	[ATH79_CLK_AHB] = "ahb",
+diff --git a/target/linux/ath79/patches-7.3/364-dt-bindings-clock-ath79-drop-ATH79_CLK_END.patch b/target/linux/ath79/patches-7.3/364-dt-bindings-clock-ath79-drop-ATH79_CLK_END.patch
+new file mode 100644
+index 0000000000..249976d816
+--- /dev/null
++++ b/target/linux/ath79/patches-7.3/364-dt-bindings-clock-ath79-drop-ATH79_CLK_END.patch
+@@ -0,0 +1,24 @@
++From: Rosen Penev <rosenp@gmail.com>
++Subject: [PATCH] dt-bindings: clock: ath79: drop ATH79_CLK_END
++
++ATH79_CLK_END only counts the clocks for the driver. No device tree uses
++it and it is not part of the ABI, and it would have to change whenever
++a clock is added. Drop it.
++
++Signed-off-by: Rosen Penev <rosenp@gmail.com>
++Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
++---
++ include/dt-bindings/clock/ath79-clk.h | 2 --
++ 1 file changed, 2 deletions(-)
++
++diff --git a/include/dt-bindings/clock/ath79-clk.h b/include/dt-bindings/clock/ath79-clk.h
++index eec8f399b..27e314525 100644
 +--- a/include/dt-bindings/clock/ath79-clk.h
 ++++ b/include/dt-bindings/clock/ath79-clk.h
-+@@ -11,7 +11,7 @@
++@@ -12,6 +12,4 @@
++ #define ATH79_CLK_REF		3
++ #define ATH79_CLK_MDIO		4
++ 
++-#define ATH79_CLK_END		5
++-
++ #endif /* __DT_BINDINGS_ATH79_CLK_H */
+diff --git a/target/linux/ath79/patches-7.3/365-dt-bindings-clock-ath79-add-the-UART1-and-PCIe-PLL-clocks.patch b/target/linux/ath79/patches-7.3/365-dt-bindings-clock-ath79-add-the-UART1-and-PCIe-PLL-clocks.patch
+new file mode 100644
+index 0000000000..2967b14071
+--- /dev/null
++++ b/target/linux/ath79/patches-7.3/365-dt-bindings-clock-ath79-add-the-UART1-and-PCIe-PLL-clocks.patch
+@@ -0,0 +1,30 @@
++From: Rosen Penev <rosenp@gmail.com>
++Subject: [PATCH] dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
++
++Add IDs for two more clocks:
++
++The second, high speed UART of AR934x, which is compatible with the
++qca,ar9330-uart one, can run from a 100 MHz clock instead of the
++reference clock.
++
++AR724x, AR934x, QCA953x, QCA955x and QCA956x have a PCIe PLL, which the
++PCIe host controller nodes need to reference.
++
++Signed-off-by: Rosen Penev <rosenp@gmail.com>
++Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
++---
++ include/dt-bindings/clock/ath79-clk.h | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/include/dt-bindings/clock/ath79-clk.h b/include/dt-bindings/clock/ath79-clk.h
++index 27e314525..57d966ae9 100644
++--- a/include/dt-bindings/clock/ath79-clk.h
+++++ b/include/dt-bindings/clock/ath79-clk.h
++@@ -11,5 +11,7 @@
 + #define ATH79_CLK_AHB		2
 + #define ATH79_CLK_REF		3
 + #define ATH79_CLK_MDIO		4
-+-
-+-#define ATH79_CLK_END		5
 ++#define ATH79_CLK_UART1		5
 ++#define ATH79_CLK_PCIE		6
 + 
 + #endif /* __DT_BINDINGS_ATH79_CLK_H */
-diff --git a/target/linux/ath79/patches-7.3/364-clk-add-a-driver-for-the-ath79-PLL-controller.patch b/target/linux/ath79/patches-7.3/364-clk-add-a-driver-for-the-ath79-PLL-controller.patch
+diff --git a/target/linux/ath79/patches-7.3/366-clk-add-a-driver-for-the-Atheros-Qualcomm-ath79-PLL-controller.patch b/target/linux/ath79/patches-7.3/366-clk-add-a-driver-for-the-Atheros-Qualcomm-ath79-PLL-controller.patch
 new file mode 100644
-index 0000000000..3559816789
+index 0000000000..976757678f
 --- /dev/null
-+++ b/target/linux/ath79/patches-7.3/364-clk-add-a-driver-for-the-ath79-PLL-controller.patch
-@@ -0,0 +1,913 @@
++++ b/target/linux/ath79/patches-7.3/366-clk-add-a-driver-for-the-Atheros-Qualcomm-ath79-PLL-controller.patch
+@@ -0,0 +1,1028 @@
 +From: Rosen Penev <rosenp@gmail.com>
 +Subject: [PATCH] clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
 +
@@ -1683,11 +2311,17 @@ index 0000000000..3559816789
 +CLK_OF_DECLARE_DRIVER(), as the MIPS timer needs the CPU rate from
 +plat_time_init(). The other clocks come from a platform driver for the
 +same node, like the MT7621 clocks do. The early provider returns
-+-EPROBE_DEFER for them until the platform driver fills them in.
++-EPROBE_DEFER for them until the platform driver fills them in. The
++platform driver takes the provider down while it does, and registers it
++again, so that no lookup sees a half-filled array and any orphan of the
++new clocks is reparented. The platform driver is registered at
++arch_initcall, so that the DDR and AHB clocks are there before the
++drivers that use them probe.
 +
-+The bootloader sets up the PLLs, and the CPU, DDR and AHB clocks are
-+read back from the registers as fixed rates, as before. Compared to the
-+arch code:
++The bootloader sets up the PLLs, and Linux doesn't change them. The CPU,
++DDR and AHB clocks have only a recalc_rate op, which reads the PLL
++registers with the reference clock rate as the parent rate. Compared to
++the arch code:
 +
 +- Each SoC is described by match data: a function that reads the rates,
 +  and for AR934x and later the bits of CPU_DDR_CLOCK_CONTROL that select
@@ -1695,12 +2329,20 @@ index 0000000000..3559816789
 +  register are the same on every SoC, so one function handles them.
 +  AR934x, QCA953x and QCA955x share the fractional PLL calculation, done
 +  with 64-bit intermediates.
++- On QCA953x the hardware can dither the CPU PLL fraction between the
++  MIN and MAX fields of CPU_DIT_FRAC. When it does, the mean of the two
++  is used, as commit ee9a78f4e103 ("MIPS: ath79: qca953x: use the mean
++  CPU PLL fraction when dithering") in the MIPS tree does in the arch
++  code.
 +- The AR724x and AR933x clocks were fixed factors of a parent named
-+  "ref". They are fixed rates now, like the others, all with the
-+  reference clock's clk_hw as the parent.
-+- Invalid register contents, a reference clock that is missing and
-+  registration failures are reported instead of causing a panic or a
-+  division by zero.
++  "ref", and the other SoCs registered fixed rates with no parent. Now
++  every clock has the reference clock as its parent, through "pll_ref":
++  a 1:1 clock that takes the "ref" input of the node and is also
++  ATH79_CLK_REF, and the MDIO and UART1 clocks where those run from the
++  reference clock.
++- A zero divider in the registers gives a rate of 0 instead of a
++  division by zero, and registration failures are reported instead of
++  causing a panic.
 +- The AR934x SRIF block, which holds the CPU and DDR DPLLs, is still
 +  mapped from its fixed address. It lies inside the register space of
 +  the wireless MAC, which ath9k claims, so it can't be a reg entry of
@@ -1713,32 +2355,40 @@ index 0000000000..3559816789
 +- The PCIe PLL is a clock, so that a PCIe host driver can use the clk
 +  API instead of poking the PLL block through the arch code. Prepare
 +  powers the PLL up and takes it out of bypass, and unprepare does the
-+  reverse, waiting for UPDATING to clear after each step. Every write to
-+  the register freezes the high speed clocks for about 60 us (AR7242
-+  datasheet, 4.4.4), so a PLL the bootloader already started is left
-+  alone. AR724x holds the PLL in reset instead of powering it down, and
-+  the register is at 0x10 on AR724x, AR934x and QCA953x, 0x0c on QCA955x
-+  and 0x14 on QCA956x. The clock is CLK_IGNORE_UNUSED, so a PLL that no
-+  driver claims stays as the bootloader left it.
++  reverse, waiting for UPDATING to clear after each step. A prepare that
++  times out restores the register, and an update in progress counts as
++  not prepared. Every write to the register freezes the high speed
++  clocks for about 60 us (AR7242 datasheet, 4.4.4), so a PLL the
++  bootloader already started is left alone. AR724x holds the PLL in
++  reset instead of powering it down, and the register is at 0x10 on
++  AR724x, AR934x and QCA953x, 0x0c on QCA955x and 0x14 on QCA956x. The
++  clock reports 100 MHz, the PCIe reference clock rate. It is
++  CLK_IGNORE_UNUSED, as pci-ar71xx and pci-ar724x don't take it and the
++  PLL must stay as the bootloader left it.
 +
 +The rates match the arch code for every SoC, checked in userspace
 +against it with random register values. They differ only where the
 +arch code overflowed 32 bits with register values that no real
-+setup uses.
++setup uses, and on QCA956x, where the arch code computed the upper
++fractional part of the PLLs as (hfrac >> 13), which is always 0 for the
++13-bit NFRAC[17:5]. The driver follows the QCA9563 datasheet (8.6.1):
 +
-+COMMON_CLK_ATH79 defaults to ATH79, and arch/mips/ath79/clock.c is no
-+longer built when it is enabled.
++  Fvco = fREF / REFDIV * (NINT + NFRAC[17:5] / 2^13
++                              + NFRAC[4:0] / (25 * 2^13))
 +
++NFRAC resets to 0x10000 for the CPU PLL and 0x20000 for the DDR PLL, so
++NFRAC[17:5] is not zero unless the bootloader changes it, and the arch
++code then reported the CPU, DDR and AHB rates too low.
++
++COMMON_CLK_ATH79 is always enabled with ATH79, and can be chosen only
++for COMPILE_TEST builds for other platforms. arch/mips/ath79/clock.c is
++no longer built when it is enabled.
++
++Cc: Nicolas Thibert <nithibert@gmail.com>
 +Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +---
-+ MAINTAINERS              |   8 +
-+ arch/mips/ath79/Makefile |   5 +-
-+ drivers/clk/Kconfig      |  12 +
-+ drivers/clk/Makefile     |   1 +
-+ drivers/clk/clk-ath79.c  | 782 +++++++++++++++++++++++++++++++++++++++
-+ 5 files changed, 807 insertions(+), 1 deletion(-)
-+ create mode 100644 drivers/clk/clk-ath79.c
-+
++diff --git a/MAINTAINERS b/MAINTAINERS
++index 36cc05fb6..db1f4c2a7 100644
 +--- a/MAINTAINERS
 ++++ b/MAINTAINERS
 +@@ -4232,6 +4232,14 @@ S:	Supported
@@ -1756,6 +2406,8 @@ index 0000000000..3559816789
 + ATHEROS 71XX/9XXX GPIO DRIVER
 + M:	Alban Bedel <albeu@free.fr>
 + S:	Maintained
++diff --git a/arch/mips/ath79/Makefile b/arch/mips/ath79/Makefile
++index 0fb3aaf42..b78ffdc9b 100644
 +--- a/arch/mips/ath79/Makefile
 ++++ b/arch/mips/ath79/Makefile
 +@@ -6,6 +6,9 @@
@@ -1769,6 +2421,8 @@ index 0000000000..3559816789
 ++obj-$(if $(CONFIG_COMMON_CLK_ATH79),,y) += clock.o
 + 
 + obj-$(CONFIG_EARLY_PRINTK)		+= early_printk.o
++diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
++index f9592fd9e..5d8811c08 100644
 +--- a/drivers/clk/Kconfig
 ++++ b/drivers/clk/Kconfig
 +@@ -66,6 +66,18 @@ config COMMON_CLK_APPLE_NCO
@@ -1776,9 +2430,9 @@ index 0000000000..3559816789
 + 	  generators of audio clocks.
 + 
 ++config COMMON_CLK_ATH79
-++	bool "Clock driver for Atheros/Qualcomm ath79 SoCs" if COMPILE_TEST
+++	bool "Clock driver for Atheros/Qualcomm ath79 SoCs" if COMPILE_TEST && !ATH79
 ++	depends on ATH79 || COMPILE_TEST
-++	depends on OF
+++	depends on HAS_IOMEM && OF
 ++	default ATH79
 ++	help
 ++	  Support for the PLL controller of the Atheros/Qualcomm ath79
@@ -1790,6 +2444,8 @@ index 0000000000..3559816789
 + config COMMON_CLK_MAX77686
 + 	tristate "Clock driver for Maxim 77620/77686/77802 MFD"
 + 	depends on MFD_MAX77686 || MFD_MAX77620 || COMPILE_TEST
++diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
++index b18af485d..d958bd3bd 100644
 +--- a/drivers/clk/Makefile
 ++++ b/drivers/clk/Makefile
 +@@ -57,6 +57,7 @@ endif
@@ -1800,9 +2456,12 @@ index 0000000000..3559816789
 + obj-$(CONFIG_COMMON_CLK_AXI_CLKGEN)	+= clk-axi-clkgen.o
 + obj-$(CONFIG_ARCH_AXXIA)		+= clk-axm5516.o
 + obj-$(CONFIG_COMMON_CLK_BD718XX)	+= clk-bd718x7.o
++diff --git a/drivers/clk/clk-ath79.c b/drivers/clk/clk-ath79.c
++new file mode 100644
++index 000000000..bbca08f8d
 +--- /dev/null
 ++++ b/drivers/clk/clk-ath79.c
-+@@ -0,0 +1,782 @@
++@@ -0,0 +1,866 @@
 ++// SPDX-License-Identifier: GPL-2.0-only
 ++/*
 ++ * Atheros/Qualcomm ath79 PLL controller
@@ -1812,15 +2471,14 @@ index 0000000000..3559816789
 ++ *
 ++ * Parts of this file are based on Atheros' 2.6.15/2.6.31 BSP
 ++ *
-++ * The bootloader sets up the CPU, DDR and AHB clocks, and they are read
-++ * back here as fixed rates. The CPU clock is registered early, as the
-++ * MIPS timer needs it from plat_time_init(). The other clocks are
+++ * The bootloader sets up the CPU, DDR and AHB clocks, and their rates are
+++ * read back from the PLL registers. The CPU clock is registered early, as
+++ * the MIPS timer needs it from plat_time_init(). The other clocks are
 ++ * registered by the platform driver.
 ++ */
 ++
 ++#include <linux/bitfield.h>
 ++#include <linux/bits.h>
-++#include <linux/clk.h>
 ++#include <linux/clk-provider.h>
 ++#include <linux/err.h>
 ++#include <linux/init.h>
@@ -1874,6 +2532,10 @@ index 0000000000..3559816789
 ++#define AR934X_PLL_CPU_CONFIG_REFDIV			GENMASK(16, 12)
 ++#define AR934X_PLL_CPU_CONFIG_OUTDIV			GENMASK(20, 19)
 ++#define QCA953X_PLL_CPU_CONFIG_OUTDIV			GENMASK(21, 19)
+++#define QCA953X_PLL_CPU_DIT_FRAC_REG			0x48
+++#define QCA953X_PLL_CPU_DIT_FRAC_MAX			GENMASK(5, 0)
+++#define QCA953X_PLL_CPU_DIT_FRAC_MIN			GENMASK(11, 6)
+++#define QCA953X_PLL_CPU_DIT_FRAC_EN			BIT(31)
 ++#define AR934X_PLL_DDR_CONFIG_NFRAC			GENMASK(9, 0)
 ++#define AR934X_PLL_DDR_CONFIG_NINT			GENMASK(15, 10)
 ++#define AR934X_PLL_DDR_CONFIG_REFDIV			GENMASK(20, 16)
@@ -1927,6 +2589,7 @@ index 0000000000..3559816789
 ++#define AR934X_SRIF_DPLL2_OUTDIV			GENMASK(15, 13)
 ++
 ++#define ATH79_SWITCH_CLK_RATE				100000000
+++#define ATH79_PCIE_CLK_RATE				100000000
 ++
 ++enum { ATH79_OUT_CPU, ATH79_OUT_DDR, ATH79_OUT_AHB, ATH79_OUT_NUM };
 ++
@@ -1948,11 +2611,12 @@ index 0000000000..3559816789
 ++};
 ++
 ++struct ath79_clk_soc_data {
-++	int (*get_rates)(const struct ath79_clk_soc_data *soc,
-++			 const struct ath79_clk_regs *regs, unsigned long ref,
-++			 unsigned long *rates);
+++	void (*get_rates)(const struct ath79_clk_soc_data *soc,
+++			  const struct ath79_clk_regs *regs, unsigned long ref,
+++			  unsigned long *rates);
 ++	/* AR934x, QCA953x and QCA955x */
 ++	u32 cpu_outdiv;
+++	bool has_cpu_dit_frac;	/* QCA953x */
 ++	/* AR934x and later */
 ++	struct ath79_clk_ctrl_sel sel[ATH79_OUT_NUM];
 ++	const struct ath79_pcie_pll_desc *pcie;
@@ -1970,11 +2634,23 @@ index 0000000000..3559816789
 ++
 ++#define to_ath79_pcie_pll(_hw) container_of(_hw, struct ath79_pcie_pll, hw)
 ++
+++/* the CPU, DDR or AHB clock, as the bootloader set it up */
+++struct ath79_clk {
+++	struct clk_hw hw;
+++	const struct ath79_clk_soc_data *soc;
+++	unsigned int out;	/* ATH79_OUT_* */
+++};
+++
+++#define to_ath79_clk(_hw) container_of(_hw, struct ath79_clk, hw)
+++
 ++/*
 ++ * The provider registered early. It holds the reference and CPU clocks,
 ++ * and the platform driver fills in the others.
 ++ */
 ++static struct clk_hw_onecell_data *ath79_clk_data;
+++
+++/* mapped early, and used by both the early and the platform driver clocks */
+++static struct ath79_clk_regs ath79_clk_regs;
 ++
 ++/* ref * mult / div, or 0 for an unset divider */
 ++static unsigned long ath79_ref_mul_div(unsigned long ref, u32 mult, u32 div)
@@ -1997,9 +2673,9 @@ index 0000000000..3559816789
 ++	return rate >> out_div;
 ++}
 ++
-++static int ar71xx_get_rates(const struct ath79_clk_soc_data *soc,
-++			    const struct ath79_clk_regs *regs,
-++			    unsigned long ref, unsigned long *rates)
+++static void ar71xx_get_rates(const struct ath79_clk_soc_data *soc,
+++			     const struct ath79_clk_regs *regs,
+++			     unsigned long ref, unsigned long *rates)
 ++{
 ++	unsigned long freq;
 ++	u32 pll;
@@ -2011,13 +2687,11 @@ index 0000000000..3559816789
 ++	rates[ATH79_OUT_DDR] = freq / (FIELD_GET(AR71XX_DDR_DIV, pll) + 1);
 ++	rates[ATH79_OUT_AHB] = rates[ATH79_OUT_CPU] /
 ++			       ((FIELD_GET(AR71XX_AHB_DIV, pll) + 1) * 2);
-++
-++	return 0;
 ++}
 ++
-++static int ar724x_get_rates(const struct ath79_clk_soc_data *soc,
-++			    const struct ath79_clk_regs *regs,
-++			    unsigned long ref, unsigned long *rates)
+++static void ar724x_get_rates(const struct ath79_clk_soc_data *soc,
+++			     const struct ath79_clk_regs *regs,
+++			     unsigned long ref, unsigned long *rates)
 ++{
 ++	u32 pll, mult, div, ddr_div, ahb_div;
 ++
@@ -2031,13 +2705,11 @@ index 0000000000..3559816789
 ++	rates[ATH79_OUT_CPU] = ath79_ref_mul_div(ref, mult, div);
 ++	rates[ATH79_OUT_DDR] = ath79_ref_mul_div(ref, mult, div * ddr_div);
 ++	rates[ATH79_OUT_AHB] = ath79_ref_mul_div(ref, mult, div * ahb_div);
-++
-++	return 0;
 ++}
 ++
-++static int ar933x_get_rates(const struct ath79_clk_soc_data *soc,
-++			    const struct ath79_clk_regs *regs,
-++			    unsigned long ref, unsigned long *rates)
+++static void ar933x_get_rates(const struct ath79_clk_soc_data *soc,
+++			     const struct ath79_clk_regs *regs,
+++			     unsigned long ref, unsigned long *rates)
 ++{
 ++	u32 ctrl, pll, nint, div, out_div, cpu_div, ddr_div, ahb_div;
 ++
@@ -2046,7 +2718,7 @@ index 0000000000..3559816789
 ++		rates[ATH79_OUT_CPU] = ref;
 ++		rates[ATH79_OUT_DDR] = ref;
 ++		rates[ATH79_OUT_AHB] = ref;
-++		return 0;
+++		return;
 ++	}
 ++
 ++	pll = readl(regs->pll + AR933X_PLL_CPU_CONFIG_REG);
@@ -2061,8 +2733,6 @@ index 0000000000..3559816789
 ++	rates[ATH79_OUT_CPU] = ath79_ref_mul_div(ref, nint, div * cpu_div);
 ++	rates[ATH79_OUT_DDR] = ath79_ref_mul_div(ref, nint, div * ddr_div);
 ++	rates[ATH79_OUT_AHB] = ath79_ref_mul_div(ref, nint, div * ahb_div);
-++
-++	return 0;
 ++}
 ++
 ++/* the CPU, DDR and AHB clocks from CPU_DDR_CLOCK_CONTROL */
@@ -2115,12 +2785,12 @@ index 0000000000..3559816789
 ++}
 ++
 ++/* AR934x, QCA953x and QCA955x */
-++static int ar934x_get_rates(const struct ath79_clk_soc_data *soc,
-++			    const struct ath79_clk_regs *regs,
-++			    unsigned long ref, unsigned long *rates)
+++static void ar934x_get_rates(const struct ath79_clk_soc_data *soc,
+++			     const struct ath79_clk_regs *regs,
+++			     unsigned long ref, unsigned long *rates)
 ++{
 ++	unsigned long cpu_pll, ddr_pll;
-++	u32 pll, ref_div, nint, nfrac, out_div;
+++	u32 pll, ref_div, nint, nfrac, frac, out_div;
 ++
 ++	if (!ar934x_srif_pll_rate(regs, AR934X_SRIF_CPU_DPLL1_REG,
 ++				  AR934X_SRIF_CPU_DPLL2_REG, ref, &cpu_pll)) {
@@ -2128,8 +2798,25 @@ index 0000000000..3559816789
 ++		ref_div = FIELD_GET(AR934X_PLL_CPU_CONFIG_REFDIV, pll);
 ++		nint = FIELD_GET(AR934X_PLL_CPU_CONFIG_NINT, pll);
 ++		nfrac = FIELD_GET(AR934X_PLL_CPU_CONFIG_NFRAC, pll);
+++		frac = 1 << 6;
 ++		out_div = (pll & soc->cpu_outdiv) >> __ffs(soc->cpu_outdiv);
-++		cpu_pll = ath79_pll_rate(ref, ref_div, nint, nfrac, 1 << 6,
+++
+++		/*
+++		 * With dithering enabled, the hardware sweeps the fraction
+++		 * between MIN and MAX: the one read above is just a sample.
+++		 * Use the mean.
+++		 */
+++		if (soc->has_cpu_dit_frac) {
+++			u32 dit = readl(regs->pll + QCA953X_PLL_CPU_DIT_FRAC_REG);
+++
+++			if (dit & QCA953X_PLL_CPU_DIT_FRAC_EN) {
+++				nfrac = FIELD_GET(QCA953X_PLL_CPU_DIT_FRAC_MIN, dit) +
+++					FIELD_GET(QCA953X_PLL_CPU_DIT_FRAC_MAX, dit);
+++				frac = 2 << 6;
+++			}
+++		}
+++
+++		cpu_pll = ath79_pll_rate(ref, ref_div, nint, nfrac, frac,
 ++					 out_div);
 ++	}
 ++
@@ -2146,7 +2833,6 @@ index 0000000000..3559816789
 ++
 ++	ath79_clk_ctrl_rates(soc, readl(regs->pll + AR934X_PLL_CLK_CTRL_REG),
 ++			     ref, cpu_pll, ddr_pll, rates);
-++	return 0;
 ++}
 ++
 ++static unsigned long qca956x_pll_rate(unsigned long ref, u32 config,
@@ -2172,9 +2858,9 @@ index 0000000000..3559816789
 ++	return rate >> out_div;
 ++}
 ++
-++static int qca956x_get_rates(const struct ath79_clk_soc_data *soc,
-++			     const struct ath79_clk_regs *regs,
-++			     unsigned long ref, unsigned long *rates)
+++static void qca956x_get_rates(const struct ath79_clk_soc_data *soc,
+++			      const struct ath79_clk_regs *regs,
+++			      unsigned long ref, unsigned long *rates)
 ++{
 ++	unsigned long cpu_pll, ddr_pll;
 ++
@@ -2191,25 +2877,54 @@ index 0000000000..3559816789
 ++
 ++	ath79_clk_ctrl_rates(soc, readl(regs->pll + QCA956X_PLL_CLK_CTRL_REG),
 ++			     ref, cpu_pll, ddr_pll, rates);
-++	return 0;
 ++}
 ++
-++static int ath79_get_rates(const struct ath79_clk_soc_data *soc,
-++			   const struct ath79_clk_regs *regs, unsigned long ref,
-++			   unsigned long *rates)
+++/*
+++ * Read back from the registers each time: the bootloader sets the PLLs
+++ * up and Linux doesn't change them. A zero divider gives a rate of 0.
+++ */
+++static unsigned long ath79_clk_recalc_rate(struct clk_hw *hw,
+++					   unsigned long parent_rate)
 ++{
-++	int ret, i;
+++	struct ath79_clk *clk = to_ath79_clk(hw);
+++	unsigned long rates[ATH79_OUT_NUM];
 ++
-++	ret = soc->get_rates(soc, regs, ref, rates);
+++	clk->soc->get_rates(clk->soc, &ath79_clk_regs, parent_rate, rates);
+++
+++	return rates[clk->out];
+++}
+++
+++static const struct clk_ops ath79_clk_ops = {
+++	.recalc_rate = ath79_clk_recalc_rate,
+++};
+++
+++static struct clk_hw *ath79_clk_register(struct device *dev,
+++					 const struct ath79_clk_soc_data *soc,
+++					 const char *name, unsigned int out,
+++					 const struct clk_hw *parent)
+++{
+++	struct clk_init_data init = {
+++		.name = name,
+++		.ops = &ath79_clk_ops,
+++		.parent_hws = &parent,
+++		.num_parents = 1,
+++	};
+++	struct ath79_clk *clk;
+++	int ret;
+++
+++	clk = devm_kzalloc(dev, sizeof(*clk), GFP_KERNEL);
+++	if (!clk)
+++		return ERR_PTR(-ENOMEM);
+++
+++	clk->soc = soc;
+++	clk->out = out;
+++	clk->hw.init = &init;
+++
+++	ret = devm_clk_hw_register(dev, &clk->hw);
 ++	if (ret)
-++		return ret;
+++		return ERR_PTR(ret);
 ++
-++	/* a zero divider in the registers */
-++	for (i = 0; i < ATH79_OUT_NUM; i++)
-++		if (!rates[i])
-++			return -EINVAL;
-++
-++	return 0;
+++	return &clk->hw;
 ++}
 ++
 ++static int ath79_pcie_pll_wait(struct ath79_pcie_pll *pll)
@@ -2223,13 +2938,13 @@ index 0000000000..3559816789
 ++{
 ++	struct ath79_pcie_pll *pll = to_ath79_pcie_pll(hw);
 ++
-++	return !(readl(pll->reg) & (pll->pwd | pll->bypass));
+++	return !(readl(pll->reg) & (pll->pwd | pll->bypass | pll->updating));
 ++}
 ++
 ++static int ath79_pcie_pll_prepare(struct clk_hw *hw)
 ++{
 ++	struct ath79_pcie_pll *pll = to_ath79_pcie_pll(hw);
-++	u32 t;
+++	u32 orig, t;
 ++	int ret;
 ++
 ++	/*
@@ -2239,14 +2954,25 @@ index 0000000000..3559816789
 ++	if (ath79_pcie_pll_is_prepared(hw))
 ++		return 0;
 ++
-++	t = readl(pll->reg) & ~pll->pwd;
+++	orig = readl(pll->reg);
+++	t = orig & ~pll->pwd;
 ++	writel(t, pll->reg);
 ++	ret = ath79_pcie_pll_wait(pll);
 ++	if (ret)
-++		return ret;
+++		goto err_restore;
 ++
 ++	writel(t & ~pll->bypass, pll->reg);
-++	return ath79_pcie_pll_wait(pll);
+++	ret = ath79_pcie_pll_wait(pll);
+++	if (ret)
+++		goto err_restore;
+++
+++	return 0;
+++
+++err_restore:
+++	/* the core doesn't unprepare after a failed prepare */
+++	writel(orig, pll->reg);
+++	ath79_pcie_pll_wait(pll);
+++	return ret;
 ++}
 ++
 ++static void ath79_pcie_pll_unprepare(struct clk_hw *hw)
@@ -2263,7 +2989,18 @@ index 0000000000..3559816789
 ++	ath79_pcie_pll_wait(pll);
 ++}
 ++
+++/*
+++ * The PCIe reference clock is 100 MHz by the PCIe specification, and the
+++ * PLL dividers are fixed for each SoC.
+++ */
+++static unsigned long ath79_pcie_pll_recalc_rate(struct clk_hw *hw,
+++						unsigned long parent_rate)
+++{
+++	return ATH79_PCIE_CLK_RATE;
+++}
+++
 ++static const struct clk_ops ath79_pcie_pll_ops = {
+++	.recalc_rate = ath79_pcie_pll_recalc_rate,
 ++	.prepare = ath79_pcie_pll_prepare,
 ++	.unprepare = ath79_pcie_pll_unprepare,
 ++	.is_prepared = ath79_pcie_pll_is_prepared,
@@ -2271,12 +3008,19 @@ index 0000000000..3559816789
 ++
 ++static struct clk_hw *ath79_pcie_pll_register(struct device *dev,
 ++					      void __iomem *base,
-++					      const struct ath79_pcie_pll_desc *desc)
+++					      const struct ath79_pcie_pll_desc *desc,
+++					      const struct clk_hw *parent)
 ++{
 ++	struct clk_init_data init = {
 ++		.name = "pcie",
 ++		.ops = &ath79_pcie_pll_ops,
-++		/* keep a PLL that no driver claims as the bootloader left it */
+++		.parent_hws = &parent,
+++		.num_parents = 1,
+++		/*
+++		 * The PCI host drivers (pci-ar71xx, pci-ar724x) don't take
+++		 * this clock. Unpreparing it as unused would power the PLL
+++		 * down under them.
+++		 */
 ++		.flags = CLK_IGNORE_UNUSED,
 ++	};
 ++	struct ath79_pcie_pll *pll;
@@ -2356,6 +3100,7 @@ index 0000000000..3559816789
 ++static const struct ath79_clk_soc_data qca9530_clk_data = {
 ++	.get_rates = ar934x_get_rates,
 ++	.cpu_outdiv = QCA953X_PLL_CPU_CONFIG_OUTDIV,
+++	.has_cpu_dit_frac = true,
 ++	.sel = {
 ++		[ATH79_OUT_CPU] = { BIT(20), true },
 ++		[ATH79_OUT_DDR] = { BIT(21), false },
@@ -2397,87 +3142,91 @@ index 0000000000..3559816789
 ++	{ /* sentinel */ }
 ++};
 ++
+++static struct ath79_clk ath79_cpu_clk = { .out = ATH79_OUT_CPU };
+++
 ++static void __init ath79_clk_early_init(struct device_node *np)
 ++{
 ++	const struct ath79_clk_soc_data *soc;
-++	unsigned long rates[ATH79_OUT_NUM];
-++	struct ath79_clk_regs regs = {};
-++	struct clk_hw *ref, *cpu;
-++	struct clk *ref_clk;
+++	struct clk_init_data init = {
+++		.name = "cpu",
+++		.ops = &ath79_clk_ops,
+++		.num_parents = 1,
+++	};
+++	struct clk_hw *ref;
 ++	int ret, i;
 ++
 ++	soc = of_match_node(ath79_clk_of_match, np)->data;
 ++
-++	/*
-++	 * The board's crystal. When the device tree leaves its rate out, the
-++	 * arch code registers it from the bootstrap pins.
-++	 */
-++	ref_clk = of_clk_get_by_name(np, "ref");
-++	if (IS_ERR(ref_clk)) {
-++		pr_err("%pOF: no reference clock: %pe\n", np, ref_clk);
-++		return;
-++	}
-++	ref = __clk_get_hw(ref_clk);
-++
-++	regs.pll = of_iomap(np, 0);
-++	if (!regs.pll) {
+++	ath79_clk_regs.pll = of_iomap(np, 0);
+++	if (!ath79_clk_regs.pll) {
 ++		pr_err("%pOF: can't map the PLL registers\n", np);
-++		goto err_put_ref;
+++		return;
 ++	}
 ++
 ++	if (soc->has_srif) {
-++		regs.srif = ioremap(AR934X_SRIF_BASE, AR934X_SRIF_SIZE);
-++		if (!regs.srif) {
+++		ath79_clk_regs.srif = ioremap(AR934X_SRIF_BASE,
+++					      AR934X_SRIF_SIZE);
+++		if (!ath79_clk_regs.srif) {
 ++			pr_err("%pOF: can't map the SRIF registers\n", np);
-++			iounmap(regs.pll);
-++			goto err_put_ref;
+++			goto err_unmap;
 ++		}
-++	}
-++
-++	ret = ath79_get_rates(soc, &regs, clk_hw_get_rate(ref), rates);
-++
-++	if (regs.srif)
-++		iounmap(regs.srif);
-++	iounmap(regs.pll);
-++
-++	if (ret) {
-++		pr_err("%pOF: invalid PLL setup\n", np);
-++		goto err_put_ref;
 ++	}
 ++
 ++	ath79_clk_data = kzalloc_flex(*ath79_clk_data, hws, ATH79_CLK_NUM);
 ++	if (!ath79_clk_data)
-++		goto err_put_ref;
+++		goto err_unmap;
 ++
 ++	ath79_clk_data->num = ATH79_CLK_NUM;
 ++	for (i = 0; i < ATH79_CLK_NUM; i++)
 ++		ath79_clk_data->hws[i] = ERR_PTR(-EPROBE_DEFER);
 ++
-++	cpu = clk_hw_register_fixed_rate_parent_hw(NULL, "cpu", ref, 0,
-++						   rates[ATH79_OUT_CPU]);
-++	if (IS_ERR(cpu)) {
-++		pr_err("%pOF: failed to register the CPU clock: %pe\n", np, cpu);
+++	/*
+++	 * The board's crystal, passed through for the users of
+++	 * ATH79_CLK_REF. When the device tree leaves its rate out, the arch
+++	 * code registers it from the bootstrap pins.
+++	 */
+++	ref = clk_hw_register_fixed_factor_fwname(NULL, np, "pll_ref", "ref",
+++						  0, 1, 1);
+++	if (IS_ERR(ref)) {
+++		pr_err("%pOF: failed to register the reference clock: %pe\n",
+++		       np, ref);
 ++		goto err_free_data;
 ++	}
 ++
+++	ath79_cpu_clk.soc = soc;
+++	ath79_cpu_clk.hw.init = &init;
+++	init.parent_hws = (const struct clk_hw *[]){ ref };
+++	ret = of_clk_hw_register(np, &ath79_cpu_clk.hw);
+++	if (ret) {
+++		pr_err("%pOF: failed to register the CPU clock: %pe\n", np,
+++		       ERR_PTR(ret));
+++		goto err_unregister_ref;
+++	}
+++
 ++	ath79_clk_data->hws[ATH79_CLK_REF] = ref;
-++	ath79_clk_data->hws[ATH79_CLK_CPU] = cpu;
+++	ath79_clk_data->hws[ATH79_CLK_CPU] = &ath79_cpu_clk.hw;
 ++
 ++	ret = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, ath79_clk_data);
 ++	if (ret) {
 ++		pr_err("%pOF: failed to add the clock provider: %pe\n", np,
 ++		       ERR_PTR(ret));
-++		clk_hw_unregister_fixed_rate(cpu);
-++		goto err_free_data;
+++		clk_hw_unregister(&ath79_cpu_clk.hw);
+++		goto err_unregister_ref;
 ++	}
 ++
 ++	return;
 ++
+++err_unregister_ref:
+++	clk_hw_unregister_fixed_factor(ref);
 ++err_free_data:
 ++	kfree(ath79_clk_data);
 ++	ath79_clk_data = NULL;
-++err_put_ref:
-++	clk_put(ref_clk);
+++err_unmap:
+++	if (ath79_clk_regs.srif)
+++		iounmap(ath79_clk_regs.srif);
+++	iounmap(ath79_clk_regs.pll);
+++	ath79_clk_regs.srif = NULL;
+++	ath79_clk_regs.pll = NULL;
 ++}
 ++
 ++CLK_OF_DECLARE_DRIVER(ar7100_clk, "qca,ar7100-pll", ath79_clk_early_init);
@@ -2489,24 +3238,11 @@ index 0000000000..3559816789
 ++CLK_OF_DECLARE_DRIVER(qca9550_clk, "qca,qca9550-pll", ath79_clk_early_init);
 ++CLK_OF_DECLARE_DRIVER(qca9560_clk, "qca,qca9560-pll", ath79_clk_early_init);
 ++
-++static struct clk_hw *ath79_clk_register(struct device *dev, const char *name,
-++					 struct clk_hw *parent,
-++					 unsigned long rate)
-++{
-++	struct clk_parent_data pdata = { .hw = parent };
-++
-++	return devm_clk_hw_register_fixed_rate_parent_data(dev, name,
-++							   parent ? &pdata : NULL,
-++							   0, rate);
-++}
-++
 ++static int ath79_clk_probe(struct platform_device *pdev)
 ++{
 ++	struct clk_hw *hws[ATH79_CLK_NUM];
 ++	const struct ath79_clk_soc_data *soc;
-++	unsigned long rates[ATH79_OUT_NUM];
 ++	struct device *dev = &pdev->dev;
-++	struct ath79_clk_regs regs = {};
 ++	struct clk_hw *ref;
 ++	int ret, i;
 ++
@@ -2517,48 +3253,37 @@ index 0000000000..3559816789
 ++	soc = device_get_match_data(dev);
 ++	ref = ath79_clk_data->hws[ATH79_CLK_REF];
 ++
-++	regs.pll = devm_platform_ioremap_resource(pdev, 0);
-++	if (IS_ERR(regs.pll))
-++		return PTR_ERR(regs.pll);
-++
-++	if (soc->has_srif) {
-++		regs.srif = devm_ioremap(dev, AR934X_SRIF_BASE,
-++					 AR934X_SRIF_SIZE);
-++		if (!regs.srif)
-++			return -ENOMEM;
-++	}
-++
-++	ret = ath79_get_rates(soc, &regs, clk_hw_get_rate(ref), rates);
-++	if (ret)
-++		return dev_err_probe(dev, ret, "invalid PLL setup\n");
-++
 ++	hws[ATH79_CLK_REF] = ref;
 ++	hws[ATH79_CLK_CPU] = ath79_clk_data->hws[ATH79_CLK_CPU];
-++	hws[ATH79_CLK_DDR] = ath79_clk_register(dev, "ddr", ref,
-++						rates[ATH79_OUT_DDR]);
-++	hws[ATH79_CLK_AHB] = ath79_clk_register(dev, "ahb", ref,
-++						rates[ATH79_OUT_AHB]);
+++	hws[ATH79_CLK_DDR] = ath79_clk_register(dev, soc, "ddr",
+++						ATH79_OUT_DDR, ref);
+++	hws[ATH79_CLK_AHB] = ath79_clk_register(dev, soc, "ahb",
+++						ATH79_OUT_AHB, ref);
 ++	hws[ATH79_CLK_MDIO] = ref;
 ++	hws[ATH79_CLK_UART1] = ref;
 ++	hws[ATH79_CLK_PCIE] = ERR_PTR(-ENOENT);
 ++
 ++	if (soc->has_switch_clk) {
-++		u32 ctrl = readl(regs.pll + AR934X_PLL_SWITCH_CLOCK_CONTROL_REG);
+++		u32 ctrl = readl(ath79_clk_regs.pll +
+++				 AR934X_PLL_SWITCH_CLOCK_CONTROL_REG);
 ++
 ++		if (ctrl & AR934X_PLL_SWITCH_CLOCK_CONTROL_MDIO_CLK_SEL)
 ++			hws[ATH79_CLK_MDIO] =
-++				ath79_clk_register(dev, "mdio", NULL,
-++						   ATH79_SWITCH_CLK_RATE);
+++				devm_clk_hw_register_fixed_rate(dev, "mdio",
+++								NULL, 0,
+++								ATH79_SWITCH_CLK_RATE);
 ++
 ++		if (ctrl & AR934X_PLL_SWITCH_CLOCK_CONTROL_UART1_CLK_SEL)
 ++			hws[ATH79_CLK_UART1] =
-++				ath79_clk_register(dev, "uart1", NULL,
-++						   ATH79_SWITCH_CLK_RATE);
+++				devm_clk_hw_register_fixed_rate(dev, "uart1",
+++								NULL, 0,
+++								ATH79_SWITCH_CLK_RATE);
 ++	}
 ++
 ++	if (soc->pcie)
-++		hws[ATH79_CLK_PCIE] = ath79_pcie_pll_register(dev, regs.pll,
-++							      soc->pcie);
+++		hws[ATH79_CLK_PCIE] = ath79_pcie_pll_register(dev,
+++							      ath79_clk_regs.pll,
+++							      soc->pcie, ref);
 ++
 ++	for (i = 0; i < ATH79_CLK_NUM; i++) {
 ++		if (IS_ERR(hws[i]) && PTR_ERR(hws[i]) != -ENOENT)
@@ -2567,11 +3292,20 @@ index 0000000000..3559816789
 ++	}
 ++
 ++	/*
-++	 * Hand the clocks to the provider registered early. Nothing can
-++	 * fail from here on, and the driver can't be unbound.
+++	 * Hand the clocks to the provider registered early. Take it down
+++	 * while filling it in, so that no lookup sees the array half done,
+++	 * and registering it again reparents any orphan of the new clocks.
+++	 * The driver can't be unbound.
 ++	 */
+++	of_clk_del_provider(dev->of_node);
 ++	for (i = 0; i < ATH79_CLK_NUM; i++)
 ++		ath79_clk_data->hws[i] = hws[i];
+++
+++	ret = of_clk_add_hw_provider(dev->of_node, of_clk_hw_onecell_get,
+++				     ath79_clk_data);
+++	if (ret)
+++		return dev_err_probe(dev, ret,
+++				     "failed to add the clock provider\n");
 ++
 ++	return 0;
 ++}
@@ -2584,13 +3318,22 @@ index 0000000000..3559816789
 ++		.suppress_bind_attrs = true,
 ++	},
 ++};
-++builtin_platform_driver(ath79_clk_driver);
-diff --git a/target/linux/ath79/patches-7.3/365-MIPS-ath79-remove-the-old-clock-code.patch b/target/linux/ath79/patches-7.3/365-MIPS-ath79-remove-the-old-clock-code.patch
+++
+++/*
+++ * Register early, so that the DDR and AHB clocks are there before the
+++ * device_initcall drivers that use them probe.
+++ */
+++static int __init ath79_clk_driver_init(void)
+++{
+++	return platform_driver_register(&ath79_clk_driver);
+++}
+++arch_initcall(ath79_clk_driver_init);
+diff --git a/target/linux/ath79/patches-7.3/367-MIPS-ath79-remove-the-old-clock-code.patch b/target/linux/ath79/patches-7.3/367-MIPS-ath79-remove-the-old-clock-code.patch
 new file mode 100644
-index 0000000000..b5f700d9e1
+index 0000000000..ca9722f93e
 --- /dev/null
-+++ b/target/linux/ath79/patches-7.3/365-MIPS-ath79-remove-the-old-clock-code.patch
-@@ -0,0 +1,648 @@
++++ b/target/linux/ath79/patches-7.3/367-MIPS-ath79-remove-the-old-clock-code.patch
+@@ -0,0 +1,653 @@
 +From: Rosen Penev <rosenp@gmail.com>
 +Subject: [PATCH] MIPS: ath79: remove the old clock code
 +
@@ -2604,6 +3347,8 @@ index 0000000000..b5f700d9e1
 + 2 files changed, 625 deletions(-)
 + delete mode 100644 arch/mips/ath79/clock.c
 +
++diff --git a/arch/mips/ath79/Makefile b/arch/mips/ath79/Makefile
++index b78ffdc9b..5df55b5e1 100644
 +--- a/arch/mips/ath79/Makefile
 ++++ b/arch/mips/ath79/Makefile
 +@@ -8,7 +8,4 @@
@@ -2614,6 +3359,9 @@ index 0000000000..b5f700d9e1
 +-obj-$(if $(CONFIG_COMMON_CLK_ATH79),,y) += clock.o
 +-
 + obj-$(CONFIG_EARLY_PRINTK)		+= early_printk.o
++diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
++deleted file mode 100644
++index 55d8ef8c1..000000000
 +--- a/arch/mips/ath79/clock.c
 ++++ /dev/null
 +@@ -1,622 +0,0 @@
@@ -3241,10 +3989,10 @@ index 0000000000..b5f700d9e1
 +-CLK_OF_DECLARE(ar9560_clk, "qca,qca9560-pll", ath79_clocks_init_dt);
 diff --git a/target/linux/ath79/patches-7.3/370-MIPS-ath79-sanitize-symbols.patch b/target/linux/ath79/patches-7.3/370-MIPS-ath79-sanitize-symbols.patch
 new file mode 100644
-index 0000000000..cf312a4af4
+index 0000000000..ab12b1826b
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/370-MIPS-ath79-sanitize-symbols.patch
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,40 @@
 +From 3fc8585cf76022dba7496627074d42af88c30718 Mon Sep 17 00:00:00 2001
 +From: John Crispin <john@phrozen.org>
 +Date: Sat, 23 Jun 2018 15:16:55 +0200
@@ -3259,6 +4007,8 @@ index 0000000000..cf312a4af4
 + arch/mips/pci/Makefile  |  2 --
 + 2 files changed, 2 insertions(+), 2 deletions(-)
 +
++diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
++index 9c466d88f..9aa9122a1 100644
 +--- a/arch/mips/Kconfig
 ++++ b/arch/mips/Kconfig
 +@@ -245,6 +245,8 @@ config ATH79
@@ -3270,6 +4020,8 @@ index 0000000000..cf312a4af4
 + 	select USE_OF
 + 	select USB_EHCI_ROOT_HUB_TT if USB_EHCI_HCD_PLATFORM
 + 	help
++diff --git a/arch/mips/pci/Makefile b/arch/mips/pci/Makefile
++index 6dbf5205e..6457ded11 100644
 +--- a/arch/mips/pci/Makefile
 ++++ b/arch/mips/pci/Makefile
 +@@ -19,8 +19,6 @@ obj-$(CONFIG_BCM63XX)		+= pci-bcm63xx.o fixup-bcm63xx.o \
@@ -3283,10 +4035,10 @@ index 0000000000..cf312a4af4
 + # These are still pretty much in the old state, watch, go blind.
 diff --git a/target/linux/ath79/patches-7.3/400-mtd-nor-support-mtd-name-from-device-tree.patch b/target/linux/ath79/patches-7.3/400-mtd-nor-support-mtd-name-from-device-tree.patch
 new file mode 100644
-index 0000000000..aa459bc9ea
+index 0000000000..ac05c77eba
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/400-mtd-nor-support-mtd-name-from-device-tree.patch
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,57 @@
 +From f32bc2aa01edcba2f2ed5db151cf183eac9ef919 Mon Sep 17 00:00:00 2001
 +From: Abhimanyu Vishwakarma <Abhimanyu.Vishwakarma@imgtec.com>
 +Date: Sat, 25 Feb 2017 16:42:50 +0000
@@ -3297,6 +4049,8 @@ index 0000000000..aa459bc9ea
 + drivers/mtd/spi-nor/spi-nor.c | 8 +++++++-
 + 1 file changed, 7 insertions(+), 1 deletion(-)
 +
++diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
++index 12503a35b..2fb848ce7 100644
 +--- a/drivers/mtd/mtdcore.c
 ++++ b/drivers/mtd/mtdcore.c
 +@@ -918,6 +918,17 @@ int del_mtd_device(struct mtd_info *mtd)
@@ -3317,6 +4071,8 @@ index 0000000000..aa459bc9ea
 + 	if (mtd->dev.parent) {
 + 		if (!mtd->owner && mtd->dev.parent->driver)
 + 			mtd->owner = mtd->dev.parent->driver->owner;
++diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
++index ed71fdd4e..fe098c9f4 100644
 +--- a/drivers/mtd/spi-nor/core.c
 ++++ b/drivers/mtd/spi-nor/core.c
 +@@ -3592,12 +3592,19 @@ static int spi_nor_set_mtd_info(struct spi_nor *nor)
@@ -3342,10 +4098,10 @@ index 0000000000..aa459bc9ea
 + 	mtd->flags = MTD_CAP_NORFLASH;
 diff --git a/target/linux/ath79/patches-7.3/410-mtd-cybertan-trx-parser.patch b/target/linux/ath79/patches-7.3/410-mtd-cybertan-trx-parser.patch
 new file mode 100644
-index 0000000000..a863a6ed16
+index 0000000000..3e813c013e
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/410-mtd-cybertan-trx-parser.patch
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,49 @@
 +From: Christian Lamparter <chunkeey@gmail.com>
 +Subject: [PATCH] ath79: port cybertan_part from ar71xx
 +
@@ -3364,6 +4120,8 @@ index 0000000000..a863a6ed16
 + drivers/mtd/parsers/Kconfig                   | 8 ++++++++
 + 2 files changed, 9 insertions(+)
 +
++diff --git a/drivers/mtd/parsers/Kconfig b/drivers/mtd/parsers/Kconfig
++index 0530da880..cb9f875e9 100644
 +--- a/drivers/mtd/parsers/Kconfig
 ++++ b/drivers/mtd/parsers/Kconfig
 +@@ -91,6 +91,14 @@ config MTD_OF_PARTS_LINKSYS_NS
@@ -3381,6 +4139,8 @@ index 0000000000..a863a6ed16
 + config MTD_PARSER_IMAGETAG
 + 	tristate "Parser for BCM963XX Image Tag format partitions"
 + 	depends on BCM63XX || BMIPS_GENERIC || COMPILE_TEST
++diff --git a/drivers/mtd/parsers/Makefile b/drivers/mtd/parsers/Makefile
++index 665e49645..a25cfe95d 100644
 +--- a/drivers/mtd/parsers/Makefile
 ++++ b/drivers/mtd/parsers/Makefile
 +@@ -7,6 +7,7 @@ obj-$(CONFIG_MTD_OF_PARTS)		+= ofpart.o
@@ -3393,10 +4153,10 @@ index 0000000000..a863a6ed16
 + obj-$(CONFIG_MTD_PARSER_TPLINK_SAFELOADER)	+= tplink_safeloader.o
 diff --git a/target/linux/ath79/patches-7.3/430-mtd-ar934x-nand-driver.patch b/target/linux/ath79/patches-7.3/430-mtd-ar934x-nand-driver.patch
 new file mode 100644
-index 0000000000..0ec66e860c
+index 0000000000..33856d7a08
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/430-mtd-ar934x-nand-driver.patch
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,38 @@
 +From: Gabor Juhos <juhosg@openwrt.org>
 +Subject: ar71xx: ar934x_nfc: experimental NAND Flash Controller driver for AR934x
 +
@@ -3406,6 +4166,8 @@ index 0000000000..0ec66e860c
 + drivers/mtd/nand/raw/Makefile                 | 1 +
 + 2 files changed, 9 insertions(+)
 +
++diff --git a/drivers/mtd/nand/raw/Kconfig b/drivers/mtd/nand/raw/Kconfig
++index 1f4053e53..f9f217b5e 100644
 +--- a/drivers/mtd/nand/raw/Kconfig
 ++++ b/drivers/mtd/nand/raw/Kconfig
 +@@ -538,4 +538,12 @@ config MTD_NAND_DISKONCHIP_BBTWRITE
@@ -3421,6 +4183,8 @@ index 0000000000..0ec66e860c
 ++	  This controller is found on AR934x and QCA955x SoCs.
 ++
 + endif # MTD_RAW_NAND
++diff --git a/drivers/mtd/nand/raw/Makefile b/drivers/mtd/nand/raw/Makefile
++index 619760138..b8ed2ae10 100644
 +--- a/drivers/mtd/nand/raw/Makefile
 ++++ b/drivers/mtd/nand/raw/Makefile
 +@@ -59,6 +59,7 @@ obj-$(CONFIG_MTD_NAND_PL35X)		+= pl35x-nand-controller.o
@@ -3433,10 +4197,10 @@ index 0000000000..0ec66e860c
 + nand-objs += nand_onfi.o
 diff --git a/target/linux/ath79/patches-7.3/450-mtd-spi-nor-macronix-locking-support-for-mx25l64-ser.patch b/target/linux/ath79/patches-7.3/450-mtd-spi-nor-macronix-locking-support-for-mx25l64-ser.patch
 new file mode 100644
-index 0000000000..6e120f28d4
+index 0000000000..434bca8fdb
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/450-mtd-spi-nor-macronix-locking-support-for-mx25l64-ser.patch
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,51 @@
 +From: Shiji Yang <yangshiji66@outlook.com>
 +Date: Wed, 28 Jan 2026 22:50:18 +0800
 +Subject: [PATCH] mtd: spi-nor: macronix: locking support for MX25L6405D
@@ -3451,6 +4215,8 @@ index 0000000000..6e120f28d4
 + drivers/mtd/spi-nor/macronix.c | 11 +++++++++++
 + 1 file changed, 11 insertions(+)
 +
++diff --git a/drivers/mtd/spi-nor/macronix.c b/drivers/mtd/spi-nor/macronix.c
++index c854a1163..110719c9b 100644
 +--- a/drivers/mtd/spi-nor/macronix.c
 ++++ b/drivers/mtd/spi-nor/macronix.c
 +@@ -25,6 +25,11 @@
@@ -3488,10 +4254,10 @@ index 0000000000..6e120f28d4
 + 		.id = SNOR_ID(0xc2, 0x20, 0x18),
 diff --git a/target/linux/ath79/patches-7.3/700-phy-add-ath79-usb-phys.patch b/target/linux/ath79/patches-7.3/700-phy-add-ath79-usb-phys.patch
 new file mode 100644
-index 0000000000..2ecb519abe
+index 0000000000..589020dcb1
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/700-phy-add-ath79-usb-phys.patch
-@@ -0,0 +1,281 @@
+@@ -0,0 +1,291 @@
 +From 08c9d6ceef01893678a5d2e8a15517c745417f21 Mon Sep 17 00:00:00 2001
 +From: John Crispin <john@phrozen.org>
 +Date: Tue, 6 Mar 2018 10:04:05 +0100
@@ -3507,6 +4273,8 @@ index 0000000000..2ecb519abe
 + create mode 100644 drivers/phy/phy-ar7100-usb.c
 + create mode 100644 drivers/phy/phy-ar7200-usb.c
 +
++diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
++index d142e16bb..0298ff35a 100644
 +--- a/drivers/phy/Kconfig
 ++++ b/drivers/phy/Kconfig
 +@@ -115,6 +115,22 @@ config USB_LGM_PHY
@@ -3532,6 +4300,8 @@ index 0000000000..2ecb519abe
 + config PHY_LPC18XX_USB_OTG
 + 	tristate "NXP LPC18xx/43xx SoC USB OTG PHY driver"
 + 	depends on OF && (ARCH_LPC18XX || COMPILE_TEST)
++diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
++index d7aa516bc..b5ab7a1fb 100644
 +--- a/drivers/phy/Makefile
 ++++ b/drivers/phy/Makefile
 +@@ -6,6 +6,8 @@
@@ -3543,6 +4313,9 @@ index 0000000000..2ecb519abe
 + obj-$(CONFIG_GENERIC_PHY_MIPI_DPHY)	+= phy-core-mipi-dphy.o
 + obj-$(CONFIG_PHY_AIROHA_PCIE)		+= phy-airoha-pcie.o
 + obj-$(CONFIG_PHY_CAN_TRANSCEIVER)	+= phy-can-transceiver.o
++diff --git a/drivers/phy/phy-ar7100-usb.c b/drivers/phy/phy-ar7100-usb.c
++new file mode 100644
++index 000000000..6200306bb
 +--- /dev/null
 ++++ b/drivers/phy/phy-ar7100-usb.c
 +@@ -0,0 +1,115 @@
@@ -3661,6 +4434,9 @@ index 0000000000..2ecb519abe
 ++MODULE_DESCRIPTION("ATH79 USB PHY driver");
 ++MODULE_AUTHOR("Alban Bedel <albeu@free.fr>");
 ++MODULE_LICENSE("GPL");
++diff --git a/drivers/phy/phy-ar7200-usb.c b/drivers/phy/phy-ar7200-usb.c
++new file mode 100644
++index 000000000..5b0d905c4
 +--- /dev/null
 ++++ b/drivers/phy/phy-ar7200-usb.c
 +@@ -0,0 +1,109 @@
@@ -3775,10 +4551,10 @@ index 0000000000..2ecb519abe
 ++MODULE_LICENSE("GPL");
 diff --git a/target/linux/ath79/patches-7.3/701-usb-add-more-OF-quirk-properties.patch b/target/linux/ath79/patches-7.3/701-usb-add-more-OF-quirk-properties.patch
 new file mode 100644
-index 0000000000..8f7db0159b
+index 0000000000..91773a7b39
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/701-usb-add-more-OF-quirk-properties.patch
-@@ -0,0 +1,24 @@
+@@ -0,0 +1,26 @@
 +From 2201818e5bd33f389beceb3943fdfcf5a698fc5b Mon Sep 17 00:00:00 2001
 +From: John Crispin <john@phrozen.org>
 +Date: Tue, 6 Mar 2018 10:01:43 +0100
@@ -3789,6 +4565,8 @@ index 0000000000..8f7db0159b
 + drivers/usb/host/ehci-platform.c | 5 +++++
 + 1 file changed, 5 insertions(+)
 +
++diff --git a/drivers/usb/host/ehci-platform.c b/drivers/usb/host/ehci-platform.c
++index f61f095ce..22fc57b90 100644
 +--- a/drivers/usb/host/ehci-platform.c
 ++++ b/drivers/usb/host/ehci-platform.c
 +@@ -282,6 +282,11 @@ static int ehci_platform_probe(struct platform_device *dev)
@@ -3805,10 +4583,10 @@ index 0000000000..8f7db0159b
 + 
 diff --git a/target/linux/ath79/patches-7.3/710-net-use-downstream-ag71xx.patch b/target/linux/ath79/patches-7.3/710-net-use-downstream-ag71xx.patch
 new file mode 100644
-index 0000000000..0997aa1ab8
+index 0000000000..7e2be97c4e
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/710-net-use-downstream-ag71xx.patch
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,38 @@
 +From: John Crispin <john@phrozen.org>
 +Subject: [PATCH] ath79: add new OF only target for QCA MIPS silicon
 +
@@ -3822,6 +4600,8 @@ index 0000000000..0997aa1ab8
 + drivers/net/ethernet/atheros/Makefile         | 2 +-
 + 2 files changed, 2 insertions(+), 8 deletions(-)
 +
++diff --git a/drivers/net/ethernet/atheros/Kconfig b/drivers/net/ethernet/atheros/Kconfig
++index bec5cdf8d..eb073f5e6 100644
 +--- a/drivers/net/ethernet/atheros/Kconfig
 ++++ b/drivers/net/ethernet/atheros/Kconfig
 +@@ -26,6 +26,8 @@ config AG71XX
@@ -3833,6 +4613,8 @@ index 0000000000..0997aa1ab8
 + config ATL2
 + 	tristate "Atheros L2 Fast Ethernet support"
 + 	depends on PCI
++diff --git a/drivers/net/ethernet/atheros/Makefile b/drivers/net/ethernet/atheros/Makefile
++index aca696cb6..5ef404b5e 100644
 +--- a/drivers/net/ethernet/atheros/Makefile
 ++++ b/drivers/net/ethernet/atheros/Makefile
 +@@ -4,6 +4,7 @@
@@ -3845,10 +4627,10 @@ index 0000000000..0997aa1ab8
 + obj-$(CONFIG_ATL1E) += atl1e/
 diff --git a/target/linux/ath79/patches-7.3/720-mdio_bitbang_ignore_ta_value.patch b/target/linux/ath79/patches-7.3/720-mdio_bitbang_ignore_ta_value.patch
 new file mode 100644
-index 0000000000..f9d26e2ddc
+index 0000000000..6019d7d6c2
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/720-mdio_bitbang_ignore_ta_value.patch
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,42 @@
 +From: Jonas Gorski <jogo@openwrt.org>
 +Subject: ar71xx: add a workaround for ar8316 not always driving the TA bit to low
 +
@@ -3861,6 +4643,8 @@ index 0000000000..f9d26e2ddc
 + drivers/net/mdio/mdio-bitbang.c               | 16 ++-----------------
 + 1 file changed, 2 insertions(+), 14 deletions(-)
 +
++diff --git a/drivers/net/mdio/mdio-bitbang.c b/drivers/net/mdio/mdio-bitbang.c
++index f88639297..c3abe7d0a 100644
 +--- a/drivers/net/mdio/mdio-bitbang.c
 ++++ b/drivers/net/mdio/mdio-bitbang.c
 +@@ -148,23 +148,11 @@ static void mdiobb_cmd_addr(struct mdiobb_ctrl *ctrl, int phy, int dev_addr,
@@ -3891,10 +4675,10 @@ index 0000000000..f9d26e2ddc
 + 	mdiobb_get_bit(ctrl);
 diff --git a/target/linux/ath79/patches-7.3/721-phy-mdio-bitbang-prevent-rescheduling-during-command.patch b/target/linux/ath79/patches-7.3/721-phy-mdio-bitbang-prevent-rescheduling-during-command.patch
 new file mode 100644
-index 0000000000..85d3d20521
+index 0000000000..4e5278b05b
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/721-phy-mdio-bitbang-prevent-rescheduling-during-command.patch
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,96 @@
 +From 66e584435ac0de6e0abeb6d7166fe4fe25d6bb73 Mon Sep 17 00:00:00 2001
 +From: Jonas Gorski <jogo@openwrt.org>
 +Date: Tue, 16 Jun 2015 13:15:08 +0200
@@ -3909,6 +4693,8 @@ index 0000000000..85d3d20521
 + drivers/net/mdio/mdio-bitbang.c | 9 +++++++++
 + 1 file changed, 9 insertions(+)
 +
++diff --git a/drivers/net/mdio/mdio-bitbang.c b/drivers/net/mdio/mdio-bitbang.c
++index c3abe7d0a..cca8e47a2 100644
 +--- a/drivers/net/mdio/mdio-bitbang.c
 ++++ b/drivers/net/mdio/mdio-bitbang.c
 +@@ -14,6 +14,7 @@
@@ -3991,10 +4777,10 @@ index 0000000000..85d3d20521
 + 
 diff --git a/target/linux/ath79/patches-7.3/730-ar8216-make-reg-access-atomic.patch b/target/linux/ath79/patches-7.3/730-ar8216-make-reg-access-atomic.patch
 new file mode 100644
-index 0000000000..95ecab05fb
+index 0000000000..d8c880f9fa
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/730-ar8216-make-reg-access-atomic.patch
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,61 @@
 +From b3797d1a92afe97c173b00fdb7824cedba24eef0 Mon Sep 17 00:00:00 2001
 +From: Chuanhong Guo <gch981213@gmail.com>
 +Date: Sun, 20 Sep 2020 01:00:45 +0800
@@ -4009,6 +4795,8 @@ index 0000000000..95ecab05fb
 +with interrupts used.
 +
 +---
++diff --git a/drivers/net/phy/ar8216.c b/drivers/net/phy/ar8216.c
++index a01590c9e..b5716fe5f 100644
 +--- a/drivers/net/phy/ar8216.c
 ++++ b/drivers/net/phy/ar8216.c
 +@@ -250,6 +250,7 @@ ar8xxx_mii_write32(struct ar8xxx_priv *priv, int phy_id, int regnum, u32 val)
@@ -4056,10 +4844,10 @@ index 0000000000..95ecab05fb
 + 
 diff --git a/target/linux/ath79/patches-7.3/800-leds-add-reset-controller-based-driver.patch b/target/linux/ath79/patches-7.3/800-leds-add-reset-controller-based-driver.patch
 new file mode 100644
-index 0000000000..7999dcfc91
+index 0000000000..ab37428edc
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/800-leds-add-reset-controller-based-driver.patch
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,47 @@
 +From ecbd9c87f073f097d9fe56390353e64e963e866a Mon Sep 17 00:00:00 2001
 +From: John Crispin <john@phrozen.org>
 +Date: Tue, 6 Mar 2018 10:03:03 +0100
@@ -4073,6 +4861,8 @@ index 0000000000..7999dcfc91
 + 3 files changed, 149 insertions(+)
 + create mode 100644 drivers/leds/leds-reset.c
 +
++diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
++index d0d318223..71cb2c43c 100644
 +--- a/drivers/leds/Kconfig
 ++++ b/drivers/leds/Kconfig
 +@@ -1050,6 +1050,17 @@ source "drivers/leds/flash/Kconfig"
@@ -4093,6 +4883,8 @@ index 0000000000..7999dcfc91
 + comment "LED Triggers"
 + source "drivers/leds/trigger/Kconfig"
 + 
++diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
++index a68244bd5..2b5598665 100644
 +--- a/drivers/leds/Makefile
 ++++ b/drivers/leds/Makefile
 +@@ -100,6 +100,7 @@ obj-$(CONFIG_LEDS_UPBOARD)		+= leds-upboard.o
@@ -4105,10 +4897,10 @@ index 0000000000..7999dcfc91
 + obj-$(CONFIG_LEDS_EXPRESSWIRE)		+= leds-expresswire.o
 diff --git a/target/linux/ath79/patches-7.3/820-mfd-syscon-support-skip-reset-control-for-syscon-devices.patch b/target/linux/ath79/patches-7.3/820-mfd-syscon-support-skip-reset-control-for-syscon-devices.patch
 new file mode 100644
-index 0000000000..76683ea6f0
+index 0000000000..4995ab942e
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/820-mfd-syscon-support-skip-reset-control-for-syscon-devices.patch
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,39 @@
 +From: Shiji Yang <yangshiji66@outlook.com>
 +Date: Wed, 13 Mar 2024 22:36:31 +0800
 +Subject: [PATCH] mfd: syscon: support skip reset control for syscon devices
@@ -4125,6 +4917,8 @@ index 0000000000..76683ea6f0
 + drivers/mfd/syscon.c | 5 +++--
 + 1 file changed, 3 insertions(+), 2 deletions(-)
 +
++diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
++index 21a7fcdd2..af0594049 100644
 +--- a/drivers/mfd/syscon.c
 ++++ b/drivers/mfd/syscon.c
 +@@ -46,7 +46,7 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
@@ -4148,10 +4942,10 @@ index 0000000000..76683ea6f0
 + 			goto err_attach_clk;
 diff --git a/target/linux/ath79/patches-7.3/900-unaligned_access_hacks.patch b/target/linux/ath79/patches-7.3/900-unaligned_access_hacks.patch
 new file mode 100644
-index 0000000000..6145f47e46
+index 0000000000..33841f6430
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/900-unaligned_access_hacks.patch
-@@ -0,0 +1,907 @@
+@@ -0,0 +1,979 @@
 +From: Felix Fietkau <nbd@openwrt.org>
 +Subject: [PATCH] ar71xx: fix unaligned access in a few more places
 +
@@ -4196,6 +4990,8 @@ index 0000000000..6145f47e46
 + net/ipv6/netfilter/ip6table_mangle.c          |  4 ++--
 + 37 file changed, 171 insertions(+), 141 deletions(-)
 +
++diff --git a/arch/mips/include/asm/checksum.h b/arch/mips/include/asm/checksum.h
++index 0921ddda1..fe5c7ece2 100644
 +--- a/arch/mips/include/asm/checksum.h
 ++++ b/arch/mips/include/asm/checksum.h
 +@@ -100,26 +100,30 @@ static inline __sum16 ip_fast_csum(const void *iph, unsigned int ihl)
@@ -4315,6 +5111,8 @@ index 0000000000..6145f47e46
 + #include <asm-generic/checksum.h>
 + #endif /* CONFIG_GENERIC_CSUM */
 + 
++diff --git a/include/linux/etherdevice.h b/include/linux/etherdevice.h
++index 1f833ebd7..83b8fc742 100644
 +--- a/include/linux/etherdevice.h
 ++++ b/include/linux/etherdevice.h
 +@@ -588,7 +588,7 @@ static inline bool is_etherdev_addr(const struct net_device *dev,
@@ -4343,6 +5141,8 @@ index 0000000000..6145f47e46
 + #endif
 + }
 + 
++diff --git a/include/linux/ipv6.h b/include/linux/ipv6.h
++index a7421382a..6c2fa1678 100644
 +--- a/include/linux/ipv6.h
 ++++ b/include/linux/ipv6.h
 +@@ -7,6 +7,7 @@
@@ -4353,6 +5153,8 @@ index 0000000000..6145f47e46
 + /*
 +  * This structure contains configuration options per IPv6 link.
 +  */
++diff --git a/include/linux/types.h b/include/linux/types.h
++index 53e0adca4..bdf590eef 100644
 +--- a/include/linux/types.h
 ++++ b/include/linux/types.h
 +@@ -288,5 +288,11 @@ struct rcuwait {
@@ -4367,6 +5169,8 @@ index 0000000000..6145f47e46
 ++
 + #endif /*  __ASSEMBLY__ */
 + #endif /* _LINUX_TYPES_H */
++diff --git a/include/net/addrconf.h b/include/net/addrconf.h
++index 6818057cf..07f1a014c 100644
 +--- a/include/net/addrconf.h
 ++++ b/include/net/addrconf.h
 +@@ -58,7 +58,7 @@ struct prefix_info {
@@ -4378,6 +5182,8 @@ index 0000000000..6145f47e46
 + 
 + /* rfc4861 4.6.2: IPv6 PIO is 32 bytes in size */
 + static_assert(sizeof(struct prefix_info) == 32);
++diff --git a/include/net/inet_ecn.h b/include/net/inet_ecn.h
++index 827b87a95..c9fa28873 100644
 +--- a/include/net/inet_ecn.h
 ++++ b/include/net/inet_ecn.h
 +@@ -152,9 +152,9 @@ static inline int IP6_ECN_set_ce(struct sk_buff *skb, struct ipv6hdr *iph)
@@ -4392,6 +5198,8 @@ index 0000000000..6145f47e46
 + 	if (skb->ip_summed == CHECKSUM_COMPLETE)
 + 		skb->csum = csum_add(csum_sub(skb->csum, (__force __wsum)from),
 + 				     (__force __wsum)to);
++diff --git a/include/net/ipv6.h b/include/net/ipv6.h
++index f04000b3d..ae7866087 100644
 +--- a/include/net/ipv6.h
 ++++ b/include/net/ipv6.h
 +@@ -150,7 +150,7 @@ struct frag_hdr {
@@ -4472,6 +5280,8 @@ index 0000000000..6145f47e46
 + }
 + 
 + static inline u8 ip6_tclass(__be32 flowinfo)
++diff --git a/include/net/ndisc.h b/include/net/ndisc.h
++index 9e5379ad2..764178567 100644
 +--- a/include/net/ndisc.h
 ++++ b/include/net/ndisc.h
 +@@ -82,7 +82,7 @@ struct ra_msg {
@@ -4498,6 +5308,8 @@ index 0000000000..6145f47e46
 + }
 + 
 + static inline struct neighbour *__ipv6_neigh_lookup_noref(struct net_device *dev, const void *pkey)
++diff --git a/include/net/neighbour.h b/include/net/neighbour.h
++index 8860cc217..492d48f18 100644
 +--- a/include/net/neighbour.h
 ++++ b/include/net/neighbour.h
 +@@ -296,8 +296,10 @@ static inline bool neigh_key_eq128(const struct neighbour *n, const void *pkey)
@@ -4513,6 +5325,8 @@ index 0000000000..6145f47e46
 + }
 + 
 + static inline struct neighbour *___neigh_lookup_noref(
++diff --git a/include/net/secure_seq.h b/include/net/secure_seq.h
++index 6f9962291..bebdf8949 100644
 +--- a/include/net/secure_seq.h
 ++++ b/include/net/secure_seq.h
 +@@ -3,6 +3,7 @@
@@ -4523,6 +5337,8 @@ index 0000000000..6145f47e46
 + 
 + struct net;
 + extern struct net init_net;
++diff --git a/include/uapi/linux/icmp.h b/include/uapi/linux/icmp.h
++index 163c0998a..8fe351f30 100644
 +--- a/include/uapi/linux/icmp.h
 ++++ b/include/uapi/linux/icmp.h
 +@@ -102,7 +102,7 @@ struct icmphdr {
@@ -4534,6 +5350,8 @@ index 0000000000..6145f47e46
 + 
 + 
 + /*
++diff --git a/include/uapi/linux/icmpv6.h b/include/uapi/linux/icmpv6.h
++index 1d7e12b48..25124c543 100644
 +--- a/include/uapi/linux/icmpv6.h
 ++++ b/include/uapi/linux/icmpv6.h
 +@@ -78,7 +78,7 @@ struct icmp6hdr {
@@ -4545,6 +5363,8 @@ index 0000000000..6145f47e46
 + 
 + 
 + #define ICMPV6_ROUTER_PREF_LOW		0x3
++diff --git a/include/uapi/linux/if_pppox.h b/include/uapi/linux/if_pppox.h
++index 7ae044d71..d0c5f0e90 100644
 +--- a/include/uapi/linux/if_pppox.h
 ++++ b/include/uapi/linux/if_pppox.h
 +@@ -51,6 +51,7 @@ struct pppoe_addr {
@@ -4555,6 +5375,8 @@ index 0000000000..6145f47e46
 + 	struct in_addr	sin_addr;
 + };
 + 
++diff --git a/include/uapi/linux/igmp.h b/include/uapi/linux/igmp.h
++index 5930f2437..3741ea64f 100644
 +--- a/include/uapi/linux/igmp.h
 ++++ b/include/uapi/linux/igmp.h
 +@@ -33,7 +33,7 @@ struct igmphdr {
@@ -4593,6 +5415,8 @@ index 0000000000..6145f47e46
 + 
 + #define IGMP_HOST_MEMBERSHIP_QUERY	0x11	/* From RFC1112 */
 + #define IGMP_HOST_MEMBERSHIP_REPORT	0x12	/* Ditto */
++diff --git a/include/uapi/linux/in.h b/include/uapi/linux/in.h
++index ced0fc3c3..a72bfcc6e 100644
 +--- a/include/uapi/linux/in.h
 ++++ b/include/uapi/linux/in.h
 +@@ -95,7 +95,7 @@ enum {
@@ -4604,6 +5428,8 @@ index 0000000000..6145f47e46
 + #endif
 + 
 + #define IP_TOS		1
++diff --git a/include/uapi/linux/in6.h b/include/uapi/linux/in6.h
++index 5a47339ef..cff7034db 100644
 +--- a/include/uapi/linux/in6.h
 ++++ b/include/uapi/linux/in6.h
 +@@ -43,7 +43,7 @@ struct in6_addr {
@@ -4615,6 +5441,8 @@ index 0000000000..6145f47e46
 + #endif /* __UAPI_DEF_IN6_ADDR */
 + 
 + #if __UAPI_DEF_SOCKADDR_IN6
++diff --git a/include/uapi/linux/ip.h b/include/uapi/linux/ip.h
++index 5bd7ce934..2ade84fb3 100644
 +--- a/include/uapi/linux/ip.h
 ++++ b/include/uapi/linux/ip.h
 +@@ -106,7 +106,7 @@ struct iphdr {
@@ -4626,6 +5454,8 @@ index 0000000000..6145f47e46
 + 
 + 
 + struct ip_auth_hdr {
++diff --git a/include/uapi/linux/ipv6.h b/include/uapi/linux/ipv6.h
++index d4d3ae774..7b2c24c7f 100644
 +--- a/include/uapi/linux/ipv6.h
 ++++ b/include/uapi/linux/ipv6.h
 +@@ -135,7 +135,7 @@ struct ipv6hdr {
@@ -4637,6 +5467,8 @@ index 0000000000..6145f47e46
 + 
 + 
 + /* index values for the variables in ipv6_devconf */
++diff --git a/include/uapi/linux/netfilter_arp/arp_tables.h b/include/uapi/linux/netfilter_arp/arp_tables.h
++index a6ac2463f..c3670ca49 100644
 +--- a/include/uapi/linux/netfilter_arp/arp_tables.h
 ++++ b/include/uapi/linux/netfilter_arp/arp_tables.h
 +@@ -70,7 +70,7 @@ struct arpt_arp {
@@ -4648,6 +5480,8 @@ index 0000000000..6145f47e46
 + 
 + /* Values for "flag" field in struct arpt_ip (general arp structure).
 +  * No flags defined yet.
++diff --git a/include/uapi/linux/tcp.h b/include/uapi/linux/tcp.h
++index 03772dd4d..8a512deb6 100644
 +--- a/include/uapi/linux/tcp.h
 ++++ b/include/uapi/linux/tcp.h
 +@@ -57,7 +57,7 @@ struct tcphdr {
@@ -4668,6 +5502,8 @@ index 0000000000..6145f47e46
 + 
 + #define tcp_flag_word(tp) (((union tcp_word_hdr *)(tp))->words[3])
 + 
++diff --git a/include/uapi/linux/udp.h b/include/uapi/linux/udp.h
++index 877fb02df..83045e0bf 100644
 +--- a/include/uapi/linux/udp.h
 ++++ b/include/uapi/linux/udp.h
 +@@ -25,7 +25,7 @@ struct udphdr {
@@ -4679,6 +5515,8 @@ index 0000000000..6145f47e46
 + 
 + /* UDP socket options */
 + #define UDP_CORK	1	/* Never send partially complete segments */
++diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
++index 1be6c739e..692228397 100644
 +--- a/net/core/flow_dissector.c
 ++++ b/net/core/flow_dissector.c
 +@@ -132,7 +132,7 @@ __be32 skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
@@ -4690,6 +5528,8 @@ index 0000000000..6145f47e46
 + 	}
 + 
 + 	return 0;
++diff --git a/net/core/utils.c b/net/core/utils.c
++index dd8691398..a8a4b3cfc 100644
 +--- a/net/core/utils.c
 ++++ b/net/core/utils.c
 +@@ -461,8 +461,14 @@ void inet_proto_csum_replace16(__sum16 *sum, struct sk_buff *skb,
@@ -4709,6 +5549,8 @@ index 0000000000..6145f47e46
 + 	};
 + 	if (skb->ip_summed != CHECKSUM_PARTIAL) {
 + 		*sum = csum_fold(csum_partial(diff, sizeof(diff),
++diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
++index 74f6e6e47..5e36dad4c 100644
 +--- a/net/ipv4/af_inet.c
 ++++ b/net/ipv4/af_inet.c
 +@@ -1500,7 +1500,7 @@ struct sk_buff *inet_gro_receive(struct list_head *head, struct sk_buff *skb)
@@ -4720,6 +5562,8 @@ index 0000000000..6145f47e46
 + 
 + 	list_for_each_entry(p, head, list) {
 + 		struct iphdr *iph2;
++diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
++index 9973ce23c..273027acf 100644
 +--- a/net/ipv4/tcp_input.c
 ++++ b/net/ipv4/tcp_input.c
 +@@ -4716,14 +4716,16 @@ static bool tcp_parse_aligned_timestamp(struct tcp_sock *tp, const struct tcphdr
@@ -4744,6 +5588,8 @@ index 0000000000..6145f47e46
 + 		else
 + 			tp->rx_opt.rcv_tsecr = 0;
 + 		return true;
++diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
++index b84fcd07c..07af0f1d4 100644
 +--- a/net/ipv4/tcp_offload.c
 ++++ b/net/ipv4/tcp_offload.c
 +@@ -66,7 +66,7 @@ static struct sk_buff *__tcpv4_gso_segment_list_csum(struct sk_buff *segs)
@@ -4775,6 +5621,8 @@ index 0000000000..6145f47e46
 + 
 + 	flush |= gro_receive_network_flush(th, th2, p);
 + 
++diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
++index 9f47b6644..8f1be3850 100644
 +--- a/net/ipv4/tcp_output.c
 ++++ b/net/ipv4/tcp_output.c
 +@@ -661,8 +661,9 @@ static void tcp_options_write(struct tcphdr *th, struct tcp_sock *tp,
@@ -4907,6 +5755,8 @@ index 0000000000..6145f47e46
 + 		}
 + 
 + 		memcpy(p, foc->val, foc->len);
++diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
++index 9672ac979..89916caf3 100644
 +--- a/net/ipv6/datagram.c
 ++++ b/net/ipv6/datagram.c
 +@@ -503,7 +503,7 @@ int ipv6_recv_error(struct sock *sk, struct msghdr *msg, int len)
@@ -4933,6 +5783,8 @@ index 0000000000..6145f47e46
 + 			break;
 + 
 + 		case IPV6_2292HOPOPTS:
++diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
++index b523de2e5..5a3f17f86 100644
 +--- a/net/ipv6/exthdrs.c
 ++++ b/net/ipv6/exthdrs.c
 +@@ -1001,7 +1001,7 @@ static bool ipv6_hop_jumbo(struct sk_buff *skb, int optoff)
@@ -4944,6 +5796,8 @@ index 0000000000..6145f47e46
 + 	if (pkt_len <= IPV6_MAXPLEN) {
 + 		icmpv6_param_prob_reason(skb, ICMPV6_HDR_FIELD, optoff + 2,
 + 					 SKB_DROP_REASON_IP_INHDR);
++diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
++index e1d49897d..e147cdf66 100644
 +--- a/net/ipv6/ip6_fib.c
 ++++ b/net/ipv6/ip6_fib.c
 +@@ -175,7 +175,7 @@ static __be32 addr_bit_set(const void *token, int fn_bit)
@@ -4955,6 +5809,8 @@ index 0000000000..6145f47e46
 + }
 + 
 + struct fib6_info *fib6_info_alloc(gfp_t gfp_flags, bool with_fib6_nh)
++diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
++index 01642900c..dcac4a922 100644
 +--- a/net/ipv6/ip6_offload.c
 ++++ b/net/ipv6/ip6_offload.c
 +@@ -264,7 +264,7 @@ INDIRECT_CALLABLE_SCOPE struct sk_buff *ipv6_gro_receive(struct list_head *head,
@@ -4966,6 +5822,8 @@ index 0000000000..6145f47e46
 + 
 + 		/* All fields must match except length and Traffic Class.
 + 		 * XXX skbs on the gro_list have all been parsed and pulled
++diff --git a/net/ipv6/netfilter/ip6table_mangle.c b/net/ipv6/netfilter/ip6table_mangle.c
++index e6ee036a9..868c832f9 100644
 +--- a/net/ipv6/netfilter/ip6table_mangle.c
 ++++ b/net/ipv6/netfilter/ip6table_mangle.c
 +@@ -44,7 +44,7 @@ ip6t_mangle_out(void *priv, struct sk_buff *skb, const struct nf_hook_state *sta
@@ -4986,6 +5844,8 @@ index 0000000000..6145f47e46
 + 		err = ip6_route_me_harder(state->net, state->sk, skb);
 + 		if (err < 0)
 + 			ret = NF_DROP_ERR(err);
++diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
++index ef5928885..d3905a7d6 100644
 +--- a/net/ipv6/tcp_ipv6.c
 ++++ b/net/ipv6/tcp_ipv6.c
 +@@ -35,6 +35,7 @@
@@ -5011,6 +5871,8 @@ index 0000000000..6145f47e46
 + 	}
 + 
 + 	if (mrst)
++diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
++index eabda5d42..35f10faab 100644
 +--- a/net/netfilter/nf_conntrack_core.c
 ++++ b/net/netfilter/nf_conntrack_core.c
 +@@ -298,8 +298,8 @@ nf_ct_get_tuple(const struct sk_buff *skb,
@@ -5024,6 +5886,8 @@ index 0000000000..6145f47e46
 + 		break;
 + 	case NFPROTO_IPV6:
 + 		memcpy(tuple->src.u3.ip6, ap, sizeof(tuple->src.u3.ip6));
++diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
++index 76ce2d124..ba4d01c39 100644
 +--- a/net/sched/cls_u32.c
 ++++ b/net/sched/cls_u32.c
 +@@ -165,7 +165,7 @@ TC_INDIRECT_SCOPE int u32_classify(struct sk_buff *skb,
@@ -5046,6 +5910,8 @@ index 0000000000..6145f47e46
 + 		}
 + 		if (!(n->sel.flags & (TC_U32_VAROFFSET | TC_U32_OFFSET | TC_U32_EAT)))
 + 			goto next_ht;
++diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
++index 5ed87d513..7db98de89 100644
 +--- a/net/xfrm/xfrm_input.c
 ++++ b/net/xfrm/xfrm_input.c
 +@@ -172,8 +172,8 @@ int xfrm_parse_spi(struct sk_buff *skb, u8 nexthdr, __be32 *spi, __be32 *seq)
@@ -5061,10 +5927,10 @@ index 0000000000..6145f47e46
 + EXPORT_SYMBOL(xfrm_parse_spi);
 diff --git a/target/linux/ath79/patches-7.3/910-mikrotik-rb4xx.patch b/target/linux/ath79/patches-7.3/910-mikrotik-rb4xx.patch
 new file mode 100644
-index 0000000000..f06728e4c5
+index 0000000000..bf65e2f971
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/910-mikrotik-rb4xx.patch
-@@ -0,0 +1,121 @@
+@@ -0,0 +1,133 @@
 +From: Christopher Hill <ch6574@gmail.com>
 +Subject: [PATCH] ath79: add Mikrotik rb4xx series drivers
 +
@@ -5110,6 +5976,8 @@ index 0000000000..f06728e4c5
 + drivers/mtd/nand/raw/Makefile                 | 1 +
 + 6 files changed, 24 insertions(+)
 +
++diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
++index a48586bb8..86155f533 100644
 +--- a/drivers/gpio/Kconfig
 ++++ b/drivers/gpio/Kconfig
 +@@ -1962,6 +1962,12 @@ config GPIO_SODAVILLE
@@ -5125,6 +5993,8 @@ index 0000000000..f06728e4c5
 + endmenu
 + 
 + menu "SPI GPIO expanders"
++diff --git a/drivers/gpio/Makefile b/drivers/gpio/Makefile
++index dc9e6d643..34c756cfe 100644
 +--- a/drivers/gpio/Makefile
 ++++ b/drivers/gpio/Makefile
 +@@ -153,6 +153,7 @@ obj-$(CONFIG_GPIO_POLARFIRE_SOC)	+= gpio-mpfs.o
@@ -5135,6 +6005,8 @@ index 0000000000..f06728e4c5
 + obj-$(CONFIG_GPIO_RC5T583)		+= gpio-rc5t583.o
 + obj-$(CONFIG_GPIO_RCAR)			+= gpio-rcar.o
 + obj-$(CONFIG_GPIO_RDA)			+= gpio-rda.o
++diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
++index 857ca3bb0..ddd63efe5 100644
 +--- a/drivers/mfd/Kconfig
 ++++ b/drivers/mfd/Kconfig
 +@@ -2445,6 +2445,14 @@ config RAVE_SP_CORE
@@ -5152,6 +6024,8 @@ index 0000000000..f06728e4c5
 + config SGI_MFD_IOC3
 + 	bool "SGI IOC3 core driver"
 + 	depends on PCI && MIPS && 64BIT
++diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
++index 72d3944b0..d6dc7c7c2 100644
 +--- a/drivers/mfd/Makefile
 ++++ b/drivers/mfd/Makefile
 +@@ -283,6 +283,7 @@ obj-$(CONFIG_MFD_KHADAS_MCU) 	+= khadas-mcu.o
@@ -5162,6 +6036,8 @@ index 0000000000..f06728e4c5
 + obj-$(CONFIG_SGI_MFD_IOC3)	+= ioc3.o
 + obj-$(CONFIG_MFD_SIMPLE_MFD_I2C)	+= simple-mfd-i2c.o
 + obj-$(CONFIG_MFD_SMPRO)		+= smpro-core.o
++diff --git a/drivers/mtd/nand/raw/Kconfig b/drivers/mtd/nand/raw/Kconfig
++index f9f217b5e..7218284f0 100644
 +--- a/drivers/mtd/nand/raw/Kconfig
 ++++ b/drivers/mtd/nand/raw/Kconfig
 +@@ -546,4 +546,11 @@ config MTD_NAND_AR934X
@@ -5176,6 +6052,8 @@ index 0000000000..f06728e4c5
 ++	  RB4xx series.
 ++
 + endif # MTD_RAW_NAND
++diff --git a/drivers/mtd/nand/raw/Makefile b/drivers/mtd/nand/raw/Makefile
++index b8ed2ae10..cef6afd18 100644
 +--- a/drivers/mtd/nand/raw/Makefile
 ++++ b/drivers/mtd/nand/raw/Makefile
 +@@ -60,6 +60,7 @@ obj-$(CONFIG_MTD_NAND_RENESAS)		+= renesas-nand-controller.o
@@ -5188,10 +6066,10 @@ index 0000000000..f06728e4c5
 + nand-objs += nand_onfi.o
 diff --git a/target/linux/ath79/patches-7.3/911-mikrotik-rb91x.patch b/target/linux/ath79/patches-7.3/911-mikrotik-rb91x.patch
 new file mode 100644
-index 0000000000..807fdacf90
+index 0000000000..c6d18de77b
 --- /dev/null
 +++ b/target/linux/ath79/patches-7.3/911-mikrotik-rb91x.patch
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,104 @@
 +From: Denis Kalashnikov <denis281089@gmail.com>
 +Subject: [PATCH] ath79: add support for reset key on MikroTik RB912UAG-2HPnD
 +
@@ -5221,6 +6099,8 @@ index 0000000000..807fdacf90
 + drivers/mtd/nand/raw/Makefile                 |  1 +
 + 7 files changed, 20 insertions(+)
 +
++diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
++index 86155f533..971709d04 100644
 +--- a/drivers/gpio/Kconfig
 ++++ b/drivers/gpio/Kconfig
 +@@ -435,6 +435,12 @@ config GPIO_IXP4XX
@@ -5247,6 +6127,8 @@ index 0000000000..807fdacf90
 + config GPIO_RCAR
 + 	tristate "Renesas R-Car and RZ/G GPIO support"
 + 	depends on ARCH_RENESAS || COMPILE_TEST
++diff --git a/drivers/gpio/Makefile b/drivers/gpio/Makefile
++index 34c756cfe..d133f3bdb 100644
 +--- a/drivers/gpio/Makefile
 ++++ b/drivers/gpio/Makefile
 +@@ -90,6 +90,7 @@ obj-$(CONFIG_GPIO_IXP4XX)		+= gpio-ixp4xx.o
@@ -5265,6 +6147,8 @@ index 0000000000..807fdacf90
 + obj-$(CONFIG_GPIO_RC5T583)		+= gpio-rc5t583.o
 + obj-$(CONFIG_GPIO_RCAR)			+= gpio-rcar.o
 + obj-$(CONFIG_GPIO_RDA)			+= gpio-rda.o
++diff --git a/drivers/mtd/nand/raw/Kconfig b/drivers/mtd/nand/raw/Kconfig
++index 7218284f0..2a9eb6739 100644
 +--- a/drivers/mtd/nand/raw/Kconfig
 ++++ b/drivers/mtd/nand/raw/Kconfig
 +@@ -553,4 +553,10 @@ config MTD_NAND_RB4XX
@@ -5278,6 +6162,8 @@ index 0000000000..807fdacf90
 ++	  Enables support for the NAND flash chip on MikroTik RB91x series.
 ++
 + endif # MTD_RAW_NAND
++diff --git a/drivers/mtd/nand/raw/Makefile b/drivers/mtd/nand/raw/Makefile
++index cef6afd18..bb2d6c52b 100644
 +--- a/drivers/mtd/nand/raw/Makefile
 ++++ b/drivers/mtd/nand/raw/Makefile
 +@@ -61,6 +61,7 @@ obj-$(CONFIG_MTD_NAND_NUVOTON_MA35)	+= nuvoton-ma35d1-nand-controller.o
