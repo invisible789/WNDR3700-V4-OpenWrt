@@ -16,9 +16,9 @@ KVER=7.3.8   # must match target/linux/generic/kernel-7.3 from patches/
 # Fixed "kernel" NAND partition on the WNDR3700 v4 (KERNEL_SIZE := 4096k in image/nand.mk). The lzma uImage must fit.
 KERNEL_MAX=4194304
 
-REQUESTED="luci-layer2 luci-base luci-mod-admin-full luci-theme-bootstrap uhttpd uhttpd-mod-ubus rpcd-mod-rrdns wpad-mbedtls"
-DEFAULTS="kmod-ath9k kmod-usb2 kmod-usb-ledtrig-usbport swconfig uboot-envtools kmod-gpio-button-hotplug odhcp6c netifd dropbear"
-ABSENT="dnsmasq dnsmasq-full firewall4 nftables-json nftables-nojson kmod-nft-offload odhcpd-ipv6only odhcpd ppp ppp-mod-pppoe wpad-basic-mbedtls luci-app-firewall"
+REQUESTED="luci luci-light luci-base luci-mod-admin-full luci-app-firewall luci-app-package-manager luci-theme-bootstrap uhttpd uhttpd-mod-ubus wpad-mbedtls"
+DEFAULTS="kmod-ath9k kmod-usb2 kmod-usb-ledtrig-usbport swconfig uboot-envtools kmod-gpio-button-hotplug odhcp6c netifd dropbear dnsmasq firewall4 nftables-json kmod-nft-offload odhcpd-ipv6only ppp ppp-mod-pppoe"
+ABSENT="wpad-basic-mbedtls"
 # Hardware/boot kernel options the WNDR3700 v4 (AR9344 + AR8327 switch + AR9580 on PCIe + NAND) needs; all must be =y in the final 7.3 .config.
 KCRIT="ATH79 CPU_BIG_ENDIAN CPU_MIPS32_R2 COMMON_CLK_ATH79 RESET_ATH79 GPIO_ATH79 ATH79_WDT PINCTRL AG71XX_LEGACY AR8216_PHY SWCONFIG
  PCIE_ATH79 MTD_NAND_AR934X MTD_RAW_NAND MTD_NAND_ECC_SW_BCH MTD_UBI MTD_UBI_BLOCK MTD_SPLIT_UIMAGE_FW MIPS_RAW_APPENDED_DTB MIPS_CMDLINE_FROM_DTB
@@ -86,6 +86,7 @@ pre)
     echo "[pre] .config after defconfig"
     chk "testing kernel selected" grep -q "^CONFIG_TESTING_KERNEL=y" .config
     chk "Linux 7.3 selected" grep -q "^CONFIG_LINUX_7_3=y" .config
+    chk "OpenWrt preemption choice is KERNEL_PREEMPT_VOLUNTARY (it overrides the target kernel config)" bash -c 'grep -q "^CONFIG_KERNEL_PREEMPT_VOLUNTARY=y" .config && ! grep -q "^CONFIG_KERNEL_PREEMPT_NONE=y" .config'
     chk "device $DEVICE selected" grep -q "^CONFIG_TARGET_ath79_nand_DEVICE_${DEVICE}=y" .config
     for p in $REQUESTED $DEFAULTS; do chk "package $p selected" grep -q "^CONFIG_PACKAGE_${p}=y" .config; done
     for p in $ABSENT; do chk "package $p NOT selected" bash -c '! grep -q "^CONFIG_PACKAGE_$1=y" .config' _ "$p"; done
@@ -134,8 +135,8 @@ post)
     soft "hostapd (wpad)"           bash -c 'test -e "$1/usr/sbin/hostapd" || test -e "$1/usr/sbin/wpad"' _ "$root"
     soft "swconfig"                 test -x "$root/sbin/swconfig"
     soft "uhttpd"                   test -x "$root/usr/sbin/uhttpd"
-    soft "NO dnsmasq binary"        bash -c '! test -e "$1/usr/sbin/dnsmasq"' _ "$root"
-    soft "NO fw4"                   bash -c '! test -e "$1/sbin/fw4"' _ "$root"
+    soft "dnsmasq binary"           test -x "$root/usr/sbin/dnsmasq"
+    soft "fw4"                      test -x "$root/sbin/fw4"
   else
     warn "rootfs dir not found"
   fi

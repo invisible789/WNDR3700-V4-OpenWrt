@@ -4,7 +4,7 @@ Experimental OpenWrt image for the **Netgear WNDR3700 v4** (ath79/nand: AR9344 S
 AR8327 switch, 128 MiB NAND) on **Linux 7.3.8**, built the same way as `Z240_Kernel7`, `Mt6000_Kernel7` and `E8450_Kernel7`:
 a pinned OpenWrt commit, vendored patches, `CONFIG_TESTING_KERNEL=y`, GitHub Actions.
 
-It is a **dumb access point** image: wired to the Z240, which does routing, DHCP, DNS and the firewall. Meant for a dedicated
+It is used as a **dumb access point** wired to the Z240, which does routing, DHCP, DNS and the firewall. Since build 3 the image keeps OpenWrt's full default router package set (UBI has plenty of room); the router services are disabled after first boot. Meant for a dedicated
 2.4 GHz, low-txpower SSID for the Solis S3-WIFI-ST logger.
 
 | File | Purpose |
@@ -14,7 +14,7 @@ It is a **dumb access point** image: wired to the Z240, which does routing, DHCP
 | `patches/02-*` | **ath79 7.3 port**: `KERNEL_TESTING_PATCHVER:=7.3`, `patches-7.3` (all 36 ath79 patches refreshed against 7.3.8), `config-7.3` (config-6.18 minus `GENERIC_TIME_VSYSCALL`, `MIPS_CLOCK_VSYSCALL`, `MDIO_BUS`, which no longer exist in 7.3; **build 2**: `PREEMPT_VOLUNTARY=y`, see below), and the two generic 7.3 build fixes from the MediaTek port: `kernel-build.mk` (new 7.3 symbols take their Kconfig default) and mac80211 `subsys/514` (wireless_nlevent_flush) |
 | `patches/03-*` | mac80211 `subsys/515` (accept a repeated ADDBA request) and `subsys/520-525` (key-not-in-hardware drops, upload flag cleared on restart, queues woken on start, AP_VLAN tailroom), from the MT6000/E8450 builds |
 | `patches/04-*` | busybox security backports and netifd 2026-11-23 (same as E8450_Kernel7 `06`) |
-| `wndr3700v4.diffconfig` | Packages: `luci-layer2` (LuCI's own collection for layer-2 devices: no firewall app), full `wpad-mbedtls`; **no** dnsmasq, firewall4/nftables, odhcpd, ppp |
+| `wndr3700v4.diffconfig` | `KERNEL_PREEMPT_VOLUNTARY`, full `luci`, full `wpad-mbedtls`; everything else is OpenWrt's default package set (dnsmasq, firewall4/nftables, odhcpd, ppp kept since build 3) |
 | `check.sh` | pre / src / cfg / post checks; `post` fails if the kernel does not fit the fixed **4 MiB kernel partition** |
 | `.github/workflows/build-wndr3700v4-kernel7.yml` | `dry_run=true`: patches, feeds, defconfig, all downloads, kernel prepare, config reports, a real kernel compile with a MIPS cross compiler, the device tree, mac80211 prepare. `false`: full build, uploads `sysupgrade.bin` + `factory.img` |
 
@@ -33,18 +33,28 @@ generic 7.3 config asks for `PREEMPT_LAZY`, which MIPS lacks (no `ARCH_HAS_PREEM
 (with `PREEMPT_RCU`). Build 2 sets `PREEMPT_VOLUNTARY=y` in ath79 `config-7.3`, the closest 7.3 model to the 6.18 behaviour on
 the single-core 24Kc (classic RCU, no forced preemption bookkeeping).
 
+## Build 3: preemption fix, default packages
+
+Build 2's `PREEMPT_VOLUNTARY=y` in ath79 `config-7.3` had no effect: OpenWrt's top-level `KERNEL_PREEMPT_*` choice (default
+`KERNEL_PREEMPT_NONE`) is written over the target kernel config, so the kernel got `PREEMPT_NONE=y` (not offered on MIPS in 7.3)
+and fell back to full `PREEMPT` again. Build 3 sets `CONFIG_KERNEL_PREEMPT_VOLUNTARY=y` in the diffconfig; `check.sh` verifies it
+in `.config` (pre) and in the final kernel config (cfg). Build 3 also restores the default router packages and full LuCI.
+
 ## Flashing
 
 - From OpenWrt: `sysupgrade -n <...>-sysupgrade.bin` (`-n`: start clean; the package set differs from a stock router image).
 - From Netgear stock firmware: upload `<...>-factory.img` in the Netgear web UI.
 - Recovery: TFTP the factory image while holding reset (see the OpenWrt wiki page for the WNDR3700 v4).
 
-First boot is stock OpenWrt networking (LAN 192.168.1.1/24): set it up **before** plugging it into the Z240's LAN, since that
-address may collide.
+First boot is stock OpenWrt router networking: LAN 192.168.1.1/24 **with a DHCP server**. Set it up **before** plugging it into the
+Z240's LAN (address clash and a second DHCP server otherwise); a PC on its LAN port gets an address from it.
 
 ## Dumb-AP setup after first boot (example)
 
 ```sh
+# router services off (they stay installed, so the unit can be a router again)
+for s in dnsmasq odhcpd firewall; do /etc/init.d/$s disable; /etc/init.d/$s stop; done
+
 # LAN gets its address from the Z240; WAN port joins the bridge as a 5th LAN port
 uci set network.lan.proto='dhcp'
 uci -q delete network.lan.ipaddr; uci -q delete network.lan.netmask

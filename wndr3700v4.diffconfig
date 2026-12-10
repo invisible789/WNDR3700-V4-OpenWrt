@@ -1,19 +1,15 @@
-# Netgear WNDR3700 v4 (ath79/nand) on Linux 7.3 (experimental), dumb access point.
+# Netgear WNDR3700 v4 (ath79/nand) on Linux 7.3 (experimental). Used as a dumb access point, but with OpenWrt's full default
+# router package set kept in the image (dnsmasq, firewall4/nftables, odhcpd, ppp): there is plenty of room in UBI, and the unit
+# can be turned back into a router. For AP use those services are disabled after first boot (see README).
 # OpenWrt keeps KERNEL_PATCHVER 6.18 for ath79 and gets KERNEL_TESTING_PATCHVER 7.3 from patches/; this selects 7.3.
 # Target and device lines are added by the workflow.
 CONFIG_TESTING_KERNEL=y
-# --- LuCI for layer-2 devices (luci-layer2: admin-full, bootstrap, uhttpd, rrdns; no luci-app-firewall -> no firewall4)
-CONFIG_PACKAGE_luci-layer2=y
+# --- preemption: OpenWrt's own KERNEL_PREEMPT_* choice overrides the target kernel config (default KERNEL_PREEMPT_NONE, which
+#     7.3 no longer offers on MIPS, so the kernel fell back to full PREEMPT in builds 1/2). Voluntary = closest to 6.18's NONE.
+CONFIG_KERNEL_PREEMPT_VOLUNTARY=y
+# CONFIG_KERNEL_PREEMPT_NONE is not set
+# --- full LuCI (luci-light + luci-app-package-manager; includes luci-app-firewall, luci-proto-ppp/ipv6)
+CONFIG_PACKAGE_luci=y
 # --- full hostapd/wpa_supplicant (802.11r/k/v, WPA3/SAE) instead of the subtarget's wpad-basic
 CONFIG_PACKAGE_wpad-mbedtls=y
 # CONFIG_PACKAGE_wpad-basic-mbedtls is not set
-# --- dumb AP: the Z240 does routing, DHCP, DNS and firewalling
-# CONFIG_PACKAGE_dnsmasq is not set
-# CONFIG_PACKAGE_firewall4 is not set
-# CONFIG_PACKAGE_nftables is not set
-# CONFIG_PACKAGE_nftables-json is not set
-# CONFIG_PACKAGE_kmod-nft-offload is not set
-# CONFIG_PACKAGE_odhcpd-ipv6only is not set
-# CONFIG_PACKAGE_ppp is not set
-# CONFIG_PACKAGE_ppp-mod-pppoe is not set
-# odhcp6c stays (DHCPv6 client for the AP's own IPv6 management address on lan)
