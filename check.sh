@@ -111,7 +111,7 @@ post)
     ks=$(stat -c %s "$kimg")
     echo "  info  kernel image $(basename "$kimg"): $ks bytes ($((ks * 100 / KERNEL_MAX))% of the 4 MiB kernel partition)"
     chk "kernel image fits the 4 MiB kernel partition ($ks <= $KERNEL_MAX)" test "$ks" -le "$KERNEL_MAX"
-    chk "kernel uImage is uncompressed (comp none: U-Boot only copies the lzma-loader)" bash -c '[ "$(od -An -tu1 -j31 -N1 "$1" | tr -d " ")" = 0 ] && [ "$(od -An -tx1 -N4 "$1" | tr -d " ")" = 27051956 ]' _ "$kimg"
+    chk "kernel uImage is uncompressed (comp none, Netgear magic 0x33373033: U-Boot only copies the lzma-loader)" bash -c '[ "$(od -An -tu1 -j31 -N1 "$1" | tr -d " ")" = 0 ] && [ "$(od -An -tx1 -N4 "$1" | tr -d " ")" = 33373033 ]' _ "$kimg"
     echo "  info  uImage load/entry: $(od -An -tx1 -j16 -N8 "$kimg" | tr -d ' ')"
   else
     bad "kernel image *${DEVICE}*-kernel.bin not found"
