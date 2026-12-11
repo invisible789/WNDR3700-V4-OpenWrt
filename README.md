@@ -63,6 +63,8 @@ rework (558a82c913, 2026-11-04): INTC cascade, pci-ar724x on OF, old arch
 clock code. Its 37 patches-6.18 are carried to patches-7.3 (101 with the 7.3
 sys-off restart hunk) and apply to 7.3.8 with GNU patch with no fuzz.
 config-7.3 is that tree's config-6.18 with the same 7.3 changes as before.
+Patch 999 moves pci-ar724x from irq_domain_add_linear(), which 7.x removed, to
+irq_domain_create_linear(of_fwnode_handle(np), ...).
 Also in patch 05: the lzma-loader kernel and the netconsole/no-panic debug
 settings from builds 4/5.
 

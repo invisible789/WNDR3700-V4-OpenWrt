@@ -71,7 +71,7 @@ pre)
   chk "linux-$KVER hash resolved (no placeholder left)" bash -c 'grep -qE "^LINUX_KERNEL_HASH-7.3.8 = [0-9a-f]{64}$" target/linux/generic/kernel-7.3'
   chk "ath79 has config-7.3" test -f target/linux/ath79/config-7.3
   chk "ath79 config-7.3 selects PREEMPT_VOLUNTARY" bash -c 'grep -q "^CONFIG_PREEMPT_VOLUNTARY=y" target/linux/ath79/config-7.3 && grep -q "^# CONFIG_PREEMPT is not set" target/linux/ath79/config-7.3'
-  chk "ath79 patches-7.3 has all 37 pre-rework patches" bash -c '[ "$(ls target/linux/ath79/patches-7.3/*.patch | wc -l)" = 37 ]'
+  chk "ath79 patches-7.3 has all 38 patches (37 pre-rework + 999 irq_domain fix)" bash -c '[ "$(ls target/linux/ath79/patches-7.3/*.patch | wc -l)" = 38 ]'
   chk "build 6: ath79 is the pre-rework tree (2026-11-04, 558a82c913): INTC cascade, old PCI, old clocks" bash -c 'test -f target/linux/ath79/patches-7.3/300-irqchip-irq-ath79-intc-add-irq-cascade-driver-for-QC.patch && test -f target/linux/ath79/patches-7.3/313-MIPS-pci-ar724x-convert-to-OF.patch && ! ls target/linux/ath79/patches-7.3/ | grep -q "clk-add-a-driver"' 
   chk "build 5: WNDR3700 v4 kernel boots through the lzma-loader (uImage none, loader at 0x82800000)" bash -c 'sed -n "/define Device\/netgear_wndr3700-v4/,/endef/p" target/linux/ath79/image/nand.mk | grep -q "loader-kernel" && sed -n "/define Device\/netgear_wndr3700-v4/,/endef/p" target/linux/ath79/image/nand.mk | grep -q "LZMA_TEXT_START := 0x82800000"'
   chk "build 4 debug: netconsole on the WNDR kernel command line" grep -q "netconsole=@192.168.1.1/eth0,6666@192.168.1.2/" target/linux/ath79/dts/ar9344_netgear_wndr.dtsi

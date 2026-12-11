@@ -10101,3 +10101,28 @@ index 0000000000..77f6c7a1bb
 + 	"CBEA,platform-spider-pic",
 + 	"sti,platform-spider-pic",
 + 	"realtek,rtl-intc",
+diff --git a/target/linux/ath79/patches-7.3/999-MIPS-pci-ar724x-use-irq_domain_create_linear.patch b/target/linux/ath79/patches-7.3/999-MIPS-pci-ar724x-use-irq_domain_create_linear.patch
+new file mode 100644
+index 0000000000..348881e0a1
+--- /dev/null
++++ b/target/linux/ath79/patches-7.3/999-MIPS-pci-ar724x-use-irq_domain_create_linear.patch
+@@ -0,0 +1,19 @@
++From: invisible789 <invisible789@users.noreply.github.com>
++Subject: [PATCH] MIPS: pci-ar724x: use irq_domain_create_linear()
++
++irq_domain_add_linear() is gone in Linux 7.x; pass the OF node as an
++fwnode to irq_domain_create_linear() instead.
++
++diff --git a/arch/mips/pci/pci-ar724x.c b/arch/mips/pci/pci-ar724x.c
++index c3869964e..99afd77f0 100644
++--- a/arch/mips/pci/pci-ar724x.c
+++++ b/arch/mips/pci/pci-ar724x.c
++@@ -333,7 +333,7 @@ static void ar724x_pci_irq_init(struct ar724x_pci_controller *apc,
++ 	__raw_writel(0, base + AR724X_PCI_REG_INT_MASK);
++ 	__raw_writel(0, base + AR724X_PCI_REG_INT_STATUS);
++ 
++-	apc->domain = irq_domain_add_linear(apc->np, 2,
+++	apc->domain = irq_domain_create_linear(of_fwnode_handle(apc->np), 2,
++ 					    &ar724x_pci_domain_ops, apc);
++ 	irq_set_chained_handler_and_data(apc->irq, ar724x_pci_irq_handler,
++ 					 apc);
