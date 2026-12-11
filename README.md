@@ -40,6 +40,32 @@ Build 2's `PREEMPT_VOLUNTARY=y` in ath79 `config-7.3` had no effect: OpenWrt's t
 and fell back to full `PREEMPT` again. Build 3 sets `CONFIG_KERNEL_PREEMPT_VOLUNTARY=y` in the diffconfig; `check.sh` verifies it
 in `.config` (pre) and in the final kernel config (cfg). Build 3 also restores the default router packages and full LuCI.
 
+## Build 6: 7.3.8 on the pre-rework ath79 tree
+
+Build 5 (lzma-loader) bootlooped too. A boot of stock 25.12.6 showed that
+the 40-byte TTL-64 replies come from the Netgear U-Boot on every boot.
+In builds 3-5 Linux never got as far as the Ethernet link, so the 7.3 kernel
+dies early.
+
+At the 899e928 pin, ath79 is in the middle of a large rework that came after
+25.12 and that the earlier builds of this port inherited, all of it from
+November 2026:
+- 706052b20f "ar934x/qca953x: drop the INTC cascade": compile tested only.
+  It changes CPU IRQ 2, which the AR9344 WMAC and the PCIe RC share.
+- 13e5b0b98b/2fc5621de3: new PCI drivers, old ones dropped ("testing is
+  needed, especially on sub QCA95xx platforms").
+- 1b83fdb563/ee0c03564e/435f148408/7efbba7631: clock driver moved to
+  drivers/clk, reworked clk series, PCIe PLL clock. Tested only on an
+  Archer C7 v2 (QCA9558).
+
+Patch 05 replaces target/linux/ath79 with the tree from just before the
+rework (558a82c913, 2026-11-04): INTC cascade, pci-ar724x on OF, old arch
+clock code. Its 37 patches-6.18 are carried to patches-7.3 (101 with the 7.3
+sys-off restart hunk) and apply to 7.3.8 with GNU patch with no fuzz.
+config-7.3 is that tree's config-6.18 with the same 7.3 changes as before.
+Also in patch 05: the lzma-loader kernel and the netconsole/no-panic debug
+settings from builds 4/5.
+
 ## Build 5: boot through the lzma-loader
 
 Build 4 bootlooped like build 3, and netconsole sent nothing at all. So the
