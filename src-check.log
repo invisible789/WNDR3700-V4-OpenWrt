@@ -1,0 +1,12 @@
+[src] prepared kernel source (build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8)
+  ok    kernel source is 7.3.8
+  ok    downstream ag71xx driver (ag71xx-legacy, files/)
+  ok    ar8216/ar8327 swconfig switch driver
+  ok    swconfig core
+  ok    ar934x NAND driver (patch 430)
+  ok    build 6: pre-rework ath79 PCI host (pci-ar724x on OF, patch 313) and INTC cascade (patch 300)
+  ok    build 6: no reworked ath79 clk driver (old arch clock code)
+  ok    AR9344 reboot-hang fix on the 7.3 sys-off restart handler (patch 101)
+  ok    uImage firmware splitter (mtdsplit)
+
+ALL CHECKS PASSED (src)

@@ -1,0 +1,5 @@
+kernel-smoke.log lines: 2396
+pre-check.log: ALL CHECKS PASSED (pre)
+src-check.log: ALL CHECKS PASSED (src)
+cfg-check.log: ALL CHECKS PASSED (cfg)
+run 48685675052 device=netgear_wndr3700-v4 openwrt_sha=899e928421cf1f6c729db32fc10816720cc98f16 dry_run=true job_status=success

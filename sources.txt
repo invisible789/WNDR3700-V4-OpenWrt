@@ -1,0 +1,21 @@
+run 48685675052 device=netgear_wndr3700-v4 dry_run=true
+openwrt: 899e928421cf1f6c729db32fc10816720cc98f16 2026-10-11 mwlwifi: fix 802.11w and WPA3 on 88W8964
+patch: 01-openwrt-899e928-linux-7.3.8.patch sha256 4082aa9cef3756238941940ca57f8001571c72e61954966f6dc0eac623bfec5c
+patch: 02-ath79-linux-7.3-port.patch sha256 0d08ae44a26569eb8d0fe2f65b332904566f91b1ab94c5fd2a2048c433c6e458
+patch: 03-mac80211-addba-key-restart-fixes.patch sha256 ccbd27027d821e7e0c4ef6b5041152da99d438d9bc4f8b1c9f2530575695941e
+patch: 04-busybox-security-netifd-2026-11-23.patch sha256 244416c65b59c753b613dc51eeefc03af6c9d8e20a0e85653769861b3b917615
+patch: 05-ath79-pre-rework-tree-7.3-loader-netconsole.patch sha256 fffc8d756957dcb025a68dea26837dc12beb9a549106a04c6960df7e20a03841
+gpg: Signature made Sun Dec  6 04:35:15 2026 UTC
+gpg:                using RSA key B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1
+gpg: Good signature from "Kernel.org checksum autosigner <autosigner@kernel.org>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: B886 8C80 BA62 A1FF FAF5  FDA9 632D 3A06 589D A6B1
+source commit: ba1a91de3488278e5a3bc45c6719774747bf7045 kernel-7.3: linux-7.3.8.tar.xz sha256 from kernel.org sha256sums.asc
+LINUX_VERSION-7.3 = .8
+LINUX_KERNEL_HASH-7.3.8 = 92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec
+feed luci: 50e4585f1064f27edb054f7469d6751e3b5fef1b 2026-11-29
+feed packages: 76d86ee2c6bb0198674b80acf12d9d28f4301fa5 2026-11-28
+CONFIG_LINUX_7_3=y
+CONFIG_TESTING_KERNEL=y
+KD=build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8

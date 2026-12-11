@@ -1,0 +1,1817 @@
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[1]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux'
+make[3]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79'
+make[3]: Nothing to be done for 'download'.
+make[3]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79'
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux'
+time: target/linux/download#0.02#0.05#0.06
+make[1]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[1]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux'
+make[3]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79'
+rm -rf /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand
+mkdir -p /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand
+xzcat /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/dl/linux-7.3.8.tar.xz | tar -C /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand -xf -
+cp -fpR "/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/files"/. "/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/files"/. /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8/
+find /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8/ -name \*.rej -or -name \*.orig | xargs -r rm -f
+if [ -d /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/patches ]; then echo "generic patches directory is present. please move your patches to the pending directory" ; exit 1; fi
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/445-01-v7.5-mmc-core-sdio-retry-without-UHS-if-UHS-init-fails.patch using plaintext: 
+patching file drivers/mmc/core/sdio.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/445-02-v7.5-mmc-core-sdio-skip-CMD11-if-signalling-is-already-1.8V.patch using plaintext: 
+patching file drivers/mmc/core/sdio.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/735-v7.4-net-ethernet-mtk_wed-Fix-dma_unmap_single-size.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_wed_wo.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/736-v7.4-net-phy-phylink-add-helper-to-modify-pause.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+patching file include/linux/phylink.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/757-v7.5-net-sfp-add-quirk-for-OEM-SFP-ONU-XGSPON.patch using plaintext: 
+patching file drivers/net/phy/sfp.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/786-02-v7.4-net-phy-add-notify_phy_attach_detach-hooks-to-struct-mii_bus.patch using plaintext: 
+patching file drivers/net/phy/phy_device.c
+Hunk #3 succeeded at 1831 (offset 4 lines).
+Hunk #4 succeeded at 1978 (offset 4 lines).
+Hunk #5 succeeded at 1998 (offset 4 lines).
+patching file include/linux/phy.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/787-v7.5-net-phy-realtek-return-MDIO-read-errors-from-hwmon.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_hwmon.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/800-06-v7.4-net-phy-realtek-add-support-for-RTL8261CE_CG.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/801-v7.4-net-phy-mxl-gpy-add-2.5G-for-MXL86211C.patch using plaintext: 
+patching file drivers/net/phy/mxl-gpy.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/802-01-v7.4-net-usb-lan78xx-register-the-PHY-interrupt-with-the-.patch using plaintext: 
+patching file drivers/net/usb/lan78xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/802-02-v7.4-net-usb-smsc95xx-register-the-PHY-interrupt-with-the.patch using plaintext: 
+patching file drivers/net/usb/smsc95xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/802-03-v7.4-net-phy-take-the-interrupt-back-from-the-bus-on-deta.patch using plaintext: 
+patching file drivers/net/phy/phy_device.c
+Hunk #1 succeeded at 1802 (offset 4 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/802-04-v7.4-net-phy-restore-the-interrupt-when-the-generic-bind-.patch using plaintext: 
+patching file drivers/net/phy/phy_device.c
+Hunk #1 succeeded at 1859 (offset 4 lines).
+Hunk #2 succeeded at 2007 (offset 4 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/835-01-v7.5-leds-trigger-netdev-Hold-RTNL-lock-across-hw_control.patch using plaintext: 
+patching file drivers/leds/trigger/ledtrig-netdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/835-02-v7.5-leds-trigger-netdev-Serialise-work-cancellation-and-.patch using plaintext: 
+patching file drivers/leds/trigger/ledtrig-netdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/835-03-v7.5-leds-trigger-netdev-Put-netdev-on-activate-error-pat.patch using plaintext: 
+patching file drivers/leds/trigger/ledtrig-netdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/835-04-v7.5-leds-trigger-netdev-Fix-sysfs_update_group-races.patch using plaintext: 
+patching file drivers/leds/trigger/ledtrig-netdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/835-05-v7.5-leds-trigger-netdev-Report-invalid-interval-to-user-.patch using plaintext: 
+patching file drivers/leds/trigger/ledtrig-netdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/894-01-v7.4-of-property-add-i2c-parent-to-fw_devlink-supplier-bindings.patch using plaintext: 
+patching file drivers/of/property.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/894-02-v7.4-net-pse-pd-si3474-use-dev_err_probe-for-controller-registration.patch using plaintext: 
+patching file drivers/net/pse-pd/si3474.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/894-03-v7.4-net-pse-pd-realtek-pse-mcu-add-gen1-I2C-transport.patch using plaintext: 
+patching file drivers/net/pse-pd/realtek-pse-mcu-core.c
+patching file drivers/net/pse-pd/realtek-pse-mcu-i2c.c
+patching file drivers/net/pse-pd/realtek-pse-mcu.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-01-v7.5-net-pse-pd-size-the-notification-kfifo-after-default.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-02-v7.5-net-pse-pd-remove-dead-pi_get_admin_state-checks.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-03-v7.5-net-pse-pd-fix-module-refcount-leak-in-pse_control_g.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-04-v7.5-net-pse-pd-do-not-keep-a-failed-IRQ-in-pcdev-irq.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-05-v7.5-net-pse-pd-do-not-reach-a-freed-PHY-from-the-notific.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-06-v7.5-net-pse-pd-check-the-PI-state-under-the-lock-when-se.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-07-v7.5-net-pse-pd-do-not-tie-a-shared-power-domain-to-its-c.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-08-v7.5-net-pse-pd-stop-async-event-sources-before-freeing-P.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+patching file include/linux/pse-pd/pse.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-09-v7.5-net-pse-pd-unregister-from-the-controller-list-befor.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-10-v7.5-net-pse-pd-keep-the-PI-data-until-the-PI-regulators.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-11-v7.5-net-pse-pd-free-the-notification-kfifo-when-registra.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-12-v7.5-net-pse-pd-use-each-PI-s-own-supply-handle-for-the-p.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+patching file include/linux/pse-pd/pse.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-13-v7.5-net-pse-pd-pd692x0-release-the-manager-power-budget.patch using plaintext: 
+patching file drivers/net/pse-pd/pd692x0.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/895-14-v7.5-net-pse-pd-pd692x0-defer-probe-while-a-manager-suppl.patch using plaintext: 
+patching file drivers/net/pse-pd/pd692x0.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/935-v7.4-bus-mhi-host-pci_generic-Add-Quectel-RM500Q-AE-support.patch using plaintext: 
+patching file drivers/bus/mhi/host/pci_generic.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/946-v7.4-net-dsa-realtek-rtl8365mb-define-masks-using-BIT-and-GENMASK.patch using plaintext: 
+patching file drivers/net/dsa/realtek/rtl8365mb_main.c
+patching file drivers/net/dsa/realtek/rtl8365mb_vlan.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/967-35a-v7.4-net-phy-motorcomm-Add-driver-entry-for-internal-YT861x-PHYs.patch using plaintext: 
+patching file drivers/net/phy/Kconfig
+patching file drivers/net/phy/motorcomm.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/backport-7.3/967-35b-v7.4-net-phy-motorcomm-Add-cable-test-support-for-internal-YT861x-PHYs.patch using plaintext: 
+patching file drivers/net/phy/motorcomm.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/100-compiler.h-only-include-asm-rwonce.h-for-kernel-code.patch using plaintext: 
+patching file include/linux/compiler.h
+Hunk #1 succeeded at 239 with fuzz 1.
+Hunk #2 succeeded at 371 (offset 3 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/102-MIPS-only-process-negative-stack-offsets-on-stack-tr.patch using plaintext: 
+patching file arch/mips/kernel/process.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/103-kbuild-export-SUBARCH.patch using plaintext: 
+patching file Makefile
+Hunk #1 succeeded at 645 (offset 1 line).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/111-01-watchdog-max63xx_wdt-Add-support-for-specifying-WDI-.patch using plaintext: 
+patching file drivers/watchdog/max63xx_wdt.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/111-02-powerpc-dts-turris1x.dts-Use-wdi-gpios-for-the-wat.patch using plaintext: 
+patching file arch/powerpc/boot/dts/turris1x.dts
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/140-jffs2-use-.rename2-and-add-RENAME_WHITEOUT-support.patch using plaintext: 
+patching file fs/jffs2/dir.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/141-jffs2-add-RENAME_EXCHANGE-support.patch using plaintext: 
+patching file fs/jffs2/dir.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/142-jffs2-add-splice-ops.patch using plaintext: 
+patching file fs/jffs2/file.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/150-bridge_allow_receiption_on_disabled_port.patch using plaintext: 
+patching file net/bridge/br_input.c
+Hunk #1 succeeded at 263 with fuzz 2 (offset 5 lines).
+Hunk #2 succeeded at 453 (offset 8 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/151-net-bridge-do-not-send-arp-replies-if-src-and-target.patch using plaintext: 
+patching file net/bridge/br_arp_nd_proxy.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/190-rtc-rs5c372-support_alarms_up_to_1_week.patch using plaintext: 
+patching file drivers/rtc/rtc-rs5c372.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/191-rtc-rs5c372-let_the_alarm_to_be_used_as_wakeup_source.patch using plaintext: 
+patching file drivers/rtc/rtc-rs5c372.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/200-ARM-9404-1-arm32-fix-boot-hang-with-HAVE_LD_DEAD_COD.patch using plaintext: 
+patching file arch/arm/include/asm/vmlinux.lds.h
+patching file arch/arm/kernel/vmlinux.lds.S
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/203-kallsyms_uncompressed.patch using plaintext: 
+patching file init/Kconfig
+patching file kernel/kallsyms.c
+patching file kernel/vmcore_info.c
+patching file scripts/kallsyms.c
+patching file scripts/link-vmlinux.sh
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/205-backtrace_module_info.patch using plaintext: 
+patching file lib/vsprintf.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/206-kbuild-map-the-kernel-tree-for-external-modules.patch using plaintext: 
+patching file Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/240-remove-unsane-filenames-from-deps_initramfs-list.patch using plaintext: 
+patching file usr/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/250-kernel-fork-Increase-minimum-number-of-allowed-threa.patch using plaintext: 
+patching file kernel/fork.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/270-platform-mikrotik-build-bits.patch using plaintext: 
+patching file drivers/platform/Kconfig
+patching file drivers/platform/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/300-mips_expose_boot_raw.patch using plaintext: 
+patching file arch/mips/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/301-MIPS-Add-barriers-between-dcache-icache-flushes.patch using plaintext: 
+patching file arch/mips/mm/c-r4k.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/302-mips_no_branch_likely.patch using plaintext: 
+patching file arch/mips/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/303-MIPS-vdso-keep-the-prefix-map-flags.patch using plaintext: 
+patching file arch/mips/vdso/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/304-LoongArch-vdso-keep-the-prefix-map-flags.patch using plaintext: 
+patching file arch/loongarch/vdso/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/305-powerpc-build-the-vDSO-after-the-stack-protector-flags.patch using plaintext: 
+patching file arch/powerpc/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/308-mips32r2_tune.patch using plaintext: 
+patching file arch/mips/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/310-arm_module_unresolved_weak_sym.patch using plaintext: 
+patching file arch/arm/kernel/module.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/330-MIPS-kexec-Accept-command-line-parameters-from-users.patch using plaintext: 
+patching file arch/mips/kernel/machine_kexec.c
+patching file arch/mips/kernel/machine_kexec.h
+patching file arch/mips/kernel/relocate_kernel.S
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/342-powerpc-Enable-kernel-XZ-compression-option-on-PPC_8.patch using plaintext: 
+patching file arch/powerpc/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/343-powerpc-lib-prefetch-ahead-in-__csum_partial.patch using plaintext: 
+patching file arch/powerpc/lib/checksum_32.S
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/344-MIPS-lib-use-maddu-and-prefetch-in-csum_partial.patch using plaintext: 
+patching file arch/mips/lib/csum_partial.S
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/350-mips-kernel-fix-detect_memory_region-function.patch using plaintext: 
+patching file arch/mips/include/asm/bootinfo.h
+patching file arch/mips/kernel/setup.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/400-mtd-mtdsplit-support.patch using plaintext: 
+patching file drivers/mtd/Kconfig
+patching file drivers/mtd/Makefile
+patching file drivers/mtd/mtdpart.c
+patching file include/linux/mtd/mtd.h
+patching file include/linux/mtd/partitions.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/402-mtd-spi-nor-write-support-for-minor-aligned-partitions.patch using plaintext: 
+patching file drivers/mtd/mtdcore.c
+patching file drivers/mtd/mtdpart.c
+patching file drivers/mtd/spi-nor/Kconfig
+patching file drivers/mtd/spi-nor/core.c
+patching file include/linux/mtd/mtd.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/417-mtd-spi-nand-macronix-disable-continuous-read-for-MX.patch using plaintext: 
+patching file drivers/mtd/nand/spi/macronix.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/420-mtd-redboot_space.patch using plaintext: 
+patching file drivers/mtd/parsers/redboot.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/431-mtd-bcm47xxpart-check-for-bad-blocks-when-calculatin.patch using plaintext: 
+patching file drivers/mtd/parsers/parser_trx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/432-mtd-bcm47xxpart-detect-T_Meter-partition.patch using plaintext: 
+patching file drivers/mtd/parsers/bcm47xxpart.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/435-mtd-add-routerbootpart-parser-config.patch using plaintext: 
+patching file drivers/mtd/parsers/Kconfig
+patching file drivers/mtd/parsers/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/450-block-allow-setting-partition-of_node.patch using plaintext: 
+patching file block/partitions/check.h
+patching file block/partitions/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/451-block-partitions-of-assign-Device-Tree-node-to-parti.patch using plaintext: 
+patching file block/partitions/of.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/452-partitions-efi-apply-Linux-code-style.patch using plaintext: 
+patching file block/partitions/efi.c
+Hunk #15 succeeded at 461 (offset -5 lines).
+Hunk #16 succeeded at 481 (offset 1 line).
+Hunk #17 succeeded at 489 (offset 1 line).
+Hunk #18 succeeded at 522 (offset 1 line).
+Hunk #19 succeeded at 598 (offset 1 line).
+Hunk #20 succeeded at 612 (offset 1 line).
+Hunk #21 succeeded at 630 (offset 1 line).
+Hunk #22 succeeded at 727 (offset 1 line).
+Hunk #23 succeeded at 739 (offset 1 line).
+Hunk #24 succeeded at 752 (offset 1 line).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/453-partitions-efi-allow-assigning-partition-Device-Tree.patch using plaintext: 
+patching file block/partitions/efi.c
+Hunk #2 succeeded at 694 (offset 1 line).
+Hunk #3 succeeded at 747 (offset 1 line).
+Hunk #4 succeeded at 770 (offset 1 line).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/454-block-add-support-for-notifications.patch using plaintext: 
+patching file block/Kconfig
+patching file block/Makefile
+patching file block/blk-notify.c
+patching file include/linux/blkdev.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/455-block-add-new-genhd-flag-GENHD_FL_NVMEM.patch using plaintext: 
+patching file include/linux/blkdev.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/456-nvmem-implement-block-NVMEM-provider.patch using plaintext: 
+patching file drivers/nvmem/Kconfig
+patching file drivers/nvmem/Makefile
+patching file drivers/nvmem/block.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/457-mmc-block-set-GENHD_FL_NVMEM.patch using plaintext: 
+patching file drivers/mmc/core/block.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/460-mtd-cfi_cmdset_0002-no-erase_suspend.patch using plaintext: 
+patching file drivers/mtd/chips/cfi_cmdset_0002.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/461-mtd-cfi_cmdset_0002-add-buffer-write-cmd-timeout.patch using plaintext: 
+patching file drivers/mtd/chips/cfi_cmdset_0002.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/476-mtd-spi-nor-add-eon-en25q128.patch using plaintext: 
+patching file drivers/mtd/spi-nor/eon.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/477-mtd-spi-nor-add-eon-en25qx128a.patch using plaintext: 
+patching file drivers/mtd/spi-nor/eon.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/479-mtd-spi-nor-add-xtx-xt25f128b.patch using plaintext: 
+patching file drivers/mtd/spi-nor/Makefile
+patching file drivers/mtd/spi-nor/xtx.c
+patching file drivers/mtd/spi-nor/core.c
+patching file drivers/mtd/spi-nor/core.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/481-mtd-spi-nor-add-support-for-Gigadevice-GD25D05.patch using plaintext: 
+patching file drivers/mtd/spi-nor/gigadevice.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/482-mtd-spi-nor-add-gd25q512.patch using plaintext: 
+patching file drivers/mtd/spi-nor/gigadevice.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/484-mtd-spi-nor-add-esmt-f25l16pa.patch using plaintext: 
+patching file drivers/mtd/spi-nor/esmt.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/485-mtd-spi-nor-add-xmc-xm25qh128c.patch using plaintext: 
+patching file drivers/mtd/spi-nor/xmc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/487-mtd-spinand-Add-support-for-Etron-EM73D044VCx.patch using plaintext: 
+patching file drivers/mtd/nand/spi/Makefile
+patching file drivers/mtd/nand/spi/core.c
+patching file drivers/mtd/nand/spi/etron.c
+patching file include/linux/mtd/spinand.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/488-mtd-spi-nor-add-xmc-xm25qh64c.patch using plaintext: 
+patching file drivers/mtd/spi-nor/xmc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/490-ubi-auto-attach-mtd-device-named-ubi-or-data-on-boot.patch using plaintext: 
+patching file drivers/mtd/ubi/build.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/491-ubi-auto-create-ubiblock-device-for-rootfs.patch using plaintext: 
+patching file drivers/mtd/ubi/block.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/492-try-auto-mounting-ubi0-rootfs-in-init-do_mounts.c.patch using plaintext: 
+patching file init/do_mounts.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/493-ubi-set-ROOT_DEV-to-ubiblock-rootfs-if-unset.patch using plaintext: 
+patching file drivers/mtd/ubi/block.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/494-mtd-ubi-add-EOF-marker-support.patch using plaintext: 
+patching file drivers/mtd/ubi/attach.c
+patching file drivers/mtd/ubi/ubi.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/496-dt-bindings-add-bindings-for-mtd-concat-devices.patch using plaintext: 
+patching file Documentation/devicetree/bindings/mtd/mtd-concat.txt
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/497-mtd-mtdconcat-add-dt-driver-for-concat-devices.patch using plaintext: 
+patching file drivers/mtd/Kconfig
+patching file drivers/mtd/Makefile
+patching file drivers/mtd/composite/Kconfig
+patching file drivers/mtd/composite/Makefile
+patching file drivers/mtd/composite/virt_concat.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/500-fs_cdrom_dependencies.patch using plaintext: 
+patching file fs/hfs/Kconfig
+patching file fs/hfsplus/Kconfig
+patching file fs/isofs/Kconfig
+patching file fs/udf/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/510-block-add-uImage.FIT-subimage-block-driver.patch using plaintext: 
+patching file MAINTAINERS
+patching file drivers/block/Kconfig
+patching file drivers/block/Makefile
+patching file drivers/block/fitblk.c
+patching file include/uapi/linux/fitblk.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/511-init-bypass-device-lookup-for-dev-fit-rootfs.patch using plaintext: 
+patching file init/do_mounts.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/530-jffs2_make_lzma_available.patch using plaintext: 
+patching file fs/jffs2/Kconfig
+patching file fs/jffs2/Makefile
+patching file fs/jffs2/compr.c
+patching file fs/jffs2/compr.h
+patching file fs/jffs2/compr_lzma.c
+patching file fs/jffs2/super.c
+patching file include/linux/lzma.h
+patching file include/linux/lzma/LzFind.h
+patching file include/linux/lzma/LzHash.h
+patching file include/linux/lzma/LzmaDec.h
+patching file include/linux/lzma/LzmaEnc.h
+patching file include/linux/lzma/Types.h
+patching file include/uapi/linux/jffs2.h
+patching file lib/Kconfig
+patching file lib/Makefile
+patching file lib/lzma/LzFind.c
+patching file lib/lzma/LzmaDec.c
+patching file lib/lzma/LzmaEnc.c
+patching file lib/lzma/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/532-jffs2_eofdetect.patch using plaintext: 
+patching file fs/jffs2/build.c
+patching file fs/jffs2/scan.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/550-drm-amd-display-fix-frame-size-warning.patch using plaintext: 
+patching file drivers/gpu/drm/amd/display/dc/dml/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/600-netfilter_conntrack_flush.patch using plaintext: 
+patching file net/netfilter/nf_conntrack_standalone.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/630-packet_socket_type.patch using plaintext: 
+patching file include/uapi/linux/if_packet.h
+patching file net/packet/af_packet.c
+Hunk #1 succeeded at 1894 (offset 20 lines).
+Hunk #2 succeeded at 1902 (offset 20 lines).
+Hunk #3 succeeded at 1915 (offset 20 lines).
+Hunk #4 succeeded at 2166 (offset 20 lines).
+Hunk #5 succeeded at 2295 (offset 20 lines).
+Hunk #6 succeeded at 3471 (offset 20 lines).
+Hunk #7 succeeded at 4140 (offset 20 lines).
+Hunk #8 succeeded at 4211 (offset 20 lines).
+patching file net/packet/internal.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/640-net-bridge-fix-switchdev-host-mdb-entry-updates.patch using plaintext: 
+patching file net/bridge/br_switchdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/641-net-bridge-switchdev-Don-t-drop-packets-between-port.patch using plaintext: 
+patching file net/bridge/br_switchdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/642-net-bridge-switchdev-add-br_switchdev_fdb_find_port.patch using plaintext: 
+patching file include/linux/if_bridge.h
+patching file net/bridge/br_switchdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/643-net-dsa-fix-host-fdb-refcount-when-a-bridge-fdb-entry-roams.patch using plaintext: 
+patching file net/dsa/port.c
+patching file net/dsa/port.h
+patching file net/dsa/user.c
+patching file net/dsa/user.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/644-net-dsa-pass-bridge-VLAN-protocol-changes-to-drivers.patch using plaintext: 
+patching file include/net/dsa.h
+patching file net/dsa/port.c
+patching file net/dsa/port.h
+patching file net/dsa/user.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/645-net-dsa-pass-bridge-multicast-snooping-changes-to-drivers.patch using plaintext: 
+patching file include/net/dsa.h
+patching file net/dsa/user.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/655-increase_skb_pad.patch using plaintext: 
+patching file include/linux/skbuff.h
+Hunk #1 succeeded at 3329 (offset 2 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/666-Add-support-for-MAP-E-FMRs-mesh-mode.patch using plaintext: 
+patching file include/net/ip6_tunnel.h
+patching file include/uapi/linux/if_tunnel.h
+patching file net/ipv6/ip6_tunnel.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/670-ipv6-allow-rejecting-with-source-address-failed-policy.patch using plaintext: 
+patching file include/net/netns/ipv6.h
+patching file include/uapi/linux/fib_rules.h
+patching file include/uapi/linux/rtnetlink.h
+patching file net/ipv4/fib_semantics.c
+patching file net/ipv4/fib_trie.c
+Hunk #1 succeeded at 2764 (offset 12 lines).
+patching file net/ipv4/ipmr.c
+Hunk #1 succeeded at 185 (offset 1 line).
+patching file net/ipv6/fib6_rules.c
+patching file net/ipv6/ip6mr.c
+patching file net/ipv6/route.c
+Hunk #2 succeeded at 341 (offset 22 lines).
+Hunk #3 succeeded at 1126 (offset 22 lines).
+Hunk #4 succeeded at 1162 (offset 22 lines).
+Hunk #5 succeeded at 4702 (offset -15 lines).
+Hunk #6 succeeded at 5271 (offset -15 lines).
+Hunk #7 succeeded at 6576 (offset -15 lines).
+Hunk #8 succeeded at 6589 (offset -15 lines).
+Hunk #9 succeeded at 6785 (offset -15 lines).
+Hunk #10 succeeded at 6797 (offset -15 lines).
+Hunk #11 succeeded at 6838 (offset -15 lines).
+Hunk #12 succeeded at 6859 (offset -15 lines).
+Hunk #13 succeeded at 6943 (offset -15 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/671-net-provide-defines-for-_POLICY_FAILED-until-all-cod.patch using plaintext: 
+patching file include/uapi/linux/fib_rules.h
+patching file include/uapi/linux/icmpv6.h
+patching file include/uapi/linux/rtnetlink.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/681-net-remove-NETIF_F_GSO_FRAGLIST-from-NETIF_F_GSO_SOF.patch using plaintext: 
+patching file drivers/net/dummy.c
+patching file drivers/net/loopback.c
+patching file drivers/net/macvlan.c
+patching file include/linux/netdev_features.h
+patching file net/8021q/vlan.h
+patching file net/8021q/vlan_dev.c
+patching file net/core/sock.c
+patching file net/mac80211/ieee80211_i.h
+Hunk #1 succeeded at 2179 (offset 3 lines).
+patching file net/openvswitch/vport-internal_dev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/683-of_net-add-mac-address-to-of-tree.patch using plaintext: 
+patching file net/core/of_net.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/700-netfilter-nft_flow_offload-handle-netdevice-events-f.patch using plaintext: 
+patching file net/netfilter/nf_flow_table_core.c
+Hunk #1 succeeded at 834 (offset 1 line).
+Hunk #2 succeeded at 871 (offset 1 line).
+Hunk #3 succeeded at 888 (offset 1 line).
+patching file net/netfilter/nft_flow_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/701-netfilter-nf_tables-ignore-EOPNOTSUPP-on-flowtable-d.patch using plaintext: 
+patching file net/netfilter/nf_tables_api.c
+Hunk #1 succeeded at 9033 (offset -3 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/702-net-ethernet-mtk_eth_soc-enable-threaded-NAPI.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/703-phy-add-detach-callback-to-struct-phy_driver.patch using plaintext: 
+patching file drivers/net/phy/phy_device.c
+patching file include/linux/phy.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/704-net-dsa-support-EPROBE_DEFER-when-reading-the-port-M.patch using plaintext: 
+patching file net/dsa/dsa.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/705-net-dsa-tag_mtk-add-padding-for-tx-packets.patch using plaintext: 
+patching file net/dsa/tag_mtk.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/706-net-phy-populate-host_interfaces-when-attaching-PHY.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/708-00-net-mlx5e-ignore-FLOW_ACTION_PRIORITY-on-flowtable-offload.patch using plaintext: 
+patching file drivers/net/ethernet/mellanox/mlx5/core/Makefile
+patching file drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
+patching file drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
+patching file drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/skbedit_prio.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/708-netfilter-flowtable-carry-a-priority-into-the-offload.patch using plaintext: 
+patching file include/net/netfilter/nf_flow_table.h
+patching file net/netfilter/nf_flow_table_offload.c
+patching file net/netfilter/nft_flow_offload.c
+patching file net/netfilter/nf_flow_table_ip.c
+patching file Documentation/networking/nf_flowtable.rst
+patching file drivers/net/ethernet/airoha/airoha_ppe.c
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/708-netfilter-flowtable-tear-down-direct-xmit-flows-when.patch using plaintext: 
+patching file include/linux/netfilter.h
+patching file include/net/netfilter/nf_flow_table.h
+patching file net/bridge/Makefile
+patching file net/bridge/br.c
+patching file net/bridge/br_nf_utils.c
+patching file net/bridge/br_private.h
+patching file net/netfilter/core.c
+patching file net/netfilter/nf_flow_table_core.c
+Hunk #3 succeeded at 577 (offset 1 line).
+Hunk #4 succeeded at 626 (offset 1 line).
+patching file net/netfilter/nf_flow_table_path.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/709-netfilter-flowtable-advertise-the-vlan-match-in-used_keys.patch using plaintext: 
+patching file net/netfilter/nf_flow_table_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/710-bridge-add-knob-for-filtering-rx-tx-BPDU-pack.patch using plaintext: 
+patching file include/linux/if_bridge.h
+patching file net/bridge/br_forward.c
+patching file net/bridge/br_input.c
+Hunk #1 succeeded at 397 (offset 5 lines).
+patching file net/bridge/br_sysfs_if.c
+patching file net/bridge/br_stp_bpdu.c
+patching file include/uapi/linux/if_link.h
+patching file net/bridge/br_netlink.c
+patching file net/core/rtnetlink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/711-01-net-dsa-qca8k-implement-lag_fdb_add-del-ops.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-8xxx.c
+patching file drivers/net/dsa/qca/qca8k-common.c
+patching file drivers/net/dsa/qca/qca8k.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/711-02-net-dsa-qca8k-enable-flooding-to-both-CPU-port.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-8xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/711-03-net-dsa-qca8k-add-support-for-port_change_master.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-8xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/711-04-net-dsa-qca8k-skip-host-FDB-entries-on-CPU-ports-purge-stale.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-common.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/711-06-net-dsa-qca8k-support-PHY-to-PHY-CPU-link.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-8xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/711-07-net-dsa-qca8k-use-correct-CPU-port-when-having-multi.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-8xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/711-08-net-dsa-qca8k-implement-ds-ops-preferred_default_loc.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-8xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/712-net-dsa-qca8k-enable-assisted-learning-on-CPU-port.patch using plaintext: 
+patching file drivers/net/dsa/qca/qca8k-8xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/713-net-phy-c45-check-validity-of-10GbE-link-partner.patch using plaintext: 
+patching file include/linux/mdio.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/715-net-phy-aquantia-add-support-for-CUX3410.patch using plaintext: 
+patching file drivers/net/phy/aquantia/aquantia_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/720-01-net-phy-realtek-use-genphy_soft_reset-for-2.5G-PHYs.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/720-03-net-phy-realtek-make-sure-paged-read-is-protected-by.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/720-04-net-phy-realtek-setup-aldps.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/720-05-net-phy-realtek-detect-early-version-of-RTL8221B.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/720-06-net-phy-realtek-mark-existing-MMDs-as-present.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/720-07-net-phy-realtek-disable-MDIO-broadcast.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/720-08-net-phy-realtek-rate-adapter-in-C22-mode.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/721-01-net-phy-realtek-apply-SerDes-lane-polarity-on-RTL8261.patch using plaintext: 
+patching file drivers/net/phy/realtek/Kconfig
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/721-02-net-phy-realtek-add-LED-support-for-RTL8261C-D.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/731-net-permit-ieee80211_ptr-even-with-no-CFG82111-suppo.patch using plaintext: 
+patching file include/linux/netdevice.h
+patching file net/batman-adv/hard-interface.c
+patching file net/wireless/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/732-00-net-ethernet-mtk_eth_soc-compile-out-netsys-v2-code-.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/732-01-net-ethernet-mtk_eth_soc-work-around-issue-with-send.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/732-03-net-ethernet-mtk_eth_soc-optimize-dma-ring-address-i.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/732-04-net-ethernet-mtk_eth_soc-shrink-struct-mtk_tx_buf.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/732-05-net-ethernet-mtk_eth_soc-add-support-for-sending-fra.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/733-01-net-ethernet-mtk_eth_soc-use-napi_build_skb.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/734-net-ethernet-mediatek-enlarge-DMA-reserve-buffer.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/736-03-net-ethernet-mtk_eth_soc-improve-keeping-track-of-of.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+Hunk #9 succeeded at 804 (offset -1 lines).
+patching file drivers/net/ethernet/mediatek/mtk_ppe.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/736-04-net-ethernet-mediatek-fix-ppe-flow-accounting-for-L2.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+patching file drivers/net/ethernet/mediatek/mtk_ppe.h
+patching file drivers/net/ethernet/mediatek/mtk_ppe_debugfs.c
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+Hunk #1 succeeded at 551 (offset 1 line).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/736-05-net-ethernet-mtk_eth_soc-zero-initialize-PPE-flow-ta.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-01-net-phylink-make-PCS-phylink-instance-access-RCU-pro.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+patching file include/linux/phylink.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-02-net-phylink-keep-and-use-MAC-supported_interfaces-in.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-03-net-phylink-introduce-internal-phylink-PCS-handling.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+patching file include/linux/phylink.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-04-net-pcs-implement-Firmware-node-support-for-PCS-driv.patch using plaintext: 
+patching file drivers/net/pcs/Kconfig
+patching file drivers/net/pcs/Makefile
+patching file drivers/net/pcs/pcs.c
+patching file include/linux/pcs/pcs-provider.h
+patching file include/linux/pcs/pcs.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-05-net-phylink-save-phylink-instance-fwnode-on-phylink_.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-06-net-phylink-make-phylink_validate-state-locked.patch using plaintext: 
+patching file drivers/net/phy/phy-internal.h
+patching file drivers/net/phy/phy.c
+patching file drivers/net/phy/phylink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-07-net-phylink-add-capabilities-helpers-and-track-modif.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-08-net-phylink-support-PCS-provider-release.patch using plaintext: 
+patching file drivers/net/pcs/pcs.c
+patching file drivers/net/phy/phylink.c
+patching file include/linux/pcs/pcs.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-09-net-phylink-support-late-PCS-provider-attach.patch using plaintext: 
+patching file drivers/net/pcs/pcs.c
+patching file drivers/net/phy/phylink.c
+patching file include/linux/pcs/pcs.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-10-net-phylink-add-.pcs_link_down-PCS-OP.patch using plaintext: 
+patching file drivers/net/phy/phylink.c
+patching file include/linux/phylink.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-11-dt-bindings-net-ethernet-controller-permit-to-define.patch using plaintext: 
+patching file Documentation/devicetree/bindings/net/ethernet-controller.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-12-net-ethernet-mtk_eth_soc-improve-probe-deferal.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/737-13-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_path.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/738-01-net-ethernet-mtk_eth_soc-reduce-rx-ring-size-for-older.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/738-02-net-ethernet-mtk_eth_soc-do-not-enable-page-pool-sta.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/Kconfig
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/739-03-net-pcs-pcs-mtk-lynxi-add-platform-driver-for-MT7988.patch using plaintext: 
+patching file drivers/net/pcs/pcs-mtk-lynxi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/739-04-dt-bindings-net-pcs-add-bindings-for-MediaTek-USXGMI.patch using plaintext: 
+patching file Documentation/devicetree/bindings/net/pcs/mediatek,usxgmii.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/739-05-net-pcs-add-driver-for-MediaTek-USXGMII-PCS.patch using plaintext: 
+patching file MAINTAINERS
+patching file drivers/net/pcs/Kconfig
+patching file drivers/net/pcs/Makefile
+patching file drivers/net/pcs/pcs-mtk-usxgmii.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/740-net-phy-motorcomm-Add-missing-include.patch using plaintext: 
+patching file drivers/net/phy/motorcomm.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/741-net-phy-broadcom-update-dependency-condition.patch using plaintext: 
+patching file drivers/net/phy/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/742-net-phy-realtek-add-5G-and-10G-PHY-support.patch using plaintext: 
+patching file drivers/net/phy/realtek/Makefile
+patching file drivers/net/phy/realtek/realtek.h
+patching file drivers/net/phy/realtek/realtek_main.c
+patching file drivers/net/phy/realtek/phy_patch.c
+patching file drivers/net/phy/realtek/phy_patch.h
+patching file drivers/net/phy/realtek/phy_patch_rtl826x.c
+patching file drivers/net/phy/realtek/phy_patch_rtl826x.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/743-net-phy-realtek-reset-RTL8261N-USXGMII-SerDes-on-lin.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek.h
+patching file drivers/net/phy/realtek/realtek_main.c
+patching file drivers/net/phy/realtek/phy_patch_rtl826x.c
+patching file drivers/net/phy/realtek/phy_patch_rtl826x.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/744-net-phy-realtek-register-hwmon-thermal-zone.patch using plaintext: 
+patching file drivers/net/phy/realtek/realtek_hwmon.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/750-net-sfp-add-quirk-for-QINIYEK-BJ-SFP-10G-T-copper-SF.patch using plaintext: 
+patching file drivers/net/phy/sfp.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/751-net-sfp-add-quirk-for-TP-LINK-SM410U.patch using plaintext: 
+patching file drivers/net/phy/sfp.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/752-net-sfp-add-LED-triggers-for-module-state-and-faults.patch using plaintext: 
+patching file drivers/net/phy/sfp.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/753-net-sfp-add-quirk-for-ZYXEL-PMG3000-D20B.patch using plaintext: 
+patching file drivers/net/phy/sfp.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/759-net-dsa-mxl862xx-ignore-inner-tpid-on-untagged-egress.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-00-net-dsa-mxl862xx-wait-for-firmware-boot-time-configu.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-01-net-dsa-mxl862xx-add-SerDes-ethtool-statistics.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-phylink.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx-phylink.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-02-dsa-add-devlink-flash_update-callback-to-dsa.patch using plaintext: 
+patching file include/net/dsa.h
+patching file net/dsa/devlink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-03-dsa-mxl862xx-add-SMDIO-clause-22-register-ac.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-host.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx-host.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-04-driver-core-add-device_schedule_reprobe.patch using plaintext: 
+patching file drivers/base/base.h
+patching file drivers/base/dd.c
+patching file include/linux/device.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-05-dsa-mxl862xx-add-devlink-flash_update-and-in.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/Kconfig
+patching file drivers/net/dsa/mxl862xx/Makefile
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-fw.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx-fw.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-host.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx-host.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-06-dsa-mxl862xx-recover-switch-stuck-in-MCUboot.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-fw.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx-fw.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-host.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx-phylink.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-07-net-dsa-tag_mxl862xx-leave-offload_fwd_mark-unset-on.patch using plaintext: 
+patching file net/dsa/tag_mxl862xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-08-net-dsa-mxl862xx-trap-link-local-and-multicast-snoop.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-09-net-dsa-mxl862xx-warn-about-old-firmware-default-PCE.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-10-net-dsa-add-802.1Q-VLAN-based-tag-driver-for-MxL862x.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/Kconfig
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+patching file include/net/dsa.h
+patching file net/dsa/Kconfig
+patching file net/dsa/Makefile
+patching file net/dsa/tag_mxl862xx.c
+patching file net/dsa/tag_mxl862xx.h
+patching file net/dsa/tag_mxl862xx_8021q.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-11-net-dsa-mxl862xx-add-link-aggregation-support.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-12-net-dsa-mxl862xx-add-support-for-mirror-port.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-13-net-dsa-mxl862xx-implement-port-MTU-configuration.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-14-net-dsa-mxl862xx-support-BR_HAIRPIN_MODE-bridge-flag.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-15-net-dsa-mxl862xx-support-BR_ISOLATED-bridge-flag.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-16-DO-NOT-SUBMIT-net-dsa-mxl862xx-re-introduce-PCE-work.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-17-DO-NOT-SUBMIT-net-dsa-mxl862xx-legacy-SFP-API-fallba.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-api.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-cmd.h
+patching file drivers/net/dsa/mxl862xx/mxl862xx-phylink.c
+patching file drivers/net/dsa/mxl862xx/mxl862xx-phylink.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/760-18-DO-NOT-SUBMIT-net-dsa-mxl862xx-increase-CMD-timeout.patch using plaintext: 
+patching file drivers/net/dsa/mxl862xx/mxl862xx-host.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/780-ARM-kirkwood-add-missing-linux-if_ether.h-for-ETH_AL.patch using plaintext: 
+patching file arch/arm/mach-mvebu/kirkwood.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/790-bus-mhi-core-add-SBL-state-callback.patch using plaintext: 
+patching file drivers/bus/mhi/host/main.c
+patching file include/linux/mhi.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/792-wireguard-socket-fix-sticky-source-address-on-p2p.patch using plaintext: 
+patching file drivers/net/wireguard/socket.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/794-net-ethernet-mtk_wed-bypass-the-RROQM-when-hw_rro-is.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+patching file drivers/net/ethernet/mediatek/mtk_wed_regs.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-01-net-ethernet-mtk_ppe_offload-use-rhashtable_lookup_f.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-02-net-ethernet-mtk_ppe-set-tport_idx-on-netsys_v3-for-.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+patching file drivers/net/ethernet/mediatek/mtk_ppe.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-03-net-ethernet-mtk_ppe_offload-set-output-device-befor.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-04-net-ethernet-mtk_eth_soc-per-SoC-QDMA-TX-queue-count.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-05-net-ethernet-mtk_eth_soc-add-per-conduit-DSA-user-po.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-06-net-ethernet-mtk_eth_soc-use-DSA-queue-map-in-TX-pat.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-07-net-ethernet-mtk_ppe_offload-use-DSA-queue-map-in-fl.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-08-net-dsa-tag_mxl862xx_8021q-set-skb-queue_mapping-to-.patch using plaintext: 
+patching file net/dsa/tag_mxl862xx_8021q.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/795-09-net-ethernet-mtk_ppe-offload-flows-to-MxL862xx-switc.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/796-dt-bindings-wireless-ath12k-drop-qcom-ath12k-cali.patch using plaintext: 
+patching file Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/797-00-wifi-cfg80211-add-the-flow-key-and-flow-description-.patch using plaintext: 
+patching file include/net/cfg80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/797-01-net-ethernet-mtk_eth_soc-query-the-wireless-driver-f.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+patching file drivers/net/ethernet/mediatek/mtk_ppe.h
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+patching file drivers/net/ethernet/mediatek/mtk_wed.h
+patching file include/linux/soc/mediatek/mtk_wed.h
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/797-02-net-ethernet-mtk_eth_soc-report-the-idle-time-of-off.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+patching file drivers/net/ethernet/mediatek/mtk_ppe.h
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+patching file include/linux/soc/mediatek/mtk_wed.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/798-net-ethernet-mtk_wed-free-the-hw_rro-buffers-once-in.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/799-01-net-ethernet-mtk_wed-clear-the-rx-buffer-pointers-af.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/799-02-net-ethernet-mtk_wed-free-the-rx-buffers-when-the-wo.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/799-03-net-ethernet-mtk_wed-handle-a-failed-init_rx_buf.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/799-net-ethernet-mtk_wed-attach-a-PCIe-device-of-domain-.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_wed.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/800-bcma-get-SoC-device-struct-copy-its-DMA-params-to-th.patch using plaintext: 
+patching file drivers/bcma/host_soc.c
+patching file drivers/bcma/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/801-01-net-phy-add-PHY_DETACH_NO_HW_RESET-PHY-flag.patch using plaintext: 
+patching file drivers/net/phy/as21xxx.c
+patching file drivers/net/phy/phy_device.c
+Hunk #1 succeeded at 1812 (offset 4 lines).
+patching file include/linux/phy.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/801-02-net-phy-as21xxx-add-flag-PHY_DETACH_NO_HW_RESET.patch using plaintext: 
+patching file drivers/net/phy/as21xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/802-01-net-phy-as21xxx-handle-stale-link-status-during-a.patch using plaintext: 
+patching file drivers/net/phy/as21xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/802-02-net-phy-as21xxx-fix-read_status-speed-handling.patch using plaintext: 
+patching file drivers/net/phy/as21xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/802-03-net-phy-as21xxx-force-C45-OPs-for-AUTONEG.patch using plaintext: 
+patching file drivers/net/phy/as21xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/802-04-net-phy-as21xxx-handle-odd-firmware-on-loading.patch using plaintext: 
+patching file drivers/net/phy/as21xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/802-OPP-Provide-old-opp-to-config_clks-on-_set_opp.patch using plaintext: 
+patching file drivers/devfreq/tegra30-devfreq.c
+patching file drivers/opp/core.c
+patching file drivers/ufs/core/ufshcd.c
+patching file include/linux/pm_opp.h
+patching file include/ufs/ufshcd.h
+patching file drivers/cpufreq/airoha-cpufreq.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/803-rust-opp-pass-old-opp-to-config_clks.patch using plaintext: 
+patching file rust/kernel/opp.rs
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/804-net-phy-as21xxx-implement-read-workaround-for-C45-re.patch using plaintext: 
+patching file drivers/net/phy/as21xxx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/804-nvmem-core-support-mac-base-fixed-layout-cells.patch using plaintext: 
+patching file drivers/nvmem/Kconfig
+patching file drivers/nvmem/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/805-01-nvmem-u-boot-env-post-process-ignore-quotes.patch using plaintext: 
+patching file drivers/nvmem/layouts/u-boot-env.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/805-02-nvmem-u-boot-env-post-process-more-macaddr-names.patch using plaintext: 
+patching file drivers/nvmem/layouts/u-boot-env.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/805-03-nvmem-u-boot-env-post-process-ethaddr-numbered.patch using plaintext: 
+patching file drivers/nvmem/layouts/u-boot-env.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/805-04-nvmem-u-boot-env-post-process-radioaddr-numbered.patch using plaintext: 
+patching file drivers/nvmem/layouts/u-boot-env.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/809-01-nvmem-core-generalize-mac-base-cells-handling.patch using plaintext: 
+patching file drivers/nvmem/core.c
+patching file drivers/nvmem/layouts.c
+patching file include/linux/nvmem-provider.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/809-02-nvmem-layouts-add-support-for-ascii-env-driver.patch using plaintext: 
+patching file drivers/nvmem/layouts/Kconfig
+patching file drivers/nvmem/layouts/Makefile
+patching file drivers/nvmem/layouts/ascii-env.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/809-03-nvmem-layouts-ascii-env-handle-CRLF-while-parsing.patch using plaintext: 
+patching file drivers/nvmem/layouts/ascii-env.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/809-04-dt-bindings-nvmem-layouts-add-the-OpenWrt-ascii-eq-delim-env-layout.patch using plaintext: 
+patching file Documentation/devicetree/bindings/nvmem/layouts/ascii-eq-delim-env.yaml
+patching file Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
+patching file Documentation/devicetree/bindings/nvmem/layouts/fixed-cell.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/810-pci_disable_common_quirks.patch using plaintext: 
+patching file drivers/pci/Kconfig
+patching file drivers/pci/quirks.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/811-pci_disable_usb_common_quirks.patch using plaintext: 
+patching file drivers/usb/host/pci-quirks.c
+Hunk #4 succeeded at 1314 (offset 3 lines).
+patching file drivers/usb/host/pci-quirks.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/830-01-dt-bindings-remoteproc-qcom-document-hexagon-based-wcss-secure-pil.patch using plaintext: 
+patching file Documentation/devicetree/bindings/remoteproc/qcom,ipq5018-wcss-sec-pil.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/830-02-remoteproc-qcom-add-hexagon-based-wcss-secure-pil-driver.patch using plaintext: 
+patching file drivers/remoteproc/Kconfig
+patching file drivers/remoteproc/Makefile
+patching file drivers/remoteproc/qcom_q6v5_wcss_sec.c
+patching file include/linux/remoteproc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/830-03-remoteproc-qcom-wcss-sec-add-split-firmware-support.patch using plaintext: 
+patching file drivers/remoteproc/qcom_q6v5_wcss_sec.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/830-04-dt-bindings-remoteproc-wcss-sec-describe-split-firmware.patch using plaintext: 
+patching file Documentation/devicetree/bindings/remoteproc/qcom,ipq5018-wcss-sec-pil.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/830-05-remoteproc-qcom-wcss-sec-stop-the-rproc-before-removing-subdevs.patch using plaintext: 
+patching file drivers/remoteproc/qcom_q6v5_wcss_sec.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/830-06-remoteproc-qcom-wcss-sec-unmap-each-coredump-chunk.patch using plaintext: 
+patching file drivers/remoteproc/qcom_q6v5_wcss_sec.c
+patching file include/linux/remoteproc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/830-07-remoteproc-qcom-wcss-sec-fail-the-probe-without-match-data.patch using plaintext: 
+patching file drivers/remoteproc/qcom_q6v5_wcss_sec.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/831-soc-qcom-smp2p-reset-the-last-values-only-when-the-remote-restarted.patch using plaintext: 
+patching file drivers/soc/qcom/smp2p.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/834-ledtrig-libata.patch using plaintext: 
+patching file drivers/ata/Kconfig
+patching file drivers/ata/libata-core.c
+Hunk #2 succeeded at 5092 (offset 3 lines).
+Hunk #3 succeeded at 5830 (offset 3 lines).
+Hunk #4 succeeded at 5849 (offset 3 lines).
+Hunk #5 succeeded at 6307 (offset 3 lines).
+patching file include/linux/libata.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/840-hwrng-bcm2835-set-quality-to-1000.patch using plaintext: 
+patching file drivers/char/hw_random/bcm2835-rng.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/850-0023-PCI-aardvark-Make-main-irq_chip-structure-a-static-d.patch using plaintext: 
+patching file drivers/pci/controller/pci-aardvark.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/860-01-media-az6007-fix-CAM-status-polling-after-disconnect.patch using plaintext: 
+patching file drivers/media/usb/dvb-usb-v2/az6007.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/860-02-media-az6007-propagate-USB-errors-from-I2C-transfers.patch using plaintext: 
+patching file drivers/media/usb/dvb-usb-v2/az6007.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/860-03-media-drxk-stop-retrying-after-disconnect.patch using plaintext: 
+patching file drivers/media/dvb-frontends/drxk_hard.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/860-04-media-drxk-stop-accessing-a-disconnected-device.patch using plaintext: 
+patching file drivers/media/dvb-frontends/drxk_hard.c
+patching file drivers/media/dvb-frontends/drxk_hard.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/860-05-media-dvb-core-dmxdev-wake-up-readers-on-release.patch using plaintext: 
+patching file drivers/media/dvb-core/dmxdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/860-06-media-dvb-core-wake-up-CA-users-on-release.patch using plaintext: 
+patching file drivers/media/dvb-core/dvb_ca_en50221.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/880-01-dt-bindings-input-touchscreen-hynitron-cst816x-axes-.patch using plaintext: 
+patching file Documentation/devicetree/bindings/input/touchscreen/hynitron,cst816x.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/880-02-Input-hynitron-cst816x-respect-touchscreen-DT-proper.patch using plaintext: 
+patching file drivers/input/touchscreen/hynitron-cst816x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/880-03-Input-hynitron-cst816x-release-gesture-keys.patch using plaintext: 
+patching file drivers/input/touchscreen/hynitron-cst816x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/880-04-Input-hynitron-cst816x-time-out-gesture-key-release.patch using plaintext: 
+patching file drivers/input/touchscreen/hynitron-cst816x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/880-05-Input-hynitron-cst816x-set-INPUT_PROP_DIRECT.patch using plaintext: 
+patching file drivers/input/touchscreen/hynitron-cst816x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/890-usb-serial-add-support-for-CH348.patch using plaintext: 
+patching file drivers/usb/serial/Kconfig
+patching file drivers/usb/serial/Makefile
+patching file drivers/usb/serial/ch348.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/895-15-net-pse-pd-fix-bogus-budget-evaluation-strategy-che.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/896-01-net-pse-pd-add-notifier-chain-for-controller-lifecyc.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+patching file include/linux/pse-pd/pse.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/896-02-net-pse-pd-fire-lifecycle-events-on-controller-regis.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/896-03-net-pse-pd-check-the-PI-vpwr-supply-before-registeri.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/896-04-of-property-do-not-let-pses-block-a-consumer-s-probe.patch using plaintext: 
+patching file drivers/of/property.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/896-05-net-phy-own-phydev-psec-via-PSE-notifier-and-remove.patch using plaintext: 
+patching file drivers/net/mdio/fwnode_mdio.c
+patching file drivers/net/phy/phy_device.c
+Hunk #5 succeeded at 4177 (offset 4 lines).
+Hunk #6 succeeded at 4201 (offset 4 lines).
+patching file drivers/net/pse-pd/pse_core.c
+patching file include/linux/phy.h
+patching file include/linux/pse-pd/pse.h
+patching file net/ethtool/pse-pd.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/897-01-net-pse-pd-add-pse_poll_helper.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+patching file include/linux/pse-pd/pse.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/897-02-net-pse-pd-add-LED-trigger-support-via-notification.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+patching file include/linux/pse-pd/pse.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/897-03-net-pse-pd-add-fault-LED-trigger.patch using plaintext: 
+patching file drivers/net/pse-pd/pse_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/897-04-dt-bindings-net-pse-pd-skyworks-si3474-add-interrupts.patch using plaintext: 
+patching file Documentation/devicetree/bindings/net/pse-pd/skyworks,si3474.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/897-05-net-pse-pd-si3474-report-over-current-faults-via-INTb.patch using plaintext: 
+patching file drivers/net/pse-pd/si3474.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/900-net-ag71xx-fix-qca9530-and-qca9550-mdio-probe.patch using plaintext: 
+patching file drivers/net/ethernet/atheros/ag71xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/920-mangle_bootargs.patch using plaintext: 
+patching file init/Kconfig
+patching file init/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/936-bus-mhi-host-pci_generic-Disable-doorbell-burst-mode-for-Quectel-RM500Q-AE.patch using plaintext: 
+patching file drivers/bus/mhi/host/pci_generic.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-27-net-dsa-yt92xx-Add-support-for-Motorcomm-YT922x.patch using plaintext: 
+patching file drivers/net/dsa/Kconfig
+patching file drivers/net/dsa/Makefile
+patching file drivers/net/dsa/yt921x.c
+patching file drivers/net/dsa/yt921x.h
+patching file include/net/dsa.h
+patching file net/dsa/Kconfig
+patching file net/dsa/Makefile
+patching file net/dsa/tag_yt922x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-36-net-phy-Add-support-for-Template-Control-register-for-PMA.patch using plaintext: 
+patching file drivers/net/phy/phy-c45.c
+Hunk #1 succeeded at 1445 (offset 36 lines).
+patching file include/linux/phy.h
+patching file include/uapi/linux/mdio.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-37-net-phy-Add-driver-for-Motorcomm-Quad-2.5GbE-phy.patch using plaintext: 
+patching file drivers/net/phy/Kconfig
+patching file drivers/net/phy/motorcomm.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-40-net-dsa-yt922x-add-selectable-four-byte-port-tag.patch using plaintext: 
+patching file Documentation/devicetree/bindings/net/dsa/dsa-port.yaml
+patching file drivers/net/dsa/yt921x.c
+patching file include/linux/dsa/yt922x.h
+patching file include/net/dsa.h
+patching file net/dsa/tag_yt922x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-41-net-mediatek-ppe-support-yt922x-four-byte-port-tag.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-42-net-dsa-yt922x-add-hardware-bridge-offload.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+patching file drivers/net/dsa/yt921x.h
+patching file net/dsa/tag_yt922x.c
+patching file include/linux/dsa/yt922x.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-43-net-mediatek-ppe-match-yt922x-bridge-flows.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-44-net-mediatek-ppe-retire-expired-bridge-subflow.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-45-net-dsa-yt922x-add-unicast-fdb-management.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-46-net-dsa-yt922x-track-default-vid-fdb-aliases.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+patching file drivers/net/dsa/yt921x.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-48-net-dsa-yt922x-complete-clause22-pcs-negotiation.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-49-net-dsa-yt922x-offload-multicast-database.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+patching file drivers/net/dsa/yt921x.h
+patching file net/dsa/tag_yt922x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-50-net-dsa-yt922x-add-8021q-vlan-offload.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+patching file drivers/net/dsa/yt921x.h
+patching file net/dsa/tag_yt922x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-51-net-dsa-yt922x-ignore-auxiliary-vid0-fdb.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-52-net-dsa-yt922x-sync-mdb-with-bridge-snooping.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-53-net-ethernet-mediatek-keep-yt922x-vlan-flows-in-software.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_ppe.c
+patching file drivers/net/ethernet/mediatek/mtk_ppe_offload.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-54-net-dsa-yt922x-apply-the-board-mdi-swap.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/pending-7.3/967-55-net-dsa-yt922x-expose-mib-statistics.patch using plaintext: 
+patching file drivers/net/dsa/yt921x.h
+patching file drivers/net/dsa/yt921x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/200-tools_portability.patch using plaintext: 
+patching file tools/scripts/Makefile.include
+patching file tools/include/linux/types.h
+patching file tools/objtool/include/objtool/objtool.h
+patching file tools/include/asm-generic/bitops/fls.h
+patching file tools/lib/string.c
+patching file tools/arch/x86/include/asm/insn.h
+patching file tools/arch/x86/include/asm/orc_types.h
+patching file tools/include/linux/rbtree.h
+patching file tools/lib/subcmd/exec-cmd.c
+patching file tools/objtool/Makefile
+patching file tools/arch/x86/lib/insn.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/201-gen_init_cpio_portability.patch using plaintext: 
+patching file usr/gen_init_cpio.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/202-objtool_portability.patch using plaintext: 
+patching file tools/objtool/builtin-check.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/204-module_strip.patch using plaintext: 
+patching file include/linux/module.h
+patching file include/linux/moduleparam.h
+patching file kernel/module/Kconfig
+patching file kernel/module/main.c
+patching file scripts/mod/Makefile
+patching file scripts/mod/modpost.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/205-kconfig-abort-configuration-on-unset-symbol.patch using plaintext: 
+patching file scripts/kconfig/conf.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/210-darwin_scripts_include.patch using plaintext: 
+patching file scripts/mod/elf.h
+patching file scripts/mod/mk_elfconfig.c
+patching file scripts/mod/modpost.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/211-darwin-uuid-typedef-clash.patch using plaintext: 
+patching file scripts/mod/file2alias.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/214-spidev_h_portability.patch using plaintext: 
+patching file include/uapi/linux/spi/spidev.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/230-openwrt_lzma_options.patch using plaintext: 
+patching file lib/decompress.c
+patching file scripts/Makefile.lib
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/249-udp-tunnel-selection.patch using plaintext: 
+patching file net/ipv4/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/251-kconfig.patch using plaintext: 
+patching file crypto/Kconfig
+patching file drivers/bcma/Kconfig
+patching file drivers/ssb/Kconfig
+patching file lib/Kconfig
+patching file net/netfilter/Kconfig
+patching file sound/core/Kconfig
+patching file net/Kconfig
+patching file lib/crc/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/253-ksmbd-config.patch using plaintext: 
+patching file init/Kconfig
+patching file lib/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/259-regmap_dynamic.patch using plaintext: 
+patching file drivers/base/regmap/Kconfig
+patching file drivers/base/regmap/Makefile
+patching file drivers/base/regmap/regmap.c
+patching file include/linux/regmap.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/261-lib-arc4-unhide.patch using plaintext: 
+patching file lib/crypto/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/280-rfkill-stubs.patch using plaintext: 
+patching file include/linux/rfkill.h
+patching file net/Makefile
+patching file net/rfkill/Kconfig
+patching file net/rfkill/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/300-MIPS-r4k_cache-use-more-efficient-cache-blast.patch using plaintext: 
+patching file arch/mips/include/asm/r4kcache.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/301-01-mm-permit-to-declare-custom-execmem-alloc-free-funct.patch using plaintext: 
+patching file include/linux/moduleloader.h
+patching file mm/execmem.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/301-02-mips-replace-mlong-calls-with-mno-long-calls-if-poss.patch using plaintext: 
+patching file arch/mips/Makefile
+patching file arch/mips/include/asm/module.h
+patching file arch/mips/kernel/module.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/301-03-mips-keep-module-code-out-of-the-first-32-KiB-of-a-segment.patch using plaintext: 
+patching file arch/mips/kernel/module.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/402-mtd-blktrans-call-add-disks-after-mtd-device.patch using plaintext: 
+patching file drivers/mtd/mtd_blkdevs.c
+patching file drivers/mtd/mtdcore.c
+patching file include/linux/mtd/blktrans.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/420-mtd-support-OpenWrt-s-MTD_ROOTFS_ROOT_DEV.patch using plaintext: 
+patching file drivers/mtd/mtdcore.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/421-drivers-mtd-parsers-add-nvmem-support-to-cmdlinepart.patch using plaintext: 
+patching file drivers/mtd/parsers/cmdlinepart.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/430-mtk-bmt-support.patch using plaintext: 
+patching file drivers/mtd/nand/Kconfig
+patching file drivers/mtd/nand/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/499-LEGACY-block-partitions-populate-fwnode.patch using plaintext: 
+patching file block/partitions/core.c
+patching file drivers/mmc/core/bus.c
+patching file drivers/mmc/core/block.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/600-net-enable-fraglist-GRO-by-default.patch using plaintext: 
+patching file include/linux/netdev_features.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/610-net-page_pool-try-to-free-deferred-skbs-while-waitin.patch using plaintext: 
+patching file net/core/page_pool.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/645-netfilter-connmark-introduce-set-dscpmark.patch using plaintext: 
+patching file include/uapi/linux/netfilter/xt_connmark.h
+patching file net/netfilter/xt_connmark.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/650-netfilter-add-xt_FLOWOFFLOAD-target.patch using plaintext: 
+patching file include/net/netfilter/nf_flow_table.h
+patching file include/uapi/linux/netfilter/xt_FLOWOFFLOAD.h
+patching file net/netfilter/Kconfig
+patching file net/netfilter/Makefile
+patching file net/netfilter/nf_flow_table_core.c
+Hunk #3 succeeded at 650 (offset 1 line).
+patching file net/netfilter/xt_FLOWOFFLOAD.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/651-wireless_mesh_header.patch using plaintext: 
+patching file include/linux/netdevice.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/660-fq_codel_defaults.patch using plaintext: 
+patching file net/sched/sch_fq_codel.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/661-kernel-ct-size-the-hashtable-more-adequately.patch using plaintext: 
+patching file net/netfilter/nf_conntrack_core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/700-swconfig_switch_drivers.patch using plaintext: 
+patching file drivers/net/phy/Kconfig
+patching file drivers/net/phy/Makefile
+patching file include/linux/platform_data/b53.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/710-net-sched-sch_cake-configure-sync_time-via-debugfs.patch using plaintext: 
+patching file net/sched/sch_cake.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/711-net-dsa-mv88e6xxx-disable-ATU-violation.patch using plaintext: 
+patching file drivers/net/dsa/mv88e6xxx/chip.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/721-net-add-packet-mangeling.patch using plaintext: 
+patching file include/linux/netdevice.h
+patching file include/linux/skbuff.h
+Hunk #1 succeeded at 3363 (offset 2 lines).
+Hunk #2 succeeded at 3532 (offset 2 lines).
+patching file net/Kconfig
+patching file net/core/dev.c
+Hunk #1 succeeded at 3961 (offset 2 lines).
+patching file net/core/skbuff.c
+patching file net/ethernet/eth.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/722-net-phy-aquantia-enable-AQR112-and-AQR412.patch using plaintext: 
+patching file drivers/net/phy/aquantia/aquantia_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/723-net-phy-aquantia-fix-system-side-protocol-mi.patch using plaintext: 
+patching file drivers/net/phy/aquantia/aquantia_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/725-net-phy-aquantia-add-PHY_IDs-for-AQR112-variants.patch using plaintext: 
+patching file drivers/net/phy/aquantia/aquantia_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/726-net-phy-aquantia-provision-USXGMII-system-interface.patch using plaintext: 
+patching file drivers/net/phy/aquantia/aquantia_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/730-net-ethernet-mtk_eth_soc-add-hw-dump-for-forced-rese.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/739-net-ethernet-mtk_eth_soc-fix-offload-with-incompatible-.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/755-net-phy-motorcomm-yt8821-bus-collision-workaround.patch using plaintext: 
+patching file drivers/net/phy/motorcomm.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/760-net-usb-r8152-add-LED-configuration-from-OF.patch using plaintext: 
+patching file drivers/net/usb/r8152.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/761-dt-bindings-net-add-RTL8152-binding-documentation.patch using plaintext: 
+patching file Documentation/devicetree/bindings/net/realtek,rtl8152.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/766-net-phy-mediatek-ge-add-LED-configuration-interface.patch using plaintext: 
+patching file drivers/net/phy/mediatek/mtk-ge.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/770-r8169-LED-uses-original-network-port-name.patch using plaintext: 
+patching file drivers/net/ethernet/realtek/r8169.h
+patching file drivers/net/ethernet/realtek/r8169_leds.c
+patching file drivers/net/ethernet/realtek/r8169_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/780-usb-net-MeigLink_modem_support.patch using plaintext: 
+patching file drivers/net/usb/qmi_wwan.c
+patching file drivers/usb/serial/option.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/781-usb-net-rndis-support-asr.patch using plaintext: 
+patching file drivers/net/usb/rndis_host.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/790-net-phy-skip-MMD-30-for-RTL8221B-when-reading-C45-PH.patch using plaintext: 
+patching file drivers/net/phy/phy_device.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/791-net-phy-ax88796b-build-the-Rust-driver-next-to-the-C.patch using plaintext: 
+patching file drivers/net/phy/Kconfig
+patching file drivers/net/phy/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/800-GPIO-add-named-gpio-exports.patch using plaintext: 
+patching file drivers/gpio/gpiolib-of.c
+patching file include/linux/gpio/consumer.h
+patching file drivers/gpio/gpiolib-sysfs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/801-dt-bindings-gpio-document-the-OpenWrt-gpio-export-node.patch using plaintext: 
+patching file Documentation/devicetree/bindings/gpio/gpio-export.yaml
+patching file Documentation/devicetree/bindings/vendor-prefixes.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/805-nvmem-u-boot-env-probe-defer-on-corrupt-crc.patch using plaintext: 
+patching file drivers/nvmem/layouts/u-boot-env.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/810-bcma-ssb-fallback-sprom.patch using plaintext: 
+patching file drivers/bcma/Kconfig
+patching file drivers/bcma/Makefile
+patching file drivers/bcma/bcma_private.h
+patching file drivers/bcma/main.c
+patching file drivers/bcma/sprom.c
+patching file drivers/ssb/Kconfig
+patching file drivers/ssb/Makefile
+patching file drivers/ssb/main.c
+patching file drivers/ssb/sprom.c
+patching file drivers/ssb/ssb_private.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/820-ledtrig-network-module.patch using plaintext: 
+patching file drivers/leds/trigger/Kconfig
+patching file drivers/leds/trigger/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/901-debloat_sock_diag.patch using plaintext: 
+patching file net/Kconfig
+patching file net/core/Makefile
+patching file net/core/sock.c
+patching file net/core/sock_diag.c
+patching file net/ipv4/Kconfig
+patching file net/netlink/Kconfig
+patching file net/packet/Kconfig
+patching file net/unix/Kconfig
+patching file net/xdp/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/902-debloat_proc.patch using plaintext: 
+patching file fs/locks.c
+patching file fs/proc/Kconfig
+patching file fs/proc/consoles.c
+patching file fs/proc/proc_tty.c
+patching file include/net/snmp.h
+patching file ipc/msg.c
+patching file ipc/sem.c
+patching file ipc/shm.c
+patching file ipc/util.c
+patching file kernel/exec_domain.c
+patching file kernel/irq/proc.c
+patching file kernel/time/timer_list.c
+patching file mm/vmalloc.c
+patching file mm/vmstat.c
+patching file net/8021q/vlanproc.c
+patching file net/core/net-procfs.c
+patching file net/core/sock.c
+Hunk #1 succeeded at 4487 (offset -2 lines).
+patching file net/ipv4/fib_trie.c
+Hunk #1 succeeded at 3017 (offset 12 lines).
+Hunk #2 succeeded at 3034 (offset 12 lines).
+patching file net/ipv4/proc.c
+patching file net/ipv4/route.c
+patching file net/ipv4/inet_timewait_sock.c
+Hunk #1 succeeded at 292 (offset 2 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/904-debloat_dma_buf.patch using plaintext: 
+patching file drivers/base/Kconfig
+patching file drivers/dma-buf/Makefile
+patching file drivers/dma-buf/dma-buf.c
+Hunk #1 succeeded at 1873 (offset 4 lines).
+patching file fs/d_path.c
+patching file kernel/sched/core.c
+Hunk #1 succeeded at 4589 (offset 10 lines).
+patching file net/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/905-io_uring-zcrx-Use-IS_REACHABLE-instead-of-IS_ENABLED.patch using plaintext: 
+patching file io_uring/zcrx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/910-kobject_uevent.patch using plaintext: 
+patching file include/linux/kobject.h
+patching file lib/kobject_uevent.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/911-kobject_add_broadcast_uevent.patch using plaintext: 
+patching file include/linux/kobject.h
+patching file lib/kobject_uevent.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/920-device_tree_cmdline.patch using plaintext: 
+patching file drivers/of/fdt.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/921-dt-bindings-chosen-document-the-OpenWrt-bootargs-append-property.patch using plaintext: 
+patching file Documentation/devicetree/bindings/chosen.yaml
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/926-crypto-eip93-use-AES-fallback-for-small-requests.patch using plaintext: 
+patching file drivers/crypto/inside-secure/eip93/Kconfig
+patching file drivers/crypto/inside-secure/eip93/eip93-cipher.c
+patching file drivers/crypto/inside-secure/eip93/eip93-cipher.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/930-Revert-Revert-Revert-driver-core-Set-fw_devlink-on-b.patch using plaintext: 
+patching file drivers/base/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/950-silence-unused-variable-warnings.patch using plaintext: 
+patching file include/net/ipv6.h
+patching file net/ipv4/tcp_input.c
+Hunk #1 succeeded at 4218 (offset 1 line).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/960-silence-uninitialized-variable-warnings.patch using plaintext: 
+patching file arch/mips/vdso/genvdso.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/generic/hack-7.3/967-39-fix-mtk-yt922x-tx-checksum-offload.patch using plaintext: 
+patching file drivers/net/ethernet/mediatek/mtk_eth_soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/100-reset-ath79-read-back-reset-register.patch using plaintext: 
+patching file drivers/reset/reset-ath79.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/101-reset-ath79-reset-ETH-switch-for-AR9344.patch using plaintext: 
+patching file drivers/reset/reset-ath79.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/300-irqchip-irq-ath79-intc-add-irq-cascade-driver-for-QC.patch using plaintext: 
+patching file drivers/irqchip/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/310-dt-bindings-PCI-qcom-ar7100-adds-binding-doc.patch using plaintext: 
+patching file Documentation/devicetree/bindings/pci/qcom,ar7100-pci.txt
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/311-MIPS-pci-ar71xx-convert-to-OF.patch using plaintext: 
+patching file arch/mips/pci/pci-ar71xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/312-dt-bindings-PCI-qcom-ar7240-adds-binding-doc.patch using plaintext: 
+patching file Documentation/devicetree/bindings/pci/qcom,ar7240-pci.txt
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/313-MIPS-pci-ar724x-convert-to-OF.patch using plaintext: 
+patching file arch/mips/pci/pci-ar724x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/314-MIPS-ath79-remove-irq-code-from-pci.patch using plaintext: 
+patching file arch/mips/pci/pci-ar71xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/315-MIPS-pci-ar724x-add-QCA9550-reset-sequence.patch using plaintext: 
+patching file arch/mips/include/asm/mach-ath79/ar71xx_regs.h
+patching file arch/mips/pci/pci-ar724x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/316-MIPS-ath79-swizzle-pci-address-for-ar71xx.patch using plaintext: 
+patching file arch/mips/include/asm/mach-ath79/mangle-port.h
+patching file arch/mips/pci/pci-ar71xx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/317-MIPS-pci-ar724x-clear-power-down-of-pll-on-AR934x.patch using plaintext: 
+patching file arch/mips/include/asm/mach-ath79/ar71xx_regs.h
+patching file arch/mips/pci/pci-ar724x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/318-MIPS-pci-ar724x-deassert-the-reset-of-PCIe-endpoint.patch using plaintext: 
+patching file arch/mips/pci/pci-ar724x.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/330-missing-registers.patch using plaintext: 
+patching file arch/mips/include/asm/mach-ath79/ar71xx_regs.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/331-MIPS-ath79-add-missing-QCA955x-GMAC-registers.patch using plaintext: 
+patching file arch/mips/include/asm/mach-ath79/ar71xx_regs.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/332-ath79-sgmii-config.patch using plaintext: 
+patching file arch/mips/include/asm/mach-ath79/ar71xx_regs.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/340-register_gpio_driver_earlier.patch using plaintext: 
+patching file drivers/gpio/gpio-ath79.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/341-wifi-ath9k-always-register-system-gpios.patch using plaintext: 
+patching file drivers/gpio/gpio-ath79.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/350-MIPS-ath79-ath9k-exports.patch using plaintext: 
+patching file arch/mips/ath79/common.c
+patching file arch/mips/include/asm/mach-ath79/ath79.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/351-MIPS-ath79-common-exports.patch using plaintext: 
+patching file arch/mips/ath79/common.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/360-MIPS-ath79-export-UART1-reference-clock.patch using plaintext: 
+patching file arch/mips/ath79/clock.c
+patching file arch/mips/include/asm/mach-ath79/ar71xx_regs.h
+patching file include/dt-bindings/clock/ath79-clk.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/370-MIPS-ath79-sanitize-symbols.patch using plaintext: 
+patching file arch/mips/Kconfig
+patching file arch/mips/ath79/Kconfig
+patching file arch/mips/pci/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/400-mtd-nor-support-mtd-name-from-device-tree.patch using plaintext: 
+patching file drivers/mtd/mtdcore.c
+patching file drivers/mtd/spi-nor/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/410-mtd-cybertan-trx-parser.patch using plaintext: 
+patching file drivers/mtd/parsers/Kconfig
+patching file drivers/mtd/parsers/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/430-mtd-ar934x-nand-driver.patch using plaintext: 
+patching file drivers/mtd/nand/raw/Kconfig
+patching file drivers/mtd/nand/raw/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/450-mtd-spi-nor-macronix-locking-support-for-mx25l64-ser.patch using plaintext: 
+patching file drivers/mtd/spi-nor/macronix.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/700-phy-add-ath79-usb-phys.patch using plaintext: 
+patching file drivers/phy/Kconfig
+patching file drivers/phy/Makefile
+patching file drivers/phy/phy-ar7100-usb.c
+patching file drivers/phy/phy-ar7200-usb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/701-usb-add-more-OF-quirk-properties.patch using plaintext: 
+patching file drivers/usb/host/ehci-platform.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/710-net-use-downstream-ag71xx.patch using plaintext: 
+patching file drivers/net/ethernet/atheros/Kconfig
+patching file drivers/net/ethernet/atheros/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/720-mdio_bitbang_ignore_ta_value.patch using plaintext: 
+patching file drivers/net/mdio/mdio-bitbang.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/721-phy-mdio-bitbang-prevent-rescheduling-during-command.patch using plaintext: 
+patching file drivers/net/mdio/mdio-bitbang.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/730-ar8216-make-reg-access-atomic.patch using plaintext: 
+patching file drivers/net/phy/ar8216.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/800-leds-add-reset-controller-based-driver.patch using plaintext: 
+patching file drivers/leds/Kconfig
+patching file drivers/leds/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/810-ath79-ignore-the-abused-interrupt-map-on-pcie-node.patch using plaintext: 
+patching file drivers/of/irq.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/820-mfd-syscon-support-skip-reset-control-for-syscon-devices.patch using plaintext: 
+patching file drivers/mfd/syscon.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/900-unaligned_access_hacks.patch using plaintext: 
+patching file arch/mips/include/asm/checksum.h
+patching file include/linux/etherdevice.h
+patching file include/linux/ipv6.h
+patching file include/linux/types.h
+patching file include/net/addrconf.h
+patching file include/net/inet_ecn.h
+patching file include/net/ipv6.h
+patching file include/net/ndisc.h
+patching file include/net/neighbour.h
+patching file include/net/secure_seq.h
+patching file include/uapi/linux/icmp.h
+patching file include/uapi/linux/icmpv6.h
+patching file include/uapi/linux/if_pppox.h
+patching file include/uapi/linux/igmp.h
+patching file include/uapi/linux/in.h
+patching file include/uapi/linux/in6.h
+patching file include/uapi/linux/ip.h
+patching file include/uapi/linux/ipv6.h
+patching file include/uapi/linux/netfilter_arp/arp_tables.h
+patching file include/uapi/linux/tcp.h
+patching file include/uapi/linux/udp.h
+patching file net/core/flow_dissector.c
+patching file net/core/utils.c
+patching file net/ipv4/af_inet.c
+patching file net/ipv4/tcp_input.c
+patching file net/ipv4/tcp_offload.c
+patching file net/ipv4/tcp_output.c
+patching file net/ipv6/datagram.c
+patching file net/ipv6/exthdrs.c
+patching file net/ipv6/ip6_fib.c
+patching file net/ipv6/ip6_offload.c
+patching file net/ipv6/netfilter/ip6table_mangle.c
+patching file net/ipv6/tcp_ipv6.c
+patching file net/netfilter/nf_conntrack_core.c
+patching file net/sched/cls_u32.c
+patching file net/xfrm/xfrm_input.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/910-mikrotik-rb4xx.patch using plaintext: 
+patching file drivers/gpio/Kconfig
+patching file drivers/gpio/Makefile
+patching file drivers/mfd/Kconfig
+patching file drivers/mfd/Makefile
+patching file drivers/mtd/nand/raw/Kconfig
+patching file drivers/mtd/nand/raw/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/911-mikrotik-rb91x.patch using plaintext: 
+patching file drivers/gpio/Kconfig
+patching file drivers/gpio/Makefile
+patching file drivers/mtd/nand/raw/Kconfig
+patching file drivers/mtd/nand/raw/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79/patches-7.3/999-MIPS-pci-ar724x-use-irq_domain_create_linear.patch using plaintext: 
+patching file arch/mips/pci/pci-ar724x.c
+touch /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8/.prepared_62545561e0eafd4a0f277e6b35aba0e5
+make[3]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux/ath79'
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/target/linux'
+time: target/linux/prepare#8.37#7.38#7.31
+make[1]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'

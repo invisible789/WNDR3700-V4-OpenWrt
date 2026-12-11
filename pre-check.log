@@ -1,0 +1,61 @@
+[pre] patch set is present in the source tree
+  ok    ath79 has the 7.3 testing kernel
+  ok    kernel-7.3 is 7.3.8
+  ok    linux-7.3.8 hash resolved (no placeholder left)
+  ok    ath79 has config-7.3
+  ok    ath79 config-7.3 selects PREEMPT_VOLUNTARY
+  ok    ath79 patches-7.3 has all 38 patches (37 pre-rework + 999 irq_domain fix)
+  ok    build 6: ath79 is the pre-rework tree (2026-11-04, 558a82c913): INTC cascade, old PCI, old clocks
+  ok    build 5: WNDR3700 v4 kernel boots through the lzma-loader (uImage none, loader at 0x82800000)
+  ok    build 4 debug: netconsole on the WNDR kernel command line
+  ok    generic has backport/pending/hack for 7.3
+  ok    kernel-build.mk: new 7.3 symbols take their Kconfig default (FAIL_ON_UNCONFIGURED not exported)
+  ok    mac80211 7.3 build fix (subsys/514 wireless_nlevent_flush)
+  ok    mac80211 repeated ADDBA patch (subsys/515)
+  ok    mac80211 key/restart fix subsys/520
+  ok    mac80211 key/restart fix subsys/521
+  ok    mac80211 key/restart fix subsys/522
+  ok    mac80211 key/restart fix subsys/523
+  ok    mac80211 key/restart fix subsys/524
+  ok    mac80211 key/restart fix subsys/525
+  ok    busybox security backports
+  ok    netifd 2026-11-23
+[pre] WNDR3700 v4 profile
+  ok    device profile netgear_wndr3700-v4 exists
+  ok    device tree ar9344_netgear_wndr3700-v4.dts
+  ok    kernel partition is still 4096k
+[pre] .config after defconfig
+  ok    testing kernel selected
+  ok    Linux 7.3 selected
+  ok    OpenWrt preemption choice is KERNEL_PREEMPT_VOLUNTARY (it overrides the target kernel config)
+  ok    device netgear_wndr3700-v4 selected
+  ok    package luci selected
+  ok    package luci-light selected
+  ok    package luci-base selected
+  ok    package luci-mod-admin-full selected
+  ok    package luci-app-firewall selected
+  ok    package luci-app-package-manager selected
+  ok    package luci-theme-bootstrap selected
+  ok    package uhttpd selected
+  ok    package uhttpd-mod-ubus selected
+  ok    package wpad-mbedtls selected
+  ok    package kmod-ath9k selected
+  ok    package kmod-usb2 selected
+  ok    package kmod-usb-ledtrig-usbport selected
+  ok    package swconfig selected
+  ok    package uboot-envtools selected
+  ok    package kmod-gpio-button-hotplug selected
+  ok    package odhcp6c selected
+  ok    package netifd selected
+  ok    package dropbear selected
+  ok    package dnsmasq selected
+  ok    package firewall4 selected
+  ok    package nftables-json selected
+  ok    package kmod-nft-offload selected
+  ok    package odhcpd-ipv6only selected
+  ok    package ppp selected
+  ok    package ppp-mod-pppoe selected
+  ok    package wpad-basic-mbedtls NOT selected
+  info  selected packages: 150
+
+ALL CHECKS PASSED (pre)

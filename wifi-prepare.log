@@ -1,0 +1,1333 @@
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[1]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211'
+time: package/kernel/mac80211/regular/download#0.08#0.03#0.11
+make[1]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/scripts/config'
+make[1]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'
+make[2]: Entering directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211'
+touch /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/.prepared_8038aba254cc4fde310c9477c97373ac_6664517399ebbbc92a37c5bb081b5c53_check
+rm -rf /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2
+mkdir -p /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2
+. /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/include/shell.sh; zstdcat /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/dl/backports-7.2.tar.zst | tar -C /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/.. -xf -
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/000-fix_kconfig.patch using plaintext: 
+patching file kconf/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/001-fix_build.patch using plaintext: 
+patching file Makefile
+patching file Makefile.real
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/002-change_allconfig.patch using plaintext: 
+patching file kconf/conf.c
+patching file kconf/confdata.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/003-remove_bogus_modparams.patch using plaintext: 
+patching file compat/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/004-fix-kconf-compiling.patch using plaintext: 
+patching file Makefile.real
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/005-fix-kconf-warnings.patch using plaintext: 
+patching file kconf/conf.c
+patching file kconf/Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/006-crypto_aes.patch using plaintext: 
+patching file compat/lib-crypto-aes.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/012-kernel_build_check.patch using plaintext: 
+patching file Makefile
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/020-intel-mld-compile.patch using plaintext: 
+patching file drivers/net/wireless/intel/iwlwifi/mld/thermal.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/100-backports-drop-QRTR-and-MHI.patch using plaintext: 
+patching file Kconfig.sources
+patching file Makefile.kernel
+patching file drivers/net/wireless/ath/ath11k/Kconfig
+patching file local-symbols
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/120-backport-fix-unaligned.h-header-location.patch using plaintext: 
+patching file backport-include/asm/unaligned.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/140-trace_backport.patch using plaintext: 
+patching file drivers/bus/mhi/host/trace.h
+patching file drivers/net/wireless/ath/ath10k/trace.h
+patching file drivers/net/wireless/ath/ath11k/trace.h
+patching file drivers/net/wireless/ath/ath12k/trace.h
+patching file drivers/net/wireless/ath/ath6kl/trace.h
+patching file drivers/net/wireless/ath/trace.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/tracepoint.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac_msg.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmsmac/brcms_trace_brcmsmac_tx.h
+patching file drivers/net/wireless/intel/iwlwifi/iwl-devtrace-msg.h
+patching file drivers/net/wireless/intel/iwlwifi/iwl-devtrace.h
+patching file include/trace/events/qrtr.h
+patching file net/mac80211/trace.h
+patching file net/wireless/trace.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/150-sysfs-backport.patch using plaintext: 
+patching file net/wireless/sysfs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/200-iwlwifi_thermal_backport.patch using plaintext: 
+patching file drivers/net/wireless/intel/iwlwifi/mvm/tt.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/210-wireless_netns_local_backport.patch using plaintext: 
+patching file net/wireless/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/220-brcmfmac_usb_driver_backport.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/300-backports-handle-genlmsg_multicast_allns-upstream-ba.patch using plaintext: 
+patching file backport-include/net/genetlink.h
+patching file compat/Makefile
+patching file compat/backport-genetlink.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/400-restore-old-debugfs_fops.patch using plaintext: 
+patching file drivers/net/wireless/ath/carl9170/debug.c
+patching file drivers/net/wireless/broadcom/b43/debugfs.c
+patching file drivers/net/wireless/broadcom/b43legacy/debugfs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/build/410-mac80211-convert-short-fops-to-debugfs-files.patch using plaintext: 
+patching file net/mac80211/debugfs.c
+patching file net/mac80211/debugfs_key.c
+patching file net/mac80211/debugfs_netdev.c
+patching file net/mac80211/debugfs_sta.c
+patching file net/mac80211/rate.c
+patching file net/mac80211/rate.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/001-wifi-cfg80211-Drop-unused-link-stats-handling-in-nl8.patch using plaintext: 
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/002-wifi-cfg80211-Add-helper-to-pack-station-level-STA_I.patch using plaintext: 
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/003-wifi-cfg80211-Refactor-nl80211_dump_station-to-prepa.patch using plaintext: 
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/004-wifi-cfg80211-Fragment-per-link-station-stats-in-nl8.patch using plaintext: 
+patching file include/uapi/linux/nl80211.h
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/005-wifi-cfg80211-support-MAC-address-filtering-in-stati.patch using plaintext: 
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/006-wifi-mac80211-set-info-band-for-802.3-encap-offload-.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/007-netfilter-flowtable-restore-ieee80211-forward-path.patch using plaintext: 
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/008-wifi-mac80211-fix-unauthorised-port-check-for-encap-.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/009-wifi-mac80211-fix-key-selection-for-encap-offload-fr.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/010-wifi-mac80211-don-t-send-encap-offload-frames-unencr.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/011-wifi-mac80211-drop-encap-offload-frames-with-a-taint.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/012-mac80211-tx-Use-info-flags-in-ieee80211_tx_h_select_.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/013-wifi-add-the-nl80211-and-hwsim-UAPI-numbers-of-wirel.patch using plaintext: 
+patching file include/uapi/linux/nl80211.h
+patching file drivers/net/wireless/virtual/mac80211_hwsim.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/014-wifi-cfg80211-mac80211-apply-HE-OBSS-PD-settings-on-.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/mac80211/cfg.c
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/014-wifi-mac80211-fix-swapped-fq_overlimit-fq_overmemory.patch using plaintext: 
+patching file net/mac80211/debugfs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/015-wifi-mac80211-don-t-reset-the-TXQ-scheduling-round-n.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/016-wifi-mac80211-fix-monitor-filter-refcount-leak.patch using plaintext: 
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/017-wifi-mac80211-handle-missing-tailroom-in-SW-crypto.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/wep.c
+patching file net/mac80211/wpa.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/018-wifi-mac80211-prevent-AP-VLAN-tx-from-other-interfa.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/110-mac80211_keep_keys_on_stop_ap.patch using plaintext: 
+patching file net/mac80211/cfg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/120-cfg80211_allow_perm_addr_change.patch using plaintext: 
+patching file net/wireless/sysfs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/130-disable_auto_vif.patch using plaintext: 
+patching file net/mac80211/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/210-ap_scan.patch using plaintext: 
+patching file net/mac80211/cfg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/220-allow-ibss-mixed.patch using plaintext: 
+patching file net/wireless/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/230-avoid-crashing-missing-band.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/301-mac80211-sta-randomize-BA-session-dialog-token-alloc.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/302-mac80211-minstrel_ht-fix-MINSTREL_FRAC-macro.patch using plaintext: 
+patching file net/mac80211/rc80211_minstrel_ht.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/303-mac80211-minstrel_ht-reduce-fluctuations-in-rate-pro.patch using plaintext: 
+patching file net/mac80211/rc80211_minstrel_ht.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/304-mac80211-minstrel_ht-rework-rate-downgrade-code-and-.patch using plaintext: 
+patching file net/mac80211/rc80211_minstrel_ht.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/305-mac80211-increase-quantum-for-airtime-scheduler.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/310-cfg80211-allow-grace-period-for-DFS-available-after-.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/ap.c
+patching file net/wireless/chan.c
+patching file net/wireless/core.h
+patching file net/wireless/mlme.c
+patching file net/wireless/nl80211.c
+patching file net/wireless/reg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/311-cfg80211-allow-concurrent-AP-operation-on-DFS-channe.patch using plaintext: 
+patching file net/wireless/chan.c
+patching file net/wireless/core.h
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/320-mac80211-add-AQL-support-for-broadcast-packets.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/mac80211/debugfs.c
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/main.c
+patching file net/mac80211/sta_info.c
+patching file net/mac80211/tx.c
+patching file include/net/mac80211.h
+patching file net/mac80211/sta_info.h
+patching file net/mac80211/status.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/321-wifi-mac80211-add-ieee80211_txq_aql_pending.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/360-mac80211-factor-out-part-of-ieee80211_calc_expected_.patch using plaintext: 
+patching file net/mac80211/airtime.c
+patching file net/mac80211/ieee80211_i.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/361-mac80211-estimate-expected-throughput-if-not-provide.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/389-wifi-mac80211_hwsim-let-userspace-set-the-frequency-.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_i.h
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+patching file drivers/net/wireless/virtual/mac80211_hwsim.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/390-wifi-mac80211-notify-driver-on-airtime-weight-change.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/cfg.c
+patching file net/mac80211/driver-ops.c
+patching file net/mac80211/driver-ops.h
+patching file net/mac80211/sta_info.c
+patching file net/mac80211/trace.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/391-wifi-mac80211-skip-default-WMM-setup-for-AP_VLAN-lin.patch using plaintext: 
+patching file net/mac80211/link.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/392-wifi-mac80211-fix-station-lookup-for-management-fram.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/393-wifi-mac80211-reset-the-LED-state-when-ifup-fails.patch using plaintext: 
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/394-wifi-mac80211-select-the-link-a-management-frame-asks.patch using plaintext: 
+patching file net/mac80211/offchannel.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/395-wifi-mac80211-retransmit-the-4-address-null-frame-until.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/mlme.c
+patching file net/mac80211/status.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/396-wifi-mac80211-use-link-address-as-TA-for-non-MLO-4-a.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/397-wifi-mac80211-use-the-AP-address-as-RA-for-a-4-addr-.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/398-wifi-mac80211_hwsim-restore-MLD-addresses-before-rep.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/399-wifi-mac80211-look-up-the-AP-station-by-the-AP-MLD-add.patch using plaintext: 
+patching file net/mac80211/cfg.c
+patching file net/mac80211/ethtool.c
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/400-wifi-mac80211-match-a-channel-switch-action-against-t.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/401-wifi-mac80211-report-the-BSSID-of-each-link-in-debugf.patch using plaintext: 
+patching file net/mac80211/debugfs_netdev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/402-wifi-mac80211_hwsim-reserve-headroom-for-software-encryp.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/403-wifi-mac80211-find-the-sender-of-a-data-frame-by-its-link-address.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/404-wifi-mac80211_hwsim-keep-radar-detection-on-a-multi-radio.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/405-wifi-mac80211-report-the-combination-error-when-NAN-e.patch using plaintext: 
+patching file net/mac80211/chan.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/406-wifi-mac80211_hwsim-declare-the-MLD-capabilities-of-a-station.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/407-wifi-mac80211_hwsim-send-a-frame-with-no-rate-at-the-peer-s-highest-rate.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/408-wifi-mac80211_hwsim-let-mac80211-monitor-the-connection-of-an-MLO-station.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/409-wifi-mac80211-take-a-group-addressed-deauth-from-any-link-of-the-AP-MLD.patch using plaintext: 
+patching file net/mac80211/mlme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/410-wifi-cfg80211-keep-the-interface-state-while-another-AP-link-beacons.patch using plaintext: 
+patching file net/wireless/ap.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/411-wifi-mac80211-keep-the-carrier-while-another-AP-link-beacons.patch using plaintext: 
+patching file net/mac80211/cfg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/412-wifi-mac80211-stop-only-the-MBSSID-set-of-the-stopped-AP-link.patch using plaintext: 
+patching file net/mac80211/cfg.c
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/413-wifi-mac80211_hwsim-make-the-interface-limit-of-a-radio-a-parameter.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/414-wifi-cfg80211-take-the-MLO-station-rates-from-the-links-that-report-them.patch using plaintext: 
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/415-wifi-cfg80211-report-the-MLD-address-and-link-of-a-dumped-station.patch using plaintext: 
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/416-wifi-mac80211-convert-the-TX-rate-of-a-link-with-the-band-of-that-link.patch using plaintext: 
+patching file net/mac80211/cfg.c
+patching file net/mac80211/sta_info.c
+patching file net/mac80211/sta_info.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/417-wifi-mac80211-export-the-conversion-of-a-TX-rate-to-a-rate-info.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/cfg.c
+patching file net/mac80211/sta_info.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/418-wifi-mac80211-keep-the-driver-s-counters-of-a-removed-station-link.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/419-wifi-mac80211_hwsim-report-the-TX-counters-and-rate-of-each-station-link.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_i.h
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/420-wifi-mac80211_hwsim-free-a-frame-whose-rate-is-wider-than-the-channel.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/421-wifi-mac80211-report-the-totals-of-an-MLO-station-when-it-is-removed.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/422-wifi-mac80211-resolve-the-RX-link-of-each-station-on-its-own.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/423-wifi-mac80211-count-the-DTIM-of-each-AP-link.patch using plaintext: 
+patching file net/mac80211/cfg.c
+patching file net/mac80211/debugfs_netdev.c
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/mesh.c
+patching file net/mac80211/tx.c
+patching file net/mac80211/util.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/424-wifi-nl80211-report-the-end-of-a-critical-update-on-.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/nl80211.c
+patching file net/wireless/trace.h
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/425-wifi-mac80211-clear-the-Critical-Update-flag-after-t.patch using plaintext: 
+patching file include/linux/ieee80211.h
+patching file include/net/mac80211.h
+patching file net/mac80211/cfg.c
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/iface.c
+patching file net/mac80211/link.c
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/426-wifi-nl80211-add-the-advertised-TID-to-link-mapping-.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/nl80211.c
+patching file net/wireless/rdev-ops.h
+patching file net/wireless/trace.h
+patching file net/wireless/ap.c
+patching file net/wireless/nl80211.h
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/427-wifi-mac80211-pass-the-advertised-TID-to-link-mappin.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/cfg.c
+patching file net/mac80211/driver-ops.h
+patching file net/mac80211/trace.h
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/428-wifi-mac80211_hwsim-report-the-airtime-of-each-opera.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_i.h
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+patching file drivers/net/wireless/virtual/mac80211_hwsim.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/429-wifi-mac80211_hwsim-optionally-register-a-subset-of-.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+patching file drivers/net/wireless/virtual/mac80211_hwsim.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/430-wifi-mac80211_hwsim-report-the-multi-radio-flag-in-G.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/431-wifi-cfg80211-add-the-TCLAS-element-parsers.patch using plaintext: 
+patching file include/linux/ieee80211.h
+patching file include/net/cfg80211.h
+patching file net/wireless/Makefile
+patching file net/wireless/core.h
+patching file net/wireless/scs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/432-wifi-cfg80211-add-the-flow-parser-and-the-MSCS-key.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/scs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/433-wifi-cfg80211-add-the-SCS-evaluator.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/scs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/434-wifi-ieee80211-add-the-QoS-Characteristics-element.patch using plaintext: 
+patching file include/linux/ieee80211-eht.h
+patching file include/linux/ieee80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/435-wifi-cfg80211-add-SCS-and-MSCS-request-validation.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/core.h
+patching file net/wireless/scs.c
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/436-wifi-cfg80211-add-set_scs-and-set_mscs-driver-ops.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/core.c
+patching file net/wireless/rdev-ops.h
+patching file net/wireless/trace.h
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/437-wifi-cfg80211-add-SCS-and-MSCS-configuration-command.patch using plaintext: 
+patching file include/linux/ieee80211.h
+patching file net/wireless/nl80211.c
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/439-wifi-mac80211-add-SCS-and-MSCS-rule-storage.patch using plaintext: 
+patching file net/mac80211/Makefile
+patching file net/mac80211/cfg.c
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/scs.c
+patching file net/mac80211/sta_info.c
+patching file net/mac80211/sta_info.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/440-wifi-mac80211-classify-transmitted-MSDUs-with-SCS.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/scs.c
+patching file net/mac80211/wme.c
+patching file include/net/mac80211.h
+patching file net/mac80211/mesh.c
+patching file net/mac80211/rx.c
+patching file net/mac80211/tx.c
+patching file net/mac80211/wme.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/441-wifi-mac80211-learn-MSCS-flows-on-receive.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/iface.c
+patching file net/mac80211/rx.c
+patching file net/mac80211/scs.c
+patching file net/mac80211/sta_info.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/442-wifi-mac80211-apply-MSCS-on-transmit.patch using plaintext: 
+patching file net/mac80211/scs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/443-wifi-mac80211-add-the-sta_set_scs-driver-op.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/driver-ops.h
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/scs.c
+patching file net/mac80211/trace.h
+patching file net/mac80211/util.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/444-wifi-mac80211-add-SCS-and-MSCS-debugfs-files.patch using plaintext: 
+patching file net/mac80211/debugfs_sta.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/445-wifi-mac80211_hwsim-support-SCS-and-MSCS.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_i.h
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/446-wifi-cfg80211-report-an-undecided-SCS-evaluation.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/scs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/447-wifi-cfg80211-split-the-DSCP-mapping-out-of-cfg80211.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/util.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/448-wifi-mac80211-add-a-flow-priority-query.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/scs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/449-wifi-mac80211-add-the-flow-offload-flush-op.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/driver-ops.h
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/scs.c
+patching file net/mac80211/sta_info.h
+patching file net/mac80211/trace.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/450-wifi-mac80211-keep-learned-MSCS-entries-of-offloaded.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/driver-ops.h
+patching file net/mac80211/scs.c
+patching file net/mac80211/trace.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/451-wifi-mac80211-do-not-check-the-Beacon-of-another-BSS.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/454-wifi-mac80211-remove-AP-VLAN-frames-from-station-TXQ.patch using plaintext: 
+patching file net/mac80211/iface.c
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/455-wifi-nl80211-report-the-expiry-of-an-offloaded-AP-Re.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/nl80211.c
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/456-wifi-mac80211-let-a-driver-report-the-expiry-of-an-A.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/457-wifi-mac80211-use-the-AP-interface-for-link-changes-.patch using plaintext: 
+patching file net/mac80211/driver-ops.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/458-wifi-mac80211-send-MLO-group-frames-only-on-links-wi.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/459-wifi-mac80211-free-the-link-data-of-a-refused-link-r.patch using plaintext: 
+patching file net/mac80211/mlme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/460-wifi-mac80211-compute-the-links-of-each-AP-VLAN-on-i.patch using plaintext: 
+patching file net/mac80211/link.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/461-wifi-mac80211-follow-the-station-links-on-its-4-addr.patch using plaintext: 
+patching file net/mac80211/cfg.c
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/link.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/462-wifi-mac80211-remove-the-stations-of-an-AP-VLAN-befo.patch using plaintext: 
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/463-wifi-mac80211_hwsim-advertise-a-TID-to-link-mapping-.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/465-wifi-nl80211-add-a-client-to-SCS-and-MSCS-descriptor.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/nl80211.c
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/466-wifi-cfg80211-match-SCS-descriptors-on-their-client-.patch using plaintext: 
+patching file net/wireless/scs.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/467-wifi-mac80211-keep-an-MSCS-per-client-and-configured.patch using plaintext: 
+patching file net/mac80211/debugfs_sta.c
+patching file net/mac80211/scs.c
+patching file net/mac80211/sta_info.c
+patching file net/mac80211/sta_info.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/475-wifi-mac80211-mark-frames-whose-priority-does-not-fo.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/wme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/476-wifi-nl80211-set-the-TID-to-link-mapping-of-a-statio.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file net/wireless/nl80211.c
+patching file net/wireless/rdev-ops.h
+patching file net/wireless/trace.h
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/477-wifi-mac80211-pass-the-TID-to-link-mapping-of-a-stat.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/cfg.c
+patching file net/mac80211/driver-ops.h
+patching file net/mac80211/trace.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/478-wifi-mac80211_hwsim-apply-the-negotiated-TID-to-link.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_i.h
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/479-wifi-mac80211-wait-for-RCU-only-when-a-vif-link-is-r.patch using plaintext: 
+patching file net/mac80211/link.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/480-wifi-mac80211-keep-the-priority-of-an-802.3-frame-fo.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/481-wifi-mac80211-do-not-send-an-off-channel-frame-after.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/offchannel.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/482-wifi-mac80211_hwsim-send-Basic-Trigger-frames-for-up.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_i.h
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/483-wifi-cfg80211-check-the-layout-of-the-flow-types.patch using plaintext: 
+patching file include/net/cfg80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/484-wifi-mac80211-don-t-estimate-airtime-for-unsupported-rate-widths.patch using plaintext: 
+patching file net/mac80211/airtime.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/485-wifi-mac80211-keep-paired-old-chanctx-alive.patch using plaintext: 
+patching file net/mac80211/chan.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/486-wifi-mac80211-count-only-matching-reservations-in-reserved-switch.patch using plaintext: 
+patching file net/mac80211/chan.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/487-wifi-mac80211-drain-PS-delivery-work-during-station-teardown.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/488-wifi-mac80211-shut-down-RX-BA-session-timer-on-teardown.patch using plaintext: 
+patching file net/mac80211/agg-rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/489-wifi-mac80211-drop-oversized-fragments-to-avoid-extra_len-overflow.patch using plaintext: 
+patching file net/mac80211/drop.h
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/490-wifi-cfg80211-fix-RTS-threshold-setting-for-single-radio-PHY.patch using plaintext: 
+patching file net/wireless/nl80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/491-wifi-mac80211_hwsim-protect-the-Beacon-frames-in-the.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/492-wifi-mac80211_hwsim-count-the-AP-Removal-Timer.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/493-wifi-mac80211_hwsim-simulate-a-radar-on-one-channel.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/494-wifi-mac80211-do-not-pass-AP-VLANs-to-the-driver-on.patch using plaintext: 
+patching file net/mac80211/util.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/495-wifi-mac80211-switch-away-from-an-association-link-t.patch using plaintext: 
+patching file net/mac80211/mlme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/496-wifi-mac80211-do-not-apply-a-suggested-TTLM-from-an-.patch using plaintext: 
+patching file net/mac80211/mlme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/497-wifi-mac80211-pass-a-tagged-EAPOL-to-the-control-port.patch using plaintext: 
+patching file net/mac80211/rx.c
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/498-wifi-mac80211-send-a-tagged-EAPOL-on-the-control-port.patch using plaintext: 
+patching file net/mac80211/tx.c
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/499-wifi-mac80211-take-a-tagged-EAPOL-before-the-port-of-a.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/500-wifi-mac80211-remove-every-link-of-overlapping-AP-re.patch using plaintext: 
+patching file net/mac80211/mlme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/501-wifi-mac80211-convert-long-TU-delays-in-64-bits.patch using plaintext: 
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/mlme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/502-wifi-mac80211-update-station-rx-stats-for-a-fast-rx.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/503-wifi-mac80211-drop-a-monitor-only-frame-after-monito.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/504-wifi-cfg80211-allow-differing-max-simultaneous-links.patch using plaintext: 
+patching file net/wireless/mlme.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/505-wifi-mac80211-skip-the-RCU-wait-on-unauthorization-w.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/506-wifi-mac80211-do-not-resolve-an-MLD-station-by-its-M.patch using plaintext: 
+patching file net/mac80211/rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/507-wifi-mac80211-report-the-airtime-of-an-MLO-station-o.patch using plaintext: 
+patching file net/mac80211/sta_info.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/508-wifi-mac80211-keep-completed-airtime-estimates-for-a.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/debugfs.c
+patching file net/mac80211/debugfs_sta.c
+patching file net/mac80211/sta_info.c
+patching file net/mac80211/sta_info.h
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/509-wifi-mac80211-refuse-beacon-changes-during-an-offloa.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/cfg.c
+patching file net/mac80211/chan.c
+patching file net/mac80211/debugfs.c
+patching file net/mac80211/ieee80211_i.h
+patching file net/mac80211/iface.c
+patching file net/mac80211/link.c
+patching file include/uapi/linux/nl80211.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/510-wifi-mac80211_hwsim-count-the-AP-Removal-Timer-of-a.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/511-wifi-nl80211-report-the-start-of-an-offloaded-AP-Rem.patch using plaintext: 
+patching file include/net/cfg80211.h
+patching file include/uapi/linux/nl80211.h
+patching file net/wireless/nl80211.c
+patching file net/wireless/trace.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/512-wifi-mac80211-let-a-driver-report-the-start-of-an-AP.patch using plaintext: 
+patching file include/net/mac80211.h
+patching file net/mac80211/iface.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/513-wifi-mac80211_hwsim-report-the-start-of-the-AP-Remov.patch using plaintext: 
+patching file drivers/net/wireless/virtual/mac80211_hwsim_main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/514-wifi-cfg80211-pass-the-net-namespace-to-wireless_nlevent_flush.patch using plaintext: 
+patching file net/wireless/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/515-wifi-mac80211-accept-a-repeated-ADDBA-request-when-the-driver-reorders.patch using plaintext: 
+patching file net/mac80211/agg-rx.c
+patching file net/mac80211/sta_info.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/520-wifi-mac80211-don-t-reset-the-AP_VLAN-tailroom-count.patch using plaintext: 
+patching file net/mac80211/key.c
+patching file net/mac80211/util.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/521-wifi-mac80211-disable-decap-offload-for-a-key-not-in.patch using plaintext: 
+patching file net/mac80211/key.c
+patching file net/mac80211/rx.c
+Hunk #1 succeeded at 4837 (offset -51 lines).
+Hunk #2 succeeded at 4923 (offset -51 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/522-wifi-mac80211-clear-the-upload-flag-of-a-key-on-restart.patch using plaintext: 
+patching file net/mac80211/key.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/523-wifi-mac80211-wake-the-queues-when-the-device-starts.patch using plaintext: 
+patching file net/mac80211/iface.c
+Hunk #1 succeeded at 1469 (offset -1 lines).
+patching file net/mac80211/util.c
+Hunk #1 succeeded at 1975 (offset -3 lines).
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/524-wifi-mac80211-drop-an-802.3-frame-whose-key-is-not-i.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/subsys/525-wifi-mac80211-drop-a-fast-xmit-frame-whose-key-is-no.patch using plaintext: 
+patching file net/mac80211/tx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/070-ath_common_config.patch using plaintext: 
+patching file drivers/net/wireless/ath/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/400-ath_move_debug_code.patch using plaintext: 
+patching file drivers/net/wireless/ath/Makefile
+patching file drivers/net/wireless/ath/ath.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/402-ath_regd_optional.patch using plaintext: 
+patching file drivers/net/wireless/ath/regd.c
+patching file drivers/net/wireless/ath/Kconfig
+patching file local-symbols
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/403-world_regd_fixup.patch using plaintext: 
+patching file drivers/net/wireless/ath/regd.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/404-regd_no_assoc_hints.patch using plaintext: 
+patching file net/wireless/reg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/405-ath_regd_us.patch using plaintext: 
+patching file drivers/net/wireless/ath/regd_common.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/406-ath_relax_default_regd.patch using plaintext: 
+patching file drivers/net/wireless/ath/regd.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath/431-add_platform_eeprom_support_to_ath5k.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath5k/pci.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath5k/411-ath5k_allow_adhoc_and_ap.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath5k/mac80211-ops.c
+patching file drivers/net/wireless/ath/ath5k/base.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath5k/420-ath5k_disable_fast_cc.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath5k/reset.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath5k/430-add_ath5k_platform.patch using plaintext: 
+patching file include/linux/ath5k_platform.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath5k/440-ath5k_channel_bw_debugfs.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath5k/debug.c
+patching file drivers/net/wireless/ath/ath5k/ath5k.h
+patching file drivers/net/wireless/ath/ath5k/base.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/350-ath9k_hw-reset-AHB-WMAC-interface-on-AR91xx.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/hw.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/351-ath9k_hw-issue-external-reset-for-QCA955x.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/hw.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/354-ath9k-force-rx_clear-when-disabling-rx.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/356-Revert-ath9k-interpret-requested-txpower-in-EIRP-dom.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/hw.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/365-ath9k-adjust-tx-power-reduction-for-US-regulatory-do.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/hw.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/401-ath9k_blink_default.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/init.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/410-ath9k_allow_adhoc_and_ap.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/init.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/450-ath9k-enabled-MFP-capability-unconditionally.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/init.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/500-ath9k_eeprom_debugfs.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/debug.c
+patching file drivers/net/wireless/ath/ath9k/common-debug.c
+patching file drivers/net/wireless/ath/ath9k/common-debug.h
+patching file drivers/net/wireless/ath/ath9k/htc_drv_debug.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/501-ath9k_ahb_init.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/init.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/510-ath9k_intr_mitigation_tweak.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/hw.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/511-ath9k_reduce_rxbuf.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/ath9k.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/512-ath9k_channelbw_debugfs.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/debug.c
+patching file drivers/net/wireless/ath/ath.h
+patching file drivers/net/wireless/ath/ath9k/common.c
+patching file drivers/net/wireless/ath/ath9k/common-debug.c
+patching file drivers/net/wireless/ath/ath9k/htc_drv_debug.c
+patching file drivers/net/wireless/ath/ath9k/common-debug.h
+patching file drivers/net/wireless/ath/ath9k/htc_drv_init.c
+patching file drivers/net/wireless/ath/ath9k/init.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/513-ath9k_add_pci_ids.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/hw.c
+patching file drivers/net/wireless/ath/ath9k/hw.h
+patching file drivers/net/wireless/ath/ath9k/pci.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/540-ath9k_reduce_ani_interval.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/ani.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/542-ath9k_debugfs_diag.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/debug.c
+patching file drivers/net/wireless/ath/ath9k/hw.h
+patching file drivers/net/wireless/ath/ath9k/hw.c
+patching file drivers/net/wireless/ath/ath9k/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/544-ath9k-ar933x-usb-hang-workaround.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/hw.c
+patching file drivers/net/wireless/ath/ath9k/phy.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/545-ath9k_ani_ws_detect.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/ar5008_phy.c
+patching file drivers/net/wireless/ath/ath9k/ar9003_phy.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/548-ath9k_enable_gpio_chip.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/ath9k.h
+patching file drivers/net/wireless/ath/ath9k/gpio.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/550-ath9k-of.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/init.c
+patching file drivers/net/wireless/ath/ath9k/hw.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath9k/551-ath9k_ubnt_uap_plus_hsr.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath9k/channel.c
+patching file drivers/net/wireless/ath/ath9k/hsr.c
+patching file drivers/net/wireless/ath/ath9k/hsr.h
+patching file drivers/net/wireless/ath/ath9k/main.c
+patching file drivers/net/wireless/ath/ath9k/Makefile
+patching file local-symbols
+patching file drivers/net/wireless/ath/ath9k/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/080-ath10k_thermal_config.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/Kconfig
+patching file drivers/net/wireless/ath/ath10k/Makefile
+patching file drivers/net/wireless/ath/ath10k/thermal.h
+patching file local-symbols
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/921-ath10k_init_devices_synchronously.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/930-ath10k_add_tpt_led_trigger.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/975-ath10k-use-tpt-trigger-by-default.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/core.h
+patching file drivers/net/wireless/ath/ath10k/leds.c
+patching file drivers/net/wireless/ath/ath10k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/981-ath10k-adjust-tx-power-reduction-for-US-regulatory-d.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/984-ath10k-Try-to-get-mac-address-from-dts.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/988-ath10k-always-use-mac80211-loss-detection.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/990-ath10k-small-buffers.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/htt.h
+patching file drivers/net/wireless/ath/ath10k/pci.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/991-ath10k-support-flush_sta-method.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath10k/995-ath10k-assume-mfp-on-qca99x0-fw.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath10k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/100-wifi-ath11k-use-unique-QRTR-instance-ID.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/mhi.c
+patching file drivers/net/wireless/ath/ath11k/mhi.h
+patching file drivers/net/wireless/ath/ath11k/pci.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/101-wifi-ath11k-fix-wrong-usage-of-resource_size-causing.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/qmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/102-wifi-ath11k-cap-out-of-range-rx-MCS-instead-of-leavi.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/dp_rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/102-wifi-ath11k-fix-stride-mismatch-in-mac_phy_caps_parse.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/103-wifi-ath11k-Avoid-buffer-overread-in-ath11k_wmi_tlv_.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/104-wifi-ath11k-Correctly-copy-the-hint-BSSID-in-WMI-sca.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/105-wifi-ath11k-validate-regulatory-capability-phy_id.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/106-wifi-ath11k-fix-overreads-in-ath11k_wmi_process_csa_.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/107-wifi-ath11k-fix-leak-in-ath11k_service_ready_ext_eve.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/108-wifi-ath11k-fix-NULL-dereference-in-ahb-remove-when.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/109-wifi-ath11k-unregister-PM-notifier-on-QMI-init-failu.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/110-wifi-ath11k-Fix-possible-memory-leak-in-ath11k_dp_sr.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/dp.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/111-wifi-ath11k-fix-locking-problem-in-ath11k_dp_rx_tid_.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/dp_rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/112-wifi-ath11k-modify-null-check-logic-in-ath11k_ce_rx_.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ce.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/113-wifi-ath11k-cleanup-arsta-in-ath11k_mac_peer_cleanup.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/114-wifi-ath11k-reset-ar-num_stations-on-hardware-start.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/115-wifi-ath11k-fix-reg_info_store-leak-in-ath11k_servic.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/116-wifi-ath11k-read-wiphy-regd-under-RCU.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/reg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/117-wifi-ath11k-avoid-IDR-mutation-during-pending-mgmt-T.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+patching file drivers/net/wireless/ath/ath11k/mac.c
+patching file drivers/net/wireless/ath/ath11k/mac.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/118-wifi-ath11k-avoid-IDR-mutation-during-vif-mgmt-TX-cl.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/201-wifi-ath11k-Support-setting-bdf-addr-and-caldb-addr-.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/qmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/453-ath11k-add-ath11k_mac_op_flush_sta-to-properly-flush.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/900-ath11k-control-thermal-support-via-symbol.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/Kconfig
+patching file drivers/net/wireless/ath/ath11k/Makefile
+patching file drivers/net/wireless/ath/ath11k/thermal.h
+patching file local-symbols
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/903-ath11k-support-setting-FW-memory-mode-via-DT.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/905-ath11k-remove-intersection-support-for-regulatory-ru.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/reg.c
+patching file drivers/net/wireless/ath/ath11k/reg.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/906-wifi-ath11k-disable-coldboot-for-ipq6018.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/907-wifi-ath11k-disable-coldboot-calibration-for-ipq5018.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/910-ath11k-fix-remapped-ce-accessing-issue-on-64bit-OS.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+patching file drivers/net/wireless/ath/ath11k/hal.c
+patching file drivers/net/wireless/ath/ath11k/hw.c
+patching file drivers/net/wireless/ath/ath11k/hw.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/920-wifi-ath11k-add-hw-params-for-QCN6122.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+patching file drivers/net/wireless/ath/ath11k/core.h
+patching file drivers/net/wireless/ath/ath11k/qmi.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/921-wifi-ath11k-add-hal-regs-for-QCN6122.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+patching file drivers/net/wireless/ath/ath11k/hw.c
+patching file drivers/net/wireless/ath/ath11k/hw.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/922-wifi-ath11k-add-hw-ring-mask-for-QCN6122.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+patching file drivers/net/wireless/ath/ath11k/hw.c
+patching file drivers/net/wireless/ath/ath11k/hw.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/923-wifi-ath11k-update-hif_and-pci_ops-for-QCN6122.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+patching file drivers/net/wireless/ath/ath11k/hif.h
+patching file drivers/net/wireless/ath/ath11k/qmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/924-wifi-ath11k-add-multipd-support-for-QCN6122.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+patching file drivers/net/wireless/ath/ath11k/core.h
+patching file drivers/net/wireless/ath/ath11k/pci.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/925-wifi-ath11k-add-QCN6122-device-support.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+patching file drivers/net/wireless/ath/ath11k/pcic.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/931-wifi-ath11k-Support-to-assign-m3-dump-memory.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/qmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/947-wifi-ath11k-fix-rssi-station-dump-for-IPQ5018-and-QC.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/hw.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/948-wifi-ath11k-Fix-the-WMM-param-type.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/949-wifi-ath11k-fix-monitor-rx-pktlen.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/dp_rx.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/950-wifi-ath11k-implement-CE-interrupt-enable-disable-for-AHB.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/951-wifi-ath11k-disable-interrupts-during-firmware-crash-recovery.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/952-wifi-ath11k-support-calibration-data-from-NVMEM.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/qmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/953-wifi-ath11k-support-ipq9574.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+patching file drivers/net/wireless/ath/ath11k/core.c
+patching file drivers/net/wireless/ath/ath11k/core.h
+patching file drivers/net/wireless/ath/ath11k/hw.c
+patching file drivers/net/wireless/ath/ath11k/hw.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/954-wifi-ath11k-fix-unbalanced-IRQ-enable-disable-during-suspend-resume.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/955-wifi-ath11k-reject-short-management-RX-frames.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath11k/956-wifi-ath11k-fix-resource-leak-on-error-in-ext-IRQ-setup.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath11k/ahb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/100-ath12k-prevent-ltssm-startup-crash.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/pci.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/102-wifi-ath12k-limit-WMI_SCAN_CHAN_LIST_CMDID-arg.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/wmi.c
+patching file drivers/net/wireless/ath/ath12k/wmi.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/103-wifi-ath12k-fix-5GHz-operation-on-wideband-QCN.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/mac.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/104-wifi-ath12k-fix-regulatory-range-for-wideband-radios.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/reg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/105-wifi-ath12k-assign-device-id-from-the-WSI-index.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/108-wifi-ath12k-skip-unknown-DMA-capabilities-without-holes.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/109-wifi-ath12k-read-split-PHY-topology-when-OTP-is-unset.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/mhi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/110-wifi-ath12k-fix-stride-mismatch-in-mac_phy_caps_parse.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/wmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/300-ath12k-control-thermal-support-via-symbol.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/Kconfig
+patching file drivers/net/wireless/ath/ath12k/Makefile
+patching file drivers/net/wireless/ath/ath12k/thermal.h
+patching file local-symbols
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/ath12k/700-ath12k-read-calibration-variant-from-dt.patch using plaintext: 
+patching file drivers/net/wireless/ath/ath12k/core.c
+patching file drivers/net/wireless/ath/ath12k/qmi.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/100-rt2x00_options.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/501-rt2x00-allow-to-build-rt2800soc-module-for-RT3883.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/602-01-wifi-rt2800-add-support-for-eeprom-file.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.h
+patching file drivers/net/wireless/ralink/rt2x00/rt2800soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/602-02-wifi-rt2x00-add-eeprom-data-binding.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.h
+patching file drivers/net/wireless/ralink/rt2x00/rt2800pci.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2800soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/608-rt2x00-allow_disabling_bands_through_dts.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2x00dev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/610-rt2x00-change-led-polarity-from-OF.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2x00leds.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/611-rt2x00-add-AP+STA-support.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2x00dev.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/620-01-rt2x00-respect-rt2800-hardware-TX-queue-index.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800.h
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2800mmio.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2x00queue.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/620-02-rt2x00-increase-the-watchdog-sampling-frequency.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/621-01-rt2x00-always-calibrate-MT7620-when-switching-channe.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/621-02-rt2x00-rework-link-tuner-for-MT7620.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/621-03-rt2x00-correct-MT7620-SDM-mode-register-value.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/621-04-rt2x00-fix-register-operation-on-RXIQ-calibration.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/622-01-rt2x00-fix-RFCSR-register-init-values-for-RT5592.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/622-02-rt2x00-fix-BBP-register-init-values-for-RT5592.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/994-rt2x00-import-support-for-external-LNA-on-MT7620.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2x00.h
+patching file drivers/net/wireless/ralink/rt2x00/rt2800soc.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/995-rt2x00-mt7620-introduce-accessors-for-CHIP_VER-register.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.h
+patching file drivers/net/wireless/ralink/rt2x00/rt2800pci.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2800soc.c
+patching file drivers/net/wireless/ralink/rt2x00/rt2800usb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rt2x00/996-rt2x00-mt7620-differentiate-based-on-SoC-CHIP_VER.patch using plaintext: 
+patching file drivers/net/wireless/ralink/rt2x00/rt2800.h
+patching file drivers/net/wireless/ralink/rt2x00/rt2800lib.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/mt7601u/001-wifi-mt7601u-update-firmware-path.patch using plaintext: 
+patching file drivers/net/wireless/mediatek/mt7601u/usb.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/mwl/700-mwl8k-missing-pci-id-for-WNR854T.patch using plaintext: 
+patching file drivers/net/wireless/marvell/mwl8k.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/mwl/801-libertas-configure-sysfs-links.patch using plaintext: 
+patching file drivers/net/wireless/marvell/libertas/cfg.c
+patching file drivers/net/wireless/marvell/libertas/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/mwl/802-libertas-set-wireless-macaddr.patch using plaintext: 
+patching file drivers/net/wireless/marvell/libertas/cfg.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/mwl/900-mwifiex-increase-the-global-limit-up-to-4-SSID.patch using plaintext: 
+patching file drivers/net/wireless/marvell/mwifiex/decl.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/mwl/940-mwl8k_init_devices_synchronously.patch using plaintext: 
+patching file drivers/net/wireless/marvell/mwl8k.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/mwl/950-mwifiex-Print-stringified-name-of-command-in-error-l.patch using plaintext: 
+patching file drivers/net/wireless/marvell/mwifiex/cmdevt.c
+patching file drivers/net/wireless/marvell/mwifiex/main.h
+patching file drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c
+patching file drivers/net/wireless/marvell/mwifiex/uap_cmd.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/040-brcmutil_option.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/810-b43-gpio-mask-module-option.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/b43/b43.h
+patching file drivers/net/wireless/broadcom/b43/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/811-b43_no_pio.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/b43/Makefile
+patching file drivers/net/wireless/broadcom/b43/main.c
+patching file drivers/net/wireless/broadcom/b43/pio.h
+patching file drivers/net/wireless/broadcom/b43/Kconfig
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/812-b43-add-antenna-control.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/b43/main.c
+patching file drivers/net/wireless/broadcom/b43/b43.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/813-b43-reduce-number-of-RX-slots.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/b43/dma.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/814-b43-only-use-gpio-0-1-for-led.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/b43/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/815-b43-always-take-overlapping-devs.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/b43/main.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/860-brcmfmac-workaround-bug-with-some-inconsistent-BSSes.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-01-rpi-6.12-brcmfmac-adds-support-for-BCM43341-wifi.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-02-rpi-6.12-brcmfmac-Prefer-a-ccode-from-OTP-over-nvram-file.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-03-rpi-6.12-brcmfmac-Increase-power-saving-delay-to-2s.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-04-rpi-6.12-brcmfmac-non-upstream-support-DS1-exit-firmware-re-download.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/debug.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.h
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
+patching file drivers/net/wireless/broadcom/brcm80211/include/chipcommon.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-05-rpi-6.12-brcmfmac-Fix-interoperating-DPP-and-other-encryption.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-06-rpi-6.12-brcmfmac-Include-modinfo-for-43456-CLM-blob.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-07-rpi-6.18-brcmfmac-Don-t-promote-INFO-logging-to-ERR.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/debug.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-08-rpi-6.18-brcmfmac-Fix-802.1x.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-09-rpi-6.18-brcmfmac-Only-match-complete-feature-names.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-10-rpi-6.18-brcmfmac-Add-extsae-as-an-alias-for-sae_ext.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-11-rpi-6.18-brcmfmac-support-extsae-with-psk-1x-offloading.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-12-rpi-6.18-brcmfmac-On-RPi-43430-and-43455-are-CYW-parts.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-13-rpi-6.18-brcmfmac-use-a-valid-cookie-for-management-frames.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/870-14-rpi-6.18-brcmfmac-cyw-clean-up-PMKID-and-cookie-code.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/brcm/871-brcmfmac-disable-dump_survey-on-bcm2835.patch using plaintext: 
+patching file drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/001-wifi-rtw88-TX-report-with-long-timeout-for-non-PCIE-devices.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw88/tx.c
+patching file drivers/net/wireless/realtek/rtw88/tx.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/002-v7.3-wifi-rtw89-fw-use-MAC-source-for-IO-offload-delay-command.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw89/fw.c
+patching file drivers/net/wireless/realtek/rtw89/fw.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/002-wifi-rtw88-8822b-Relax-ETSI-EDCCA-threshold-on-2.4-GHz.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw88/rtw8822b.c
+patching file drivers/net/wireless/realtek/rtw88/rtw8822b.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/003-wifi-rtw88-usb-Download-the-reserved-page-synchronously.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw88/usb.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/010-v7.4-wifi-rtw89-usb-Avoid-crash-with-dynamically-added-de.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw89/rtw8851bu.c
+patching file drivers/net/wireless/realtek/rtw89/rtw8852au.c
+patching file drivers/net/wireless/realtek/rtw89/rtw8852bu.c
+patching file drivers/net/wireless/realtek/rtw89/rtw8852cu.c
+patching file drivers/net/wireless/realtek/rtw89/rtw8922au.c
+patching file drivers/net/wireless/realtek/rtw89/usb.c
+patching file drivers/net/wireless/realtek/rtw89/usb.h
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/011-v7.4-wifi-rtw89-8922au-Add-support-for-TP-Link-TBE400U.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw89/rtw8922au.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/012-v7.4-wifi-rtw89-8922au-add-ASUS-BE93.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw89/rtw8922au.c
+
+Applying /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211/patches/rtl/013-v7.4-wifi-rtw89-usb-shorten-the-RX-aggregation-hold-on-RT.patch using plaintext: 
+patching file drivers/net/wireless/realtek/rtw89/usb.c
+rm -rf /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/linux/ssb /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/linux/bcma /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/net/bluetooth
+rm -f /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/linux/cordic.h /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/linux/crc8.h /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/linux/eeprom_93cx6.h /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/linux/wl12xx.h /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/linux/mhi.h /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/include/net/ieee80211.h /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/backport-include/linux/bcm47xx_nvram.h
+echo 'compat-wireless-7.2-20-r38634+6-899e928421' > /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/compat_version
+touch /home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/build_dir/target-mips_24kc_musl/linux-ath79_nand/mac80211-regular/backports-7.2/.prepared_8038aba254cc4fde310c9477c97373ac_6664517399ebbbc92a37c5bb081b5c53
+make[2]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt/package/kernel/mac80211'
+time: package/kernel/mac80211/regular/prepare#0.52#1.02#1.17
+make[1]: Leaving directory '/home/runner/work/WNDR3700-V4-OpenWrt/WNDR3700-V4-OpenWrt/openwrt'

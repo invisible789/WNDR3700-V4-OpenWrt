@@ -1,0 +1,1 @@
+target/linux/ath79/dts/ar9344.dtsi:58.3-37: Warning (interrupt_map): /ahb/pcie@180c0000:interrupt-map: property size (24) mismatch, expected 36
