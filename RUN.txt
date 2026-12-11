@@ -1,0 +1,6 @@
+kernel-compile.log lines: 2407
+build.log lines: 117
+pre-check.log: ALL CHECKS PASSED (pre)
+cfg-check.log: ALL CHECKS PASSED (cfg)
+post-check.log: ALL CHECKS PASSED (post)
+run 48685678438 device=netgear_wndr3700-v4 openwrt_sha=899e928421cf1f6c729db32fc10816720cc98f16 dry_run=false job_status=success

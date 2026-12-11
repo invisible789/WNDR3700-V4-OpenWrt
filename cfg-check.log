@@ -1,0 +1,32 @@
+[cfg] final kernel .config (build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8/.config)
+  ok    kernel .config is for 7.3.8
+  ok    CONFIG_ATH79=y
+  ok    CONFIG_CPU_BIG_ENDIAN=y
+  ok    CONFIG_CPU_MIPS32_R2=y
+  ok    CONFIG_RESET_ATH79=y
+  ok    CONFIG_GPIO_ATH79=y
+  ok    CONFIG_ATH79_WDT=y
+  ok    CONFIG_PINCTRL=y
+  ok    CONFIG_AG71XX_LEGACY=y
+  ok    CONFIG_AR8216_PHY=y
+  ok    CONFIG_SWCONFIG=y
+  ok    CONFIG_PCI_AR724X=y
+  ok    CONFIG_MTD_NAND_AR934X=y
+  ok    CONFIG_MTD_RAW_NAND=y
+  ok    CONFIG_MTD_NAND_ECC_SW_BCH=y
+  ok    CONFIG_MTD_UBI=y
+  ok    CONFIG_MTD_UBI_BLOCK=y
+  ok    CONFIG_MTD_SPLIT_UIMAGE_FW=y
+  ok    CONFIG_MIPS_RAW_APPENDED_DTB=y
+  ok    CONFIG_MIPS_CMDLINE_FROM_DTB=y
+  ok    CONFIG_SERIAL_8250=y
+  ok    CONFIG_POWER_RESET_GPIO_RESTART=y
+  ok    CONFIG_SQUASHFS=y
+  ok    CONFIG_NETCONSOLE=y
+  ok    CONFIG_NETPOLL=y
+  ok    voluntary preemption (PREEMPT_VOLUNTARY=y; not PREEMPT / PREEMPT_LAZY), closest to 6.18's PREEMPT_NONE
+  ok    classic RCU (no PREEMPT_RCU)
+  ok    build 4 debug: an oops does not panic/reboot (PANIC_ON_OOPS unset)
+  ok    ar71xx PCI host off on the nand subtarget (CONFIG_PCI_AR71XX unset), AR724x/AR934x PCIe on
+
+ALL CHECKS PASSED (cfg)

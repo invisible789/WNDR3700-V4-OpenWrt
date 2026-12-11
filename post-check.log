@@ -1,0 +1,93 @@
+[post] build output
+  info  kernel image netgear_wndr3700-v4-kernel.bin: 3407872 bytes (81% of the 4 MiB kernel partition)
+  ok    kernel image fits the 4 MiB kernel partition (3407872 <= 4194304)
+  ok    kernel uImage is uncompressed (comp none, Netgear magic 0x33373033: U-Boot only copies the lzma-loader)
+  info  uImage load/entry: 8006000080060000
+  ok    sysupgrade.bin: openwrt-ath79-nand-netgear_wndr3700-v4-squashfs-sysupgrade.bin (8171795 bytes)
+  ok    factory.img: openwrt-ath79-nand-netgear_wndr3700-v4-squashfs-factory.img (10092673 bytes)
+  info  bccf7b845d7ba05bba4b0161c81e0e81ec03da2a2fb9fd95627dc87bb98e7681  openwrt-ath79-nand-netgear_wndr3700-v4-squashfs-sysupgrade.bin
+  info  2951723e47d0378b22e61e0e91a6e9ccb079b3187f0603881aaaa12d17984f99  openwrt-ath79-nand-netgear_wndr3700-v4-squashfs-factory.img
+[post] package manifest (bin/targets/ath79/nand/openwrt-ath79-nand-netgear_wndr3700-v4.manifest)
+  ok    manifest has luci
+  ok    manifest has luci-light
+  ok    manifest has luci-base
+  ok    manifest has luci-mod-admin-full
+  ok    manifest has luci-app-firewall
+  ok    manifest has luci-app-package-manager
+  ok    manifest has luci-theme-bootstrap
+  ok    manifest has uhttpd
+  ok    manifest has uhttpd-mod-ubus
+  ok    manifest has wpad-mbedtls
+  ok    manifest has kmod-ath9k
+  ok    manifest has kmod-usb2
+  ok    manifest has kmod-usb-ledtrig-usbport
+  ok    manifest has swconfig
+  ok    manifest has uboot-envtools
+  ok    manifest has kmod-gpio-button-hotplug
+  ok    manifest has odhcp6c
+  ok    manifest has netifd
+  ok    manifest has dropbear
+  ok    manifest has dnsmasq
+  ok    manifest has firewall4
+  ok    manifest has nftables-json
+  ok    manifest has kmod-nft-offload
+  ok    manifest has odhcpd-ipv6only
+  ok    manifest has ppp
+  ok    manifest has ppp-mod-pppoe
+  ok    manifest has kmod-ath9k-common
+  ok    manifest has kmod-ath
+  ok    manifest has hostapd-common
+  ok    manifest has NO wpad-basic-mbedtls
+  ok    kernel in manifest is 7.3
+  info  kernel - 7.3.8~813fb0bd5e39a290f533282d275b2c1b-r1
+  info  141 packages in image
+[src] prepared kernel source (build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8)
+  ok    kernel source is 7.3.8
+  ok    downstream ag71xx driver (ag71xx-legacy, files/)
+  ok    ar8216/ar8327 swconfig switch driver
+  ok    swconfig core
+  ok    ar934x NAND driver (patch 430)
+  ok    build 6: pre-rework ath79 PCI host (pci-ar724x on OF, patch 313) and INTC cascade (patch 300)
+  ok    build 6: no reworked ath79 clk driver (old arch clock code)
+  ok    AR9344 reboot-hang fix on the 7.3 sys-off restart handler (patch 101)
+  ok    uImage firmware splitter (mtdsplit)
+[cfg] final kernel .config (build_dir/target-mips_24kc_musl/linux-ath79_nand/linux-7.3.8/.config)
+  ok    kernel .config is for 7.3.8
+  ok    CONFIG_ATH79=y
+  ok    CONFIG_CPU_BIG_ENDIAN=y
+  ok    CONFIG_CPU_MIPS32_R2=y
+  ok    CONFIG_RESET_ATH79=y
+  ok    CONFIG_GPIO_ATH79=y
+  ok    CONFIG_ATH79_WDT=y
+  ok    CONFIG_PINCTRL=y
+  ok    CONFIG_AG71XX_LEGACY=y
+  ok    CONFIG_AR8216_PHY=y
+  ok    CONFIG_SWCONFIG=y
+  ok    CONFIG_PCI_AR724X=y
+  ok    CONFIG_MTD_NAND_AR934X=y
+  ok    CONFIG_MTD_RAW_NAND=y
+  ok    CONFIG_MTD_NAND_ECC_SW_BCH=y
+  ok    CONFIG_MTD_UBI=y
+  ok    CONFIG_MTD_UBI_BLOCK=y
+  ok    CONFIG_MTD_SPLIT_UIMAGE_FW=y
+  ok    CONFIG_MIPS_RAW_APPENDED_DTB=y
+  ok    CONFIG_MIPS_CMDLINE_FROM_DTB=y
+  ok    CONFIG_SERIAL_8250=y
+  ok    CONFIG_POWER_RESET_GPIO_RESTART=y
+  ok    CONFIG_SQUASHFS=y
+  ok    CONFIG_NETCONSOLE=y
+  ok    CONFIG_NETPOLL=y
+  ok    voluntary preemption (PREEMPT_VOLUNTARY=y; not PREEMPT / PREEMPT_LAZY), closest to 6.18's PREEMPT_NONE
+  ok    classic RCU (no PREEMPT_RCU)
+  ok    build 4 debug: an oops does not panic/reboot (PANIC_ON_OOPS unset)
+  ok    ar71xx PCI host off on the nand subtarget (CONFIG_PCI_AR71XX unset), AR724x/AR934x PCIe on
+[post] rootfs contents (build_dir/target-mips_24kc_musl/root-ath79) - warnings only
+  ok    kernel modules are 7.3.8
+  ok    ath9k module
+  ok    hostapd (wpad)
+  ok    swconfig
+  ok    uhttpd
+  ok    dnsmasq binary
+  ok    fw4
+
+ALL CHECKS PASSED (post)
