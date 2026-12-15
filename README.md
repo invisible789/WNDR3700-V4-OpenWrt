@@ -77,3 +77,16 @@ reboot
 ```
 
 Logs of each run are pushed to the branches `ci-logs-dry` / `ci-logs-build`.
+
+## Stable build (branch stable2512)
+
+The OpenWrt main snapshot (6.18.67) lost its 2.4 GHz radio: first dropouts, then
+no AP at all. On main, commit 706052b20f (2026-11-07, "drop the INTC cascade",
+compile tested only) moved the AR9344 WMAC directly onto CPU IRQ 2 and
+changed the DDR write-buffer flush for it; the 6.18.67 log shows the WMAC on
+irq=2 instead of irq=13. The openwrt-25.12 branch does not have this rework.
+
+`.github/workflows/build-wndr3700v4-stable.yml` builds the openwrt-25.12 branch
+(pinned in `stable/pins.env`, kernel 6.12.121) without patches: OpenWrt's
+default package set for the WNDR3700 v4, plus LuCI and chrony (and
+luci-app-chrony if the luci feed has it). Logs go to the `ci-logs-stable` branch.
