@@ -1,0 +1,34 @@
+
+tmp/.config-package.in:106187:error: recursive dependency detected!
+tmp/.config-package.in:106187:	symbol PACKAGE_dnsdist depends on PACKAGE_dnsdist
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:66512:error: recursive dependency detected!
+tmp/.config-package.in:66512:	symbol PACKAGE_luci-app-weechat depends on PACKAGE_luci-app-weechat
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:106217:error: recursive dependency detected!
+tmp/.config-package.in:106217:	symbol PACKAGE_dnsdist-full depends on PACKAGE_dnsdist-full
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:104612:error: recursive dependency detected!
+tmp/.config-package.in:104612:	symbol PACKAGE_snort3 depends on PACKAGE_snort3
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:106641:error: recursive dependency detected!
+tmp/.config-package.in:106641:	symbol PACKAGE_knot-resolver depends on PACKAGE_knot-resolver
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:104485:error: recursive dependency detected!
+tmp/.config-package.in:104485:	symbol PACKAGE_openappid depends on PACKAGE_openappid
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# configuration written to .config
+#

@@ -1,0 +1,9 @@
+run 49658762006 device=netgear_wndr3700-v4
+openwrt: 5299b4cf6ea646515f92b23bd01167ff835d4f29 2026-12-14 procd: cherry pick security fixes
+LINUX_VERSION-6.12 = .121
+feed packages: 5608f4d6ada6f431788e06d14422cd7956dc5ad0 2026-12-14
+feed luci: a82301f7a96de8fa1e0ec120e63d83d0657477dc 2026-11-19
+feed routing: bfe1c696846e6c5bf69df97d155f639879cf9729 2026-10-26
+feed telephony: c58ec5a6703966dcccb53d0919698c8aba3a9ef5 2026-05-27
+feed video: 094bf58da6682f895255a35a84349a79dab4bf95 2025-11-27
+luci-app-chrony: available, selected
