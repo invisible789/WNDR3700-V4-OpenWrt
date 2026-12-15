@@ -1,0 +1,36 @@
+#!/bin/sh
+
+# WNDR3700-V4-OpenWrt: hardware buttons are ignored unless /etc/buttons.enabled exists
+# (touch /etc/buttons.enabled to use them, rm to ignore them again)
+[ -f /etc/buttons.enabled ] || { logger -t button "${BUTTON:-?} ignored (${ACTION:-?} SEEN=${SEEN:-0})"; return 0; }
+
+
+. /lib/functions.sh
+
+OVERLAY="$( grep ' /overlay ' /proc/mounts )"
+
+case "$ACTION" in
+pressed)
+	[ -z "$OVERLAY" ] && return 0
+
+	return 5
+;;
+timeout)
+	. /etc/diag.sh
+	set_state failsafe
+;;
+released)
+	if [ "$SEEN" -lt 1 ]
+	then
+		echo "REBOOT" > /dev/console
+		sync
+		reboot
+	elif [ "$SEEN" -ge 5 -a -n "$OVERLAY" ]
+	then
+		echo "FACTORY RESET" > /dev/console
+		factoryreset -y && reboot &
+	fi
+;;
+esac
+
+return 0

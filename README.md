@@ -90,3 +90,18 @@ irq=2 instead of irq=13. The openwrt-25.12 branch does not have this rework.
 (pinned in `stable/pins.env`, kernel 6.12.121) without patches: OpenWrt's
 default package set for the WNDR3700 v4, plus LuCI and chrony (and
 luci-app-chrony if the luci feed has it). Logs go to the `ci-logs-stable` branch.
+
+### Buttons ignored by default (stable build 2)
+
+All of the trouble with this unit (dropouts, "bootloops", U-Boot stuck in recovery,
+failsafe) came from a reset button stuck pressed: in failsafe, gpio-533 `reset`
+read `in lo` (pressed) with nobody touching it. The stable build now:
+- disables the preinit failsafe trigger (`CONFIG_TARGET_PREINIT_DISABLE_FAILSAFE=y`),
+  so a button pressed during boot no longer sends the box to failsafe;
+- ships `/etc/rc.button/reset` and `/etc/rc.button/rfkill` (from 25.12 base-files)
+  with a guard at the top: the press is only logged ("button ... ignored") unless
+  `/etc/buttons.enabled` exists. `touch /etc/buttons.enabled` turns the buttons
+  back on, and `rm /etc/buttons.enabled` turns them off again.
+
+Not affected: the Netgear U-Boot. nmrpflash recovery works as before, without the
+button. A button held at power-on still puts U-Boot in TFTP recovery.
