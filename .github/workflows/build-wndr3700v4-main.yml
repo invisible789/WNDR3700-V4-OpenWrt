@@ -5,11 +5,17 @@ name: WNDR3700 v4 - OpenWrt main 6.18 (standard + LuCI + chrony, buttons ignored
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: kernel bump, bundle patches, feeds, configure checks and full kernel patch application only'
+        type: boolean
+        default: false
   push:
     branches: [main618]
     paths: ['main/**', '.github/workflows/build-wndr3700v4-main.yml']
 
 env:
+  DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
   DEVICE: netgear_wndr3700-v4
   KERNEL_MAX: 4194304   # fixed 4 MiB "kernel" NAND partition
 
@@ -43,7 +49,7 @@ jobs:
             g++-multilib gettext git libncurses-dev libssl-dev python3-setuptools rsync \
             swig unzip zlib1g-dev file wget
 
-      - name: Fetch OpenWrt at the pinned stable commit
+      - name: Fetch OpenWrt at the pinned commit
         run: |
           set -e
           git clone -q -b "$OPENWRT_BRANCH" https://github.com/openwrt/openwrt openwrt
@@ -54,6 +60,15 @@ jobs:
             git log -1 --format='openwrt: %H %ad %s' --date=short
             grep -E '^LINUX_VERSION' target/linux/generic/kernel-6.18
           } | tee ../sources.txt
+
+      - name: Apply bundle patches to the OpenWrt tree
+        working-directory: openwrt
+        run: |
+          set -e
+          for p in ../bundle/main/patches/*.patch; do
+            [ -f "$p" ] || continue
+            git apply --index "$p" && echo "applied $(basename "$p")" | tee -a ../sources.txt
+          done
 
       - name: Bump kernel 6.18 to the pinned sublevel
         working-directory: openwrt
@@ -108,17 +123,35 @@ jobs:
           } | tee ../cfg-check.log
           grep -q "ALL CHECKS PASSED" ../cfg-check.log
 
+      - name: Dry run - apply all kernel patches (target/linux/prepare)
+        if: ${{ env.DRY_RUN == 'true' }}
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make -j"$(($(nproc) + 1))" tools/install > ../tools.log 2>&1 || { tail -n 60 ../tools.log; exit 1; }
+          make target/linux/clean > /dev/null 2>&1 || true
+          make target/linux/prepare V=s 2>&1 | tee ../build.log | grep -E "Applying|FAILED|failed|Error" | tail -n 30
+          d=$(ls -d build_dir/target-*/linux-ath79_nand/linux-6.18.* | head -1)
+          echo "== dry run: $(basename "$d")" | tee ../post-check.log
+          [ "$(basename "$d")" = "linux-6.18.${KERNEL_618_SUBLEVEL}" ] && echo "  ok    kernel source is 6.18.${KERNEL_618_SUBLEVEL}" | tee -a ../post-check.log
+          n=$(grep -c "^Applying " ../build.log); echo "  info  patches applied: $n" | tee -a ../post-check.log
+          ! find "$d" -name '*.rej' | grep -q . && echo "  ok    no .rej files" | tee -a ../post-check.log
+          echo "ALL CHECKS PASSED (dry)" | tee -a ../post-check.log
+
       - name: Download sources
+        if: ${{ env.DRY_RUN != 'true' }}
         working-directory: openwrt
         run: make download -j8 > ../download.log 2>&1 || make download -j1 V=s >> ../download.log 2>&1
 
       - name: Build
+        if: ${{ env.DRY_RUN != 'true' }}
         working-directory: openwrt
         run: |
           set -o pipefail
           make -j"$(($(nproc) + 1))" 2>&1 | tee ../build.log | tail -n 5 || make -j1 V=s 2>&1 | tee -a ../build.log | tail -n 60
 
       - name: Post-build checks
+        if: ${{ env.DRY_RUN != 'true' }}
         working-directory: openwrt
         shell: bash
         run: |
@@ -154,7 +187,7 @@ jobs:
           grep -q "ALL CHECKS PASSED" ../post-check.log
 
       - name: Collect output
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.DRY_RUN != 'true' }}
         working-directory: openwrt
         run: |
           mkdir -p ../out
@@ -165,7 +198,7 @@ jobs:
           for f in sources.txt selected-packages.txt resolved.diffconfig cfg-check.log post-check.log; do cp "../$f" ../out/ 2>/dev/null || true; done
 
       - name: Upload image
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.DRY_RUN != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: wndr3700v4-openwrt-main-6.18

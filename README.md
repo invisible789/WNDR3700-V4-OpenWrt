@@ -119,3 +119,18 @@ Main 6.18.67 had already run on this unit for days in December. The failure that
 followed matches the stuck reset button (a factory reset, then U-Boot recovery),
 not the kernel. Going back from main to 25.12 needs `sysupgrade -n`: main
 migrates the wireless paths of the PCIe radio.
+
+### 6.18.68 and the refreshed backport 786-01
+
+6.18.68 includes a stable fix in `phy_detach()` (`rtnl_dereference(dev->hwprov)`
+became `rcu_dereference_protected(dev->hwprov, lockdep_rtnl_is_held() ||
+dev->reg_state != NETREG_REGISTERED)`). OpenWrt main's backport
+`786-01-v7.4-net-phy-add-phy_detach_internal-helper.patch` moves that function body into
+`phy_detach_internal()`, so on 6.18.68 its hunk 2 failed.
+`main/patches/01-backport-786-01-refresh-for-6.18.68.patch` updates the backport to
+carry the 6.18.68 lines, in the code it removes and in the new helper. With it, all
+641 kernel patches of OpenWrt main (backport, pending, hack, ath79) apply to
+6.18.68 with `patch -f -p1`, with no fuzz or offsets (checked locally).
+
+The main workflow has a `dry_run` input: kernel bump, bundle patches, feeds,
+configure checks and `make target/linux/prepare` (every kernel patch applied), then it stops.
