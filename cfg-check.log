@@ -1,0 +1,8 @@
+== configure checks
+  ok    CONFIG_TARGET_ath79_nand_DEVICE_netgear_wndr3700-v4
+  ok    CONFIG_PACKAGE_luci
+  ok    CONFIG_PACKAGE_chrony
+  ok    CONFIG_PACKAGE_kmod-ath9k
+  ok    CONFIG_PACKAGE_wpad-basic-mbedtls
+  ok    CONFIG_TARGET_PREINIT_DISABLE_FAILSAFE
+ALL CHECKS PASSED (cfg)

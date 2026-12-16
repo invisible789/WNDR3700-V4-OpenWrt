@@ -1,0 +1,19 @@
+
+tmp/.config-package.in:158446:error: recursive dependency detected!
+tmp/.config-package.in:158446:	symbol PACKAGE_qt6base-plugin-platforms-eglfs depends on BUILD_qt6base-gui_DRM
+feeds/video/frameworks/qt6/qt6base/Config_qt6base-gui.in:1:	symbol BUILD_qt6base-gui_DRM depends on PACKAGE_qt6base-gui
+tmp/.config-package.in:158320:	symbol PACKAGE_qt6base-gui is selected by PACKAGE_qt6base-opengl
+tmp/.config-package.in:158349:	symbol PACKAGE_qt6base-opengl is selected by PACKAGE_qt6base-plugin-platforms-eglfs
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+feeds/video/frameworks/qt5/qt5base/Config.in:18:error: recursive dependency detected!
+feeds/video/frameworks/qt5/qt5base/Config.in:18:	choice <choice> contains symbol PACKAGE_qt5base-gui
+tmp/.config-package.in:157732:	symbol PACKAGE_qt5base-gui depends on BUILD_qt5base-gui_OPENGL_OPENGLES2
+feeds/video/frameworks/qt5/qt5base/Config.in:23:	symbol BUILD_qt5base-gui_OPENGL_OPENGLES2 is part of choice <choice>
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# configuration written to .config
+#

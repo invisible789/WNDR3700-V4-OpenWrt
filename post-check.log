@@ -1,0 +1,21 @@
+== post checks
+  ok    sysupgrade image present
+  ok    factory image present
+  ok    kernel image fits the 4 MiB partition (3276800 <= 4194304)
+  ok    kernel uImage: Netgear magic 0x33373033, lzma
+  ok    manifest has luci
+  ok    manifest has chrony
+  ok    manifest has kmod-ath9k
+  ok    manifest has wpad-basic-mbedtls
+  ok    manifest has kernel
+  ok    kernel is exactly 6.18.68
+  ok    rootfs: failsafe disabled (pi_preinit_no_failsafe=y)
+  ok    rootfs: /etc/rc.button/reset guarded and executable
+  ok    rootfs: /etc/rc.button/rfkill guarded and executable
+  ok    rootfs: buttons off by default (no /etc/buttons.enabled)
+  info  kernel - 6.18.68~152db293ceb433919357c0db60a287dd-r1
+  info  packages: 146
+  info  kernel image: 3276800 bytes
+  sha256 0dfdb3aec8f2ef89885f6037f41654a67b1d3f7325709be15ab776879bd35f87  openwrt-ath79-nand-netgear_wndr3700-v4-squashfs-sysupgrade.bin
+  sha256 f6ca6c5685fa69222dabc3a8ad7c34755a4f86f3636081f0c09c35bbd07264d9  openwrt-ath79-nand-netgear_wndr3700-v4-squashfs-factory.img
+ALL CHECKS PASSED (post)
