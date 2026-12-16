@@ -105,3 +105,17 @@ read `in lo` (pressed) with nobody touching it. The stable build now:
 
 Not affected: the Netgear U-Boot. nmrpflash recovery works as before, without the
 button. A button held at power-on still puts U-Boot in TFTP recovery.
+
+## Main build (branch main618)
+
+`.github/workflows/build-wndr3700v4-main.yml` builds OpenWrt main (pinned in
+`main/pins.env`, kernel 6.18.67) for the WNDR3700 v4 with the same setup as the
+stable build: default packages, LuCI and chrony, failsafe trigger disabled, and
+the reset and rfkill buttons ignored unless `/etc/buttons.enabled` exists
+(`main/files/`, the same scripts as stable, since main's `rc.button/reset` and `rfkill`
+are identical to 25.12's). Logs go to `ci-logs-main`.
+
+Main 6.18.67 had already run on this unit for days in December. The failure that
+followed matches the stuck reset button (a factory reset, then U-Boot recovery),
+not the kernel. Going back from main to 25.12 needs `sysupgrade -n`: main
+migrates the wireless paths of the PCIe radio.

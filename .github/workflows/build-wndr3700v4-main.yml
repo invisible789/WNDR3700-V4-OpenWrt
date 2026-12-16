@@ -1,0 +1,182 @@
+name: WNDR3700 v4 - OpenWrt main 6.18 (standard + LuCI + chrony, buttons ignored)
+
+# Plain stable-branch build: no patches, OpenWrt's default package set for the
+# device, plus LuCI and chrony (and luci-app-chrony when the luci feed has it).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main618]
+    paths: ['main/**', '.github/workflows/build-wndr3700v4-main.yml']
+
+env:
+  DEVICE: netgear_wndr3700-v4
+  KERNEL_MAX: 4194304   # fixed 4 MiB "kernel" NAND partition
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write   # only used to publish run logs to the ci-logs-main branch
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+        with:
+          path: bundle
+
+      - name: Load pins
+        run: |
+          cat bundle/main/pins.env
+          grep -E '^[A-Z_]+=' bundle/main/pins.env >> "$GITHUB_ENV"
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          sudo apt-get clean
+          df -h /
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib \
+            g++-multilib gettext git libncurses-dev libssl-dev python3-setuptools rsync \
+            swig unzip zlib1g-dev file wget
+
+      - name: Fetch OpenWrt at the pinned stable commit
+        run: |
+          set -e
+          git clone -q -b "$OPENWRT_BRANCH" https://github.com/openwrt/openwrt openwrt
+          cd openwrt
+          git checkout -q "$OPENWRT_SHA"
+          {
+            echo "run ${{ github.run_id }} device=${DEVICE}"
+            git log -1 --format='openwrt: %H %ad %s' --date=short
+            grep -E '^LINUX_VERSION' target/linux/generic/kernel-6.18
+          } | tee ../sources.txt
+
+      - name: Feeds
+        working-directory: openwrt
+        run: |
+          set -e
+          ./scripts/feeds update -a > ../feeds.log 2>&1 || { tail -n 50 ../feeds.log; exit 1; }
+          ./scripts/feeds install -a >> ../feeds.log 2>&1
+          for f in packages luci routing telephony video; do
+            [ -d "feeds/$f/.git" ] && echo "feed $f: $(git -C feeds/$f log -1 --format='%H %ad' --date=short)" | tee -a ../sources.txt
+          done
+
+      - name: Configure
+        working-directory: openwrt
+        run: |
+          set -e
+          cp ../bundle/main/main.diffconfig .config
+          rm -rf files && cp -a ../bundle/main/files ./files
+          ls -l files/etc/rc.button/
+          if [ -d feeds/luci/applications/luci-app-chrony ]; then
+            echo "CONFIG_PACKAGE_luci-app-chrony=y" >> .config
+            echo "luci-app-chrony: available, selected" | tee -a ../sources.txt
+          else
+            echo "luci-app-chrony: not in the luci feed, chrony only" | tee -a ../sources.txt
+          fi
+          make defconfig > ../defconfig.log 2>&1
+          ./scripts/diffconfig.sh > ../resolved.diffconfig
+          grep '^CONFIG_PACKAGE_.*=y' .config | sed 's/^CONFIG_PACKAGE_//;s/=y$//' | sort > ../selected-packages.txt
+          {
+            echo "== configure checks"
+            ok=1
+            for s in CONFIG_TARGET_ath79_nand_DEVICE_netgear_wndr3700-v4 CONFIG_PACKAGE_luci CONFIG_PACKAGE_chrony CONFIG_PACKAGE_kmod-ath9k CONFIG_PACKAGE_wpad-basic-mbedtls CONFIG_TARGET_PREINIT_DISABLE_FAILSAFE; do
+              if grep -q "^$s=y" .config; then echo "  ok    $s"; else echo "  FAIL  $s"; ok=0; fi
+            done
+            [ $ok = 1 ] && echo "ALL CHECKS PASSED (cfg)" || echo "CHECKS FAILED (cfg)"
+          } | tee ../cfg-check.log
+          grep -q "ALL CHECKS PASSED" ../cfg-check.log
+
+      - name: Download sources
+        working-directory: openwrt
+        run: make download -j8 > ../download.log 2>&1 || make download -j1 V=s >> ../download.log 2>&1
+
+      - name: Build
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          make -j"$(($(nproc) + 1))" 2>&1 | tee ../build.log | tail -n 5 || make -j1 V=s 2>&1 | tee -a ../build.log | tail -n 60
+
+      - name: Post-build checks
+        working-directory: openwrt
+        shell: bash
+        run: |
+          t=bin/targets/ath79/nand
+          kbin=$(ls build_dir/target-*/linux-ath79_nand/${DEVICE}-kernel.bin 2>/dev/null | head -1)
+          sup=$(ls $t/*${DEVICE}-squashfs-sysupgrade.bin 2>/dev/null | head -1)
+          fac=$(ls $t/*${DEVICE}-squashfs-factory.img 2>/dev/null | head -1)
+          man=$(ls $t/*.manifest 2>/dev/null | head -1)
+          ok=1; chk(){ if eval "$2"; then echo "  ok    $1"; else echo "  FAIL  $1"; ok=0; fi; }
+          {
+            echo "== post checks"
+            chk "sysupgrade image present" '[ -n "$sup" ]'
+            chk "factory image present" '[ -n "$fac" ]'
+            ks=$(stat -c %s "$kbin" 2>/dev/null || echo 0)
+            chk "kernel image fits the 4 MiB partition ($ks <= $KERNEL_MAX)" '[ "$ks" -gt 0 ] && [ "$ks" -le "$KERNEL_MAX" ]'
+            chk "kernel uImage: Netgear magic 0x33373033, lzma" '[ "$(od -An -tx1 -N4 "$kbin" | tr -d " ")" = 33373033 ] && [ "$(od -An -tu1 -j31 -N1 "$kbin" | tr -d " ")" = 3 ]'
+            for p in luci chrony kmod-ath9k wpad-basic-mbedtls kernel; do
+              chk "manifest has $p" 'grep -q "^$p " "$man"'
+            done
+            chk "kernel is 6.18" 'grep -E "^kernel " "$man" | grep -q " 6\.18\."'
+            root=$(ls -d build_dir/target-*/root-ath79 2>/dev/null | head -1)
+            chk "rootfs: failsafe disabled (pi_preinit_no_failsafe=y)" 'grep -q "^pi_preinit_no_failsafe=\"y\"" "$root/lib/preinit/00_preinit.conf"'
+            for b in reset rfkill; do
+              chk "rootfs: /etc/rc.button/$b guarded and executable" 'grep -q "/etc/buttons.enabled" "$root/etc/rc.button/$b" && [ -x "$root/etc/rc.button/$b" ]'
+            done
+            chk "rootfs: buttons off by default (no /etc/buttons.enabled)" '[ ! -e "$root/etc/buttons.enabled" ]'
+            echo "  info  $(grep -E '^kernel ' "$man")"
+            echo "  info  packages: $(wc -l < "$man")"
+            echo "  info  kernel image: $ks bytes"
+            (cd $t && sha256sum $(basename "$sup") $(basename "$fac")) | sed 's/^/  sha256 /'
+            [ $ok = 1 ] && echo "ALL CHECKS PASSED (post)" || echo "CHECKS FAILED (post) - do not flash"
+          } | tee ../post-check.log
+          grep -q "ALL CHECKS PASSED" ../post-check.log
+
+      - name: Collect output
+        if: ${{ !cancelled() }}
+        working-directory: openwrt
+        run: |
+          mkdir -p ../out
+          t=bin/targets/ath79/nand
+          find "$t" -maxdepth 1 -type f \( -name "*${DEVICE}*sysupgrade.bin" -o -name "*${DEVICE}*factory.img" -o -name "*.manifest" \) -exec cp -v {} ../out/ \;
+          (cd "$t" && sha256sum *${DEVICE}*sysupgrade.bin *${DEVICE}*factory.img) > ../out/SHA256SUMS 2>/dev/null || true
+          cp .config ../out/build.config 2>/dev/null || true
+          for f in sources.txt selected-packages.txt resolved.diffconfig cfg-check.log post-check.log; do cp "../$f" ../out/ 2>/dev/null || true; done
+
+      - name: Upload image
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wndr3700v4-openwrt-main-6.18
+          path: out/
+          if-no-files-found: error
+
+      - name: Publish logs to branch ci-logs-main
+        if: ${{ always() }}
+        run: |
+          rm -rf /tmp/ci-logs && mkdir -p /tmp/ci-logs
+          for f in sources.txt selected-packages.txt resolved.diffconfig cfg-check.log post-check.log; do
+            [ -f "$f" ] && cp "$f" /tmp/ci-logs/
+          done
+          for f in feeds.log defconfig.log download.log; do [ -f "$f" ] && tail -n 1000 "$f" > "/tmp/ci-logs/$f"; done
+          if [ -f build.log ]; then
+            tail -n 1500 build.log > /tmp/ci-logs/build-tail.log
+            grep -nE 'error:|Error [0-9]+|\*\*\*|undefined reference|No rule to make target' build.log | tail -n 150 > /tmp/ci-logs/build-errors.log || true
+          fi
+          [ -f openwrt/.config ] && cp openwrt/.config /tmp/ci-logs/resolved.config
+          if [ -d openwrt/logs ]; then
+            (cd openwrt && find logs -type f -name '*.txt' | head -n 60 | while read -r f; do
+              mkdir -p "/tmp/ci-logs/$(dirname "$f")"; tail -n 300 "$f" > "/tmp/ci-logs/$f"; done)
+          fi
+          echo "run ${{ github.run_id }} device=${DEVICE} openwrt=${OPENWRT_SHA} job_status=${{ job.status }}" > /tmp/ci-logs/RUN.txt
+          cd /tmp/ci-logs
+          git init -q -b ci-logs-main
+          git config user.email ci@example.com
+          git config user.name ci
+          git add -A
+          git commit -q -m "logs for run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-logs-main:ci-logs-main
