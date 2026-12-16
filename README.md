@@ -109,7 +109,7 @@ button. A button held at power-on still puts U-Boot in TFTP recovery.
 ## Main build (branch main618)
 
 `.github/workflows/build-wndr3700v4-main.yml` builds OpenWrt main (pinned in
-`main/pins.env`, kernel 6.18.67) for the WNDR3700 v4 with the same setup as the
+`main/pins.env`, kernel 6.18.67, bumped by the workflow to the sublevel in `KERNEL_618_SUBLEVEL`, now 6.18.68, with the hash from kernel.org sha256sums.asc) for the WNDR3700 v4 with the same setup as the
 stable build: default packages, LuCI and chrony, failsafe trigger disabled, and
 the reset and rfkill buttons ignored unless `/etc/buttons.enabled` exists
 (`main/files/`, the same scripts as stable, since main's `rc.button/reset` and `rfkill`

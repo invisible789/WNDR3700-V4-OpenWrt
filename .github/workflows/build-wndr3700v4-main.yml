@@ -55,6 +55,23 @@ jobs:
             grep -E '^LINUX_VERSION' target/linux/generic/kernel-6.18
           } | tee ../sources.txt
 
+      - name: Bump kernel 6.18 to the pinned sublevel
+        if: ${{ env.KERNEL_618_SUBLEVEL != '' }}
+        working-directory: openwrt
+        run: |
+          set -e
+          f=target/linux/generic/kernel-6.18
+          cur=$(sed -n 's/^LINUX_VERSION-6.18 = \.//p' "$f")
+          new="$KERNEL_618_SUBLEVEL"
+          echo "kernel-6.18 in tree: .$cur, wanted: .$new"
+          if [ "$cur" != "$new" ]; then
+            curl -fsSL https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc -o /tmp/sha256sums.asc
+            hash=$(awk -v n="linux-6.18.$new.tar.xz" '$2==n{print $1}' /tmp/sha256sums.asc)
+            [ "${#hash}" = 64 ] || { echo "no sha256 for linux-6.18.$new.tar.xz"; exit 1; }
+            printf 'LINUX_VERSION-6.18 = .%s\nLINUX_KERNEL_HASH-6.18.%s = %s\n' "$new" "$new" "$hash" > "$f"
+          fi
+          cat "$f" | tee -a ../sources.txt
+
       - name: Feeds
         working-directory: openwrt
         run: |
@@ -121,7 +138,7 @@ jobs:
             for p in luci chrony kmod-ath9k wpad-basic-mbedtls kernel; do
               chk "manifest has $p" 'grep -q "^$p " "$man"'
             done
-            chk "kernel is 6.18" 'grep -E "^kernel " "$man" | grep -q " 6\.18\."'
+            chk "kernel is 6.18.${KERNEL_618_SUBLEVEL:-}" 'grep -E "^kernel " "$man" | grep -q " 6\.18\.${KERNEL_618_SUBLEVEL:-}"'
             root=$(ls -d build_dir/target-*/root-ath79 2>/dev/null | head -1)
             chk "rootfs: failsafe disabled (pi_preinit_no_failsafe=y)" 'grep -q "^pi_preinit_no_failsafe=\"y\"" "$root/lib/preinit/00_preinit.conf"'
             for b in reset rfkill; do
